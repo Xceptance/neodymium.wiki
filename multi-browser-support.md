@@ -30,17 +30,32 @@ Format: `browserprofile.<configuration tag>.<property>`
 
 * `browserprofile` is a static prefix that must be used for every configuration.
 * `<configuration tag>` is a user defined string that is later on used to be referred with `@Browser` annotation
-> **Note:** This `<configuration tag>` must not contain any white space characters.
+> **Note:** This `<configuration tag>` must not contain any white space characters. Also it's treated case sensitive.
 * `<property>` is one of the listed below
 
 | Property | Mandatory | Description |
 | -------- | ---------:| --------- |
-| name | YES | is a more detailed name of this browser/device test
-| browser | YES | determines what browser will be used for this test. valid values = iphone, ipad, android, firefox, chrome, internetexplorer, safari
+| name | YES | is a more detailed name of this browser/device test. This name will be used for reporting
+| browser | YES | determines what browser will be used for this test. Valid values are `iphone`, `ipad`, `android`, `firefox`, `chrome`, `internetexplorer`, `safari`
 | version | YES if used for device emulation | determines which version of the browser should be used **OR** determines the version of the OS of an emulated device by default version references the browser version, but in case of saucelabs device emulation usage it may be used for the OS version instead
-| browserResolution | NO | determines width and height of the browser window. If not specified the default will be used instead not applicable for mobile device emulation can be defined as e.g. 1200x900 or 1200X900 or 1200,900
-| screenResolution | NO | determines width and height of the emulated operating system only applicable for Windows, Linux and MacOS devices can be defined as e.g. 1280x1024 or 1280X1024 or 1280,1024
+| browserResolution | NO | determines width and height of the browser window. If not specified the default will be used instead not applicable for mobile device emulation can be defined as e.g. `1200x900` or `1200X900` or `1200,900`
+| screenResolution | NO | determines width and height of the emulated operating system only applicable for Windows, Linux and MacOS devices can be defined as e.g. `1280x1024` or `1280X1024` or `1280,1024`
+| platform | NO | defines on which (emulated) platform the test should run. See [SauceLabs Platform-Configurator](https://wiki.saucelabs.com/display/DOCS/Platform+Configurator) for further more information
+| deviceOrientation | NO | defines the screen orientation. only for mobile/tablet device emulation valid values: `portrait` or `landscape`
+| testEnvironment | NO | determines where the testcase will be executed. possible values are `local` and `saucelabs`. note: you only need to set this property if you want to use saucelabs as test environment. by default the value `local` is assumed. TODO: cloud
+| chromeEmulationProfile | NO | A special property that contains a device name that should be emulated. This property is for chrome only. See chrome device emulation features for valid strings. **Note:** Currently are only from chrome predefined devices supported.
+| pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul>
 #### Example
 ```properties
-browserprofile.Chrome.name = chrome 
+# latest Google Chrome local in 1600x1200
+browserprofile.Chrome_1600x1200.name = Chrome 1600x1200
+browserprofile.Chrome_1600x1200.browser = chrome
+browserprofile.Chrome_1600x1200.browserResolution = 1600x1200
+
+# latest Firefox local in 1500x1000
+browserprofile.Firefox_1500x1000.name = Firefox 1500x1000
+browserprofile.Firefox_1500x1000.browser = firefox
+browserprofile.Firefox_1500x1000.browserResolution = 1500x1000
+
+
 ``` 
