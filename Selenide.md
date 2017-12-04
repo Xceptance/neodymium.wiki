@@ -3,7 +3,7 @@
 If you have ever used jQuery the syntax will look familiar to you. Furthermore you don't have to worry about some of the major problems you would have to conquer using if you were using plain Selenium Webdriver as there are:
 * Stale element handling 
 * Handling timeouts
-* Shutdown the brwoser
+* Shutdown the browser
 
 
 
