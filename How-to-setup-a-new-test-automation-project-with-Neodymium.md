@@ -6,6 +6,6 @@
    - [[Page objects]]
    - [[Multi browser support]]
    - [[Test data provider]]
-   - [[Test reports]]
+   - [[Allure reports]]
    - [[Logging]]
 
