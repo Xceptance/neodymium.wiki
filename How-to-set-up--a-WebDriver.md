@@ -1,0 +1,22 @@
+Within the file `config\browser.properties` you can setup the browsers used throughout testing.
+
+## Set up a specific WebDriver
+Therefor you have to download and provide a specific [[Selenium WebDriver|http://www.seleniumhq.org/projects/webdriver/]].
+
+You can download the common ones here:
+* [[ChromeDriver|https://sites.google.com/a/chromium.org/chromedriver/downloads]]
+* [[GeckoDriver (Firefox)|https://github.com/mozilla/geckodriver/releases]]
+* [[InternetExplorerDriver|https://www.microsoft.com/en-us/download/details.aspx?id=44069]]
+* [[GhostDriver (PhantomJS)|https://github.com/detro/ghostdriver/releases]]
+
+e.G. `xlt.webDriver.chrome.pathToDriverServer =  C:/dev/webdriver/geckodriver.exe`
+
+After downloading you can configure them in the `config\browser.properties` file.
+Find the line that is matching the WebDriver of your choice
+
+## Setup a specific browser
+Sometimes the browser of your choice in not configured in your system path and the WebDriver is not able to find it. Or you would like to test a certain browser e.g. a developer edition or an extended service release. You need to configure the path to the browser in the `config\browser.properties` file. 
+
+e.G. `xlt.webDriver.firefox.pathToBrowser =  C:/Program/Mozilla/Firefox/firefox.exe`
+
+More documentation on the settings within the `config\browser.properties` can be found on the [[Multi browser support]] page.
