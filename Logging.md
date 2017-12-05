@@ -4,25 +4,26 @@ In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we d
 
 ## Setup and usage
 1. Add a Logger of your choice to your `pom.xml`
-```
+   ```
     <dependency>
         <groupId>org.apache.logging.log4j</groupId>
         <artifactId>log4j-slf4j-impl</artifactId>
         <version>2.10.0</version>
         <scope>test</scope>
     </dependency>
-```
+   ```
 
-If you don't want to use logging and don't want to be bothered about it on the console you can add a no operation implementation of the logger.
-```
+   If you don't want to use logging and don't want to be bothered about it on the console you can add a no operation implementation of the logger.
+   ```
     <dependency>
         <groupId>org.slf4j</groupId>
         <artifactId>slf4j-nop</artifactId>
         <version>1.7.25</version>
         <scope>test</scope>
     </dependency>
-```
+   ```
 
-
-2. Add a configuration
-Log4j 2 requires a configuration this can be don in various ways. We added a ``
+2. Add a configuration 
+   * Log4j 2 requires a configuration this can be done in [[various ways|https://logging.apache.org/log4j/2.x/manual/configuration.html]]. 
+   * We added a demo config `src/test/resources/log4j2.properties`.
+   * Pitfall: Make sure that the `properties.projectPath` within the properties file is matching you project structure.
