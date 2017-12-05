@@ -2,7 +2,7 @@ We added logging support via [[Simple Logging Facade for Java (SLF4J)|https://ww
 
 In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we demonstrate how to use [[Apache Log4j 2|https://logging.apache.org/log4j/2.x/]] as a logging framework.
 
-## Setup and usage
+## Setup
 1. Add a Logger of your choice to your `pom.xml`
    ```
     <dependency>
@@ -27,3 +27,6 @@ In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we d
    * Log4j 2 requires a configuration this can be done in [[various ways|https://logging.apache.org/log4j/2.x/manual/configuration.html]]. 
    * We added a demo config `src/test/resources/log4j2.properties`.
    * Pitfall: Make sure that the `properties.projectPath` within the properties file is matching you project structure.
+
+## Usage
+In the [[RegisterTest|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/neodymium/tests/smoke/RegisterTest.java]] test case we demonstrate how to extend the functionality of the step method to set up specific actions for [[Allure reports]] to enrich your console output throughout the test.
