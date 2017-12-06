@@ -42,9 +42,8 @@ value1-set2, value2-set2, value3-set2
 ### JSON
 ```json
 [
-  ["name1", "name2", "name3"],
-  ["value1-set1", "value2-set1", "value3-set1"],
-  ["value1-set2", "value2-set2", "value3-set2"]
+{"name1":"value1-set1", "name2":"value2-set1", "name3":"value3-set1"},
+{"name1":"value1-set2", "name2":"value2-set2", "name3":"value3-set2"}
 ]
 ```
 
