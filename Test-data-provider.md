@@ -5,15 +5,8 @@ We support the following file types:
 * *.xml
 * *.json
 
-## Package test data
-You can add test data on package levels in order to structure and manage you test data that should be shared between tests.
-
-In order to use package test data 
-
-## Test specific data sets
-
-
 ## How to format test data
+The test data files should follow a specific key value pattern. We show case the format for each type below.
 
 ### CSV
 ```csv
@@ -23,6 +16,7 @@ value1-set2, value2-set2, value3-set2
 ```
 
 ### XML
+Our XML format has a `datafile` root element. This can hold as `dataset` element which results in a execution of the test method using the `data` elements as available parameters for that execution.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <datafile>
@@ -40,12 +34,21 @@ value1-set2, value2-set2, value3-set2
 ```
 
 ### JSON
+Our JSON format represents an array of objects. Each JSON object results in a execution of the test method using the data it holds.
 ```js
 [
 {"name1":"value1-set1", "name2":"value2-set1", "name3":"value3-set1"},
 {"name1":"value1-set2", "name2":"value2-set2", "name3":"value3-set2"}
 ]
 ```
+## Test specific data sets
+
+
+## Package test data
+You can add test data on package levels in order to structure and manage you test data that should be shared between tests.
+
+In order to use package test data you need to add a file with the name `package_testdata` and the file ending of one of the supported types.
+
 
 
 
