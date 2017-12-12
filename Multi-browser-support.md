@@ -21,6 +21,7 @@ Neodymium creates the browser instance according to the configuration, injects t
 
 ![fdg](images/eclipse_2017-11-30_15-44-13.png)
 
+BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 
 ### Browser configuration
 Browser configurations are stored in the file `config/browser.properties`
