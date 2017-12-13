@@ -5,3 +5,6 @@
 
 
 ## How to measure timings of certain actions
+Step in steps?
+
+## How to run it
