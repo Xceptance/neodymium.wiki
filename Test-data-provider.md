@@ -6,6 +6,13 @@ We support the following file types:
 * *.json
 
 If you have the a test data file with the same name but a different file ending. The are recognized in the order above. This means only the *.xml file would be taken into account even though a *.json file would be available.
+## How to use test data
+Create a data map field in your test or base test class. Currently we only support the following data structure `Map<String, String>`. The field name can be of your choice. You simply need to add the `@TestData` annotation.
+```Java
+@TestData
+public Map<String, String> data;
+```
+To gather data from the map you simply call `data.get("name");` Whereas "name" is the key used within the test data file.
 
 ## How to format test data
 The test data files should follow a specific key value pattern. We show case the format for each type below.
