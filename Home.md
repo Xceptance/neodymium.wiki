@@ -6,6 +6,7 @@ We set up some example projects to demonstrate how to structure your test code i
 * [[Selenide]]
 * [[Cucumber]]
 * [[Page Objects]]
+* [[Allure]]
 
 The next steps would be to setup your testing environment. Most of the things are already shipped within the Neodymium library. We implemented Multibrowser Support integrated Selenium and Selenide. 
 
