@@ -4,6 +4,7 @@ We support the following file types:
 * *.csv
 * *.xml
 * *.json
+* *.properties
 
 If you have the a test data file with the same name but a different file ending. The are recognized in the order above. This means only the *.xml file would be taken into account even though a *.json file would be available.
 ## How to use test data
