@@ -5,7 +5,7 @@ Multi browser support enables you to execute your test with different browser co
 @RunWith(NeodymiumRunner.class)
 @Browser(
     {
-        "Firefox", "Chrome", "InternetExplorer"
+        "Firefox_large", "Chrome_large", "InternetExplorer_small"
     })
 public class MyTests
 {
@@ -57,6 +57,5 @@ browserprofile.Chrome_1600x1200.browserResolution = 1600x1200
 browserprofile.Firefox_1500x1000.name = Firefox 1500x1000
 browserprofile.Firefox_1500x1000.browser = firefox
 browserprofile.Firefox_1500x1000.browserResolution = 1500x1000
-
 
 ``` 
