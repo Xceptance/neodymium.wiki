@@ -14,3 +14,30 @@ The next steps would be to setup your testing environment. Most of the things ar
 * [[Logging]]
 * [[Allure Reports]]
 
+## Table of Contents
+1. Introduction
+   1. [[Home]]
+1. First Steps
+   1. [[Getting Started]]
+1. Building the Project
+   1. IDE
+   2. Maven
+1. Running Tests
+   1. JUnit
+   1. [[Cucumber]]
+1. Framework Sugar
+   1. [[Multi browser support]] (Config)
+   1. [[Test data provider]] (Support, Config, DataUtils)
+   1. Context (Config)
+   1. Localization
+1. How tos
+   1. [[How to set up a WebDriver]]
+   1. How to use [[Allure Reports]]
+   1. [[How to use Saucelabs]]
+   1. Use [[Logging]]
+   1. [[Selenide]]
+   1. Structure Code using [[Page Objects]] and Components
+1. Example Projects
+   1. JUnit
+   1. Cucumber
+   1. MRFA?
