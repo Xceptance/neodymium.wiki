@@ -39,7 +39,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. [[Selenide]]
    1. Structure Code using [[Page Objects]] and Components
    1. Use Tags to execute test subsets
-   1. Running tests in parallel batches
+   1. [[Running tests in parallel batches]]
    1. Setup Continuous Tests with Jenkins
 1. Example Projects
    1. JUnit
