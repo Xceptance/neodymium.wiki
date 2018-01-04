@@ -33,10 +33,14 @@ The next steps would be to setup your testing environment. Most of the things ar
 1. How tos
    1. [[How to set up a WebDriver]]
    1. How to use [[Allure Reports]]
+   1. Allure report history
    1. [[How to use Saucelabs]]
    1. Use [[Logging]]
    1. [[Selenide]]
    1. Structure Code using [[Page Objects]] and Components
+   1. Use Tags to execute test subsets
+   1. Running tests in parallel batches
+   1. Setup Continuous Tests with Jenkins
 1. Example Projects
    1. JUnit
    1. Cucumber
