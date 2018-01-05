@@ -1,6 +1,6 @@
 [**Allure**](https://github.com/allure-framework/allure2) is a test report tool that creates a nifty HTML report out of test execution results. Allure brings also some Java programming features that allows you to determine steps, add parameters and attachments to enhance the created report. See more their documentation for more details [[Allure documentation|https://docs.qameta.io/allure]]
 
-![allure_report_example](images/chrome_2018-01-02_18-13-58.png)
+![allure_report_example](images/allure_demo_report_overview.png)
 Check out their [[demo report|https://ci.qameta.io/job/allure2/job/master/Demo_Report/index.html]]
 
 Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generates the report from test results. Since Allure writes their own test results besides JUnit results the tool needs to be integrated into test cycle. Maven Surefire is a Maven plugin which covers test phase in lifecycle. You need to add the following configuration to your pom.xml in order to get Allure reports working. 
@@ -61,7 +61,29 @@ Reports are generated via Maven command `mvn clean test allure:report` which wil
 </build>
 ``` 
 
+Defining steps
+There are different ways to define steps of your test case that are later on visible in the report. First you can define functions that are annotated. The `@Step` annotation on that method causes the  
+```Java
+@Step("FirstStep")
+public void myFirstStep()
+{
+	// do stuff
+}
+```
 
-```xml
+```Java
+public void myTest()
+{
+	step("first step");
+	// do stuff
+	
+	step("second step");
+	// do stuff
+}
 
+
+@Step("\"{stepName}\" step")
+public void step(String stepName)
+{
+}
 ```
