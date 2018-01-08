@@ -41,6 +41,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. Use Tags to execute test subsets
    1. [[Running tests in parallel batches]]
    1. Setup Continuous Tests with Jenkins
+   1. [[Posters demo store]]
 1. Example Projects
    1. JUnit
    1. Cucumber
