@@ -11,7 +11,7 @@ You can now open the posters store in your browser by navigating to https://loca
 Just press `Ctrl + C` and wait for the server to stop.
 ## Maintenance
 ### Reset database
-To reset the database stop the server and delete the ./samples/app-server/data folder. After that start the server again 
+To reset the database stop the server and delete the ./samples/app-server/data folder. After that start the server again. That will recreate the database with default values.
 ### Delete log files
 The posters store create log files which are located in ./samples/app-server/logs folder. You can delete them while the server is stopped to free disk space.
 ### John Doe
