@@ -21,7 +21,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. [[Getting Started]]
 1. Building the Project
    1. IDE
-   2. [Maven](Build-with-Maven)
+   1. [Maven](Build-with-Maven)
 1. Running Tests
    1. JUnit
    1. [[Cucumber]]
