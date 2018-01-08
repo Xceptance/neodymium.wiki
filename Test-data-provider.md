@@ -7,6 +7,9 @@ We support the following file types:
 * *.properties
 
 If you have the a test data file with the same name but a different file ending. The are recognized in the order above. This means only the *.xml file would be taken into account even though a *.json file would be available.
+
+![Test data](images/testdata.png "Test data") 
+
 ## How to use test data
 Create a data map field in your test or base test class. Currently we only support the following data structure `Map<String, String>`. The field name can be of your choice. You simply need to add the `@TestData` annotation.
 ```Java
