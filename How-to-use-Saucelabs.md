@@ -28,4 +28,4 @@ In your account setting on SauceLabs you can find you personal access key by cli
 ------------------------------------------------------------
 
 
-![SauceLabs acceess key](images/saucelabs_accesskey.png "Access Key")
+[[images/saucelabs_accesskey.png|alt=Access Key]]
