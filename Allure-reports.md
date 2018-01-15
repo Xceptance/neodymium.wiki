@@ -2,7 +2,7 @@
 Allure is a test reporting framework which creates HTML reports from test execution results.
 
 ## How to configure Allure
-The Allure plugin could be configured in several ways. Please see their [documentation](https://docs.qameta.io/allure#_configuration_3) for more details. In the following example Maven configuration we define the version (2.5.0) of the resulting report template as well as the output folder for Allure's result files.
+The Allure plugin could be configured in several ways. Please see their [[documentation|https://docs.qameta.io/allure#_configuration_3]] for more details. In the following example Maven configuration we define the version (2.5.0) of the resulting report template as well as the output folder for Allure's result files.
 ```XML
 <build>
     <plugins>
@@ -53,9 +53,9 @@ public class SampleTest
 ```
 This code will be displayed in the report as in the following screenshot
 
-![Steps example](images/step_example.png "Steps example")
+[[Steps example|images/step_example.png]]
 
-More details about steps and other see the official Allure documentation about [Steps](https://docs.qameta.io/allure#_steps)
+More details about steps and other see the official Allure documentation about [[Steps|https://docs.qameta.io/allure#_steps]]
 
 
 ## How to run it
