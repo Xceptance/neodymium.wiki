@@ -53,7 +53,7 @@ public class SampleTest
 ```
 This code will be displayed in the report as in the following screenshot
 
-[[Steps example|images/step_example.png]]
+[[images/step_example.png|alt=Steps example]]
 
 More details about steps and other see the official Allure documentation about [[Steps|https://docs.qameta.io/allure#_steps]]
 
