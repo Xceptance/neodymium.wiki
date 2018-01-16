@@ -4,7 +4,7 @@ In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we d
 
 ## Setup
 1. Add a Logger of your choice to your `pom.xml`
-   ```
+   ```xml
     <dependency>
         <groupId>org.apache.logging.log4j</groupId>
         <artifactId>log4j-slf4j-impl</artifactId>
@@ -14,7 +14,7 @@ In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we d
    ```
 
    If you don't want to use logging and don't want to be bothered about it on the console you can add a no operation implementation of the logger.
-   ```
+   ```xml
     <dependency>
         <groupId>org.slf4j</groupId>
         <artifactId>slf4j-nop</artifactId>
