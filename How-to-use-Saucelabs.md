@@ -1,5 +1,3 @@
-Demo sauce labs
-
 SauceLabs is a cloud based browser provider that you can use to execute browser based tests. SauceLabs provides real and emulated devices like personal computer, tablets and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
 With our multi browser support we are able to execute the browser based tests automatically in the cloud.
 
