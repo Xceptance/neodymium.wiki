@@ -34,7 +34,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. [[How to set up a WebDriver]]
    1. How to use [[Allure Reports]]
    1. [[How to use Saucelabs]]
-   1. How to create you own browser cloud
+   1. [[How to create you own browser cloud|Selenium-grid]]
    1. Use [[Logging]]
    1. [[Selenide]]
    1. Structure Code using [[Page Objects]] and Components
