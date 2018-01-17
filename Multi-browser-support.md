@@ -3,10 +3,7 @@
 Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. Every listed string of that ordered list references a specific browser configuration (see [Browser configuration](#browser-configuration))
 ```java
 @RunWith(NeodymiumRunner.class)
-@Browser(
-    {
-        "Firefox_large", "Chrome_large", "InternetExplorer_small"
-    })
+@Browser({"Firefox_large", "Chrome_large", "InternetExplorer_small"})
 public class MyTests
 {
     @Test
