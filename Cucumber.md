@@ -52,7 +52,7 @@ Scenario Outline: Browsing the catalog
 We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[RegisterFromUserMenu.feature|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/features/RegisterFromUserMenu.feature]]
 
 1. Add Cucumber PicoContainer to  to your project
-```
+```xml
 <dependency>
     <groupId>info.cukes</groupId>
     <artifactId>cucumber-picocontainer</artifactId>
