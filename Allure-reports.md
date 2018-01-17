@@ -61,5 +61,12 @@ More details about steps and other see the official Allure documentation about [
 ## How to run it
 To create a report you run the Maven goal `mvn allure:report`. That command will scan the test execution results and create the HTML report. Actually this command does not execute the tests. A more common command to execute tests and create report is `mvn clean test allure:report` that will clean the project execute tests and finally creates the report.
 
+## History
+Allure reports can have a trend graph that indicates test execution results over the past iterations. 
+
+[[images/allure_report_trend.png|alt=Trend example]]
+
+In order to get the graph created during `allure:report` you need to provide the result (history) files of the previous test executions. To accomplish that in an easy way we provide a script in example and template project that does the necessary file copy actions. For Linux/MacOS you need to run `testAndBuildReport.sh`. For Microsoft Windows os you need to run `testAndBuildReport.bat`.
+These scripts copy the required files to their destination and run maven afterwards (`mvn test allure:report` to be precise)  
 
 ## Differences between Cucumber and Selenide?
