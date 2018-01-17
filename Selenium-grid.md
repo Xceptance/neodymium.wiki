@@ -5,7 +5,7 @@ In order to get that cloud running you need to start a server (called hub in Sel
 With our [[multi browser support]] you annotate the required web browser on your test and Neodymium takes care of the web browser's lifecycle. To get that running in combination with Selenium grid you need to set up the grid by following this [[quick start guide|https://github.com/SeleniumHQ/selenium/wiki/Grid2#quick-start]]. After that you need to create an entry in file `config\credentials.properties` that describes the access to your hub. Finally you need to set the `testEnvironment` property for the browser configuration 
 
 ## Example
-##### credentials.properties
+###### `config\credentials.properties`
 In that example the Selenium grid is available via https://192.168.1.101:4444 in the local network and will be referenced with `myGrid`
 ```properties
 # example configuration 'myGrid'
@@ -13,7 +13,7 @@ browserprofile.testEnvironment.myGrid.url = https://192.168.1.101:4444
 browserprofile.testEnvironment.myGrid.username = 
 browserprofile.testEnvironment.myGrid.password = 
 ```
-##### browser.properties
+###### `config\browser.properties`
 Please note the reference to 'myGrid' that is configured above
 ```properties
 # latest Firefox in 1600x1200 
@@ -22,7 +22,8 @@ browserprofile.FF_1600x1200.browser = Firefox
 browserprofile.FF_1600x1200.browserResolution = 1600x1200
 browserprofile.FF_1600x1200.testEnvironment = myGrid
 ```
-##### MyTests.java
+
+###### MyTests.java
 The following example class uses the browser that is configured to run in 'myGrid'
 ```Java
 @RunWith(NeodymiumRunner.class)
@@ -37,7 +38,7 @@ public class MyTests
 }
 ```
 
-
+------------------------------------------------------------
 ##### Block diagram 
 ```                                                                         SeleniumGrid
 +-----------+            +----------+            +----------+            +----------------------------------------------+
