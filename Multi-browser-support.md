@@ -40,7 +40,7 @@ Format: `browserprofile.<configuration tag>.<property>`
 | screenResolution | NO | determines width and height of the emulated operating system only applicable for Windows, Linux and MacOS devices can be defined as e.g. `1280x1024` or `1280X1024` or `1280,1024`
 | platform | NO | defines on which (emulated) platform the test should run. See [SauceLabs Platform-Configurator](https://wiki.saucelabs.com/display/DOCS/Platform+Configurator) for further more information
 | deviceOrientation | NO | defines the screen orientation. only for mobile/tablet device emulation valid values: `portrait` or `landscape`
-| testEnvironment | NO | determines where the testcase will be executed. possible values are `local` and `saucelabs`. note: you only need to set this property if you want to use saucelabs as test environment. by default the value `local` is assumed. TODO: cloud
+| testEnvironment | NO | determines where the testcase will be executed. possible values are `local` and `saucelabs`. note: you only need to set this property if you want to use saucelabs as test environment. by default the value `local` is assumed.
 | chromeEmulationProfile | NO | A special property that contains a device name that should be emulated. This property is for chrome only. See chrome device emulation features for valid strings. **Note:** Currently are only from chrome predefined devices supported.
 | pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul>
 #### Example
