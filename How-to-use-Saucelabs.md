@@ -5,7 +5,7 @@ With our multi browser support we are able to execute the browser based tests au
 
 To be able to use SauceLabs for test execution you need to provide an account in the file `config/credentials.properties`. Instead of entering you password you need to record an access key. That key can be obtained from your account user settings on their website.
 
-```
+```ini
 ## Sauce Labs Credentials
 browserprofile.testEnvironment.saucelabs.url = https://ondemand.saucelabs.com:443/wd/hub
 browserprofile.testEnvironment.saucelabs.username = 
@@ -16,7 +16,7 @@ browserprofile.testEnvironment.saucelabs.password =
 In order to use a saucelabs based browser you need to configure that specific browser in `browser.properties` by adding the testEnvironment property.
 
 Example: The following configuration will use a Google Chrome browser of version 50.0 on SauceLabs. A test case that you annotate with `@Browser({"Chrome_SauceLabs"})` will be executed on SauceLabs.
-```
+```ini
 browserprofile.Chrome_SauceLabs.name = Chrome 50@saucelabs
 browserprofile.Chrome_SauceLabs.browser = chrome
 browserprofile.Chrome_SauceLabs.version = 50.0
