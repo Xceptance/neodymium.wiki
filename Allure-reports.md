@@ -1,5 +1,5 @@
 ## What is Allure reports
-Allure is a test reporting framework which creates HTML reports from test execution results.
+[[Allure|https://github.com/allure-framework/allure2]] is a test reporting framework which creates HTML reports from test execution results.
 
 ## How to configure Allure
 The Allure plugin could be configured in several ways. Please see their [[documentation|https://docs.qameta.io/allure#_configuration_3]] for more details. In the following example Maven configuration we define the version (2.5.0) of the resulting report template as well as the output folder for Allure's result files.
