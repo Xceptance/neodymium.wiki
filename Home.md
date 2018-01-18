@@ -26,9 +26,9 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. JUnit
    1. [[Cucumber]]
 1. Framework Sugar
-   1. [[Multi browser support]] (Config)
-   1. [[Test data provider]] (Support, Config, DataUtils)
-   1. Context (Config)
+   1. [[Multi browser support]] (Configuration)
+   1. [[Test data provider]] (Support, Configuration, DataUtils)
+   1. Context (Configuration)
    1. Localization
 1. How tos
    1. [[How to set up a WebDriver]]
