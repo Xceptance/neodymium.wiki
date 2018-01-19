@@ -2,7 +2,7 @@ Page Objects are a pattern that describes how to wrap functionality of a web pag
 
 ### Table of Content
 * [[Introduction|Page-Objects#Introduction]]
-* [[Components|Page-Objects#Components]]
+* [[Components|Page-Objects#components]]
 
 ## Introduction
 Page Objects are described at different places e.g. [[Selenium PageObjects|https://github.com/SeleniumHQ/selenium/wiki/PageObjects]] or [[Martin Fowler PageObject| https://martinfowler.com/bliki/PageObject.html]]. Since we use Selenide for scripting we also use their way of handling them [[Selenide Page Objects|http://selenide.org/documentation/page-objects.html]].
