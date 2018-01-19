@@ -43,6 +43,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. Setup Continuous Tests with Jenkins
    1. [[Posters demo store]]
 1. Example Projects
-   1. JUnit
-   1. Cucumber
+   1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
+   1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]
+   1. [[Neodymium Cucumber Example|https://github.com/Xceptance/neodymium-cucumber-example]]
    1. MRFA?
