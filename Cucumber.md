@@ -1,11 +1,11 @@
-[[Cucumber|https://github.com/cucumber/cucumber]] is a Behaviour-Driven Development(BDD) framework.
+[[Cucumber|https://github.com/cucumber/cucumber]] is a Behavior-Driven Development(BDD) framework.
 
 ### Table of Contents
 * [[Introduction|Cucumber#introduction]]
 * [[Clean up steps in Cucumber|Cucumber#clean-up-steps-in-cucumber]]
 
 ## Introduction
-BDD is a technique in agile software development to achieve a close collaboration between the quality assurance and the business analysis parts of the team. The team focusses on the targets of the stakeholders.
+BDD is a technique in agile software development to achieve a close collaboration between the quality assurance and the business analysis parts of the team. The team focuses on the targets of the stakeholders.
 The user stories are written in a natural language that follows a known structure and utilizes certain keywords to provide some kind of API that can be used by the developers later on to implement the test automation.
 
 Cucumber itself is a popular BDD framework that provides some structural elements to organize the test and uses Gherkin as set of keywords to differentiate the different steps. 
