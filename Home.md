@@ -8,7 +8,7 @@ We set up some example projects to demonstrate how to structure your test code i
 * [[Page Objects]]
 * [[Allure]]
 
-The next steps would be to setup your testing environment. Most of the things are already shipped within the Neodymium library. We implemented Multibrowser Support integrated Selenium and Selenide. 
+The next steps would be to setup your testing environment. Most of the things are already shipped within the Neodymium-Library. We implemented multi browser support and integrated Selenium as well as Selenide. 
 
 * [[How to set up a WebDriver]]
 * [[Logging]]
