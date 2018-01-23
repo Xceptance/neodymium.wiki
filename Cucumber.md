@@ -72,7 +72,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
 ### How to use the scenario name to share data with the clean up steps
 This solution is not recommended and you should rely on the dependency injection variant above. Nevertheless we want to explain how it works in case you are not able to use the solution above. 
 
-1. Add the variables to you scenario name. Please see [[Register.feature|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]] example.
-2. Implement a Regex within the matching hook. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
+1. Add the variables to you scenario name. Please see [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]] example.
+2. Implement a Regex within the matching hook. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
 
-The disadvantages of this approach are that the regex gets complicated with every needed parameter. Furthermore the parameters within the will cause an [[error|https://github.com/allure-framework/allure-cucumberjvm/issues/52]] when creating the Allure report at the moment. 
+The disadvantages of this approach are that the regex gets complicated with every needed parameter. Furthermore the use of parameters within the scenario name will cause an [[error|https://github.com/allure-framework/allure-cucumberjvm/issues/52]] when creating the Allure report at the moment. 
