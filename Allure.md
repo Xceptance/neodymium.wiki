@@ -1,4 +1,4 @@
-[[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report out of test execution results. Allure brings also some Java programming features that allows you to determine steps, add parameters and attachments to enhance the created report. See more their documentation for more details [[Allure documentation|https://docs.qameta.io/allure]]
+[[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report from test execution results. Allure brings also some Java programming features that allows you to determine steps, add parameters and attachments to enhance the created report. See the [[Allure documentation|https://docs.qameta.io/allure]] for more details.
 
 [[images/allure_demo_report_overview.png|alt=allure_report_example]]
 Check out their [[demo report|https://ci.qameta.io/job/allure2/job/master/Demo_Report/index.html]]
