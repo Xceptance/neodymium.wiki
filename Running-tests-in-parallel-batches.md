@@ -1,6 +1,6 @@
 Execution of a bunch of tests in parallel is currently only supported with Maven. To enable parallel execution you need to add the following surefire configuration to the `build` section of your projects pom file.
 
-**Note**: Parallel test execution only works on class level. So if you have defined multiple test methods within your test class, that methods will be executed in sequence but multiple classes can run in parallel. A test class will be executed in its own JVM.
+**NOTE**: Parallel test execution only works on class level. So if you have defined multiple test methods within your test class, that methods will be executed in sequence but multiple classes can run in parallel. A test class will be executed in its own JVM.
 
 ```xml
 <build>

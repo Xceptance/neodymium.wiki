@@ -9,7 +9,7 @@ browserprofile.testEnvironment.saucelabs.url = https://ondemand.saucelabs.com:44
 browserprofile.testEnvironment.saucelabs.username = 
 browserprofile.testEnvironment.saucelabs.password =
 ```
-**Note**: Please note the properties `saucelabs`
+**NOTE**: Please note the property key names contain `saucelabs` which will be used later on to reference that configuration
 
 In order to use a saucelabs based browser you need to configure that specific browser in `browser.properties` by adding the testEnvironment property.
 
