@@ -1,0 +1,45 @@
+The context class provides a function to assist with localization. The function `localizedText(String key)` retrieves a string for the key of the current locale. The mapping is stored within file `config/localization.yaml`.
+
+** Example **
+Consider having a site to test with different languages (English, Italian and French) and we need to check the underlying text of the login/logout link. The following yaml file contains the expected values in a special hierarchy.
+First there is the locale (default, en_GB, it_IT, fr_FR). Each locale section contains sub sections that in turn may contain other sections. The localization feature now reads that file and uses the configured locale to determine which locale it should use for the current test.
+To get the expected test for login button of the current locale one would write:
+```Java
+String expected = Context.localizedText("usermenu.login");
+```
+
+Depending of the set locale this would result in the different values that are provided inside the yaml file. For instance the locale is `it_IT` the function would retrieve `Accedi`. There is also a fallback mechanism that allows you to have some kind of global definitions. For instance the local `en_GB` does not have any value defined for the login text. In that case the `localizedText` function would try to search for a value for the locales `en` which is also undefined. Finally the `default` locale would be used to find a value. If the key can't be found overall then the function call will result in an assertion error.
+
+**Note**: The current set locale will be read from file `config/test.properties`. The property is named `locale` and defaults to `locale=default` if not set.
+
+**NOTE**: The special language fallback e.g. `en_US` or `en_GB` to the prefix `en` can be used to prevent duplication
+
+```YAML
+default:
+    usermenu:
+        login: Login
+        logout: Logout
+    countryselector:
+        text: NONE # This is not on US and that is right now our default
+
+# Great Britian
+en_GB:
+    countryselector:
+        text: English (United Kingdom)
+        
+# Italy        
+it_IT:
+    usermenu:
+        login: Accedi
+        logout: Esci
+    countryselector:
+        text: italiano (Italia)
+
+# France
+fr_FR:
+    usermenu:
+        login: Connexion
+        logout: Déconnexion
+    countryselector:
+        text: français (France)
+```
