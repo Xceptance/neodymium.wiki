@@ -15,7 +15,7 @@ The next steps would be to setup your testing environment. Most of the things ar
 * [[Allure Reports]]
 
 ## Table of Contents
-* [[Overview]]
+* [[Home|Overview]]
 1. First Steps
    1. [[Getting Started]]
 1. Building the Project
