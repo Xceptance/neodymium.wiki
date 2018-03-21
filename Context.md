@@ -2,12 +2,12 @@ Context is an helper class that gives you handy access to certain useful methods
 
 | Function | Description |
 -----------|--------------
-| int getWindowHeight() | retrieves the browsers window width |
-| int getWindowWidth() | retrieves the browsers window height |
-
+| Dimension getViewportSize() | current **viewport** width and height packaged as Dimension object |
+| Dimension getPageSize() | current **page** width and height packaged as Dimension object |
+| Dimension getWindowSize() | current **window** width and height packaged as Dimension object |
 
 There are convenience functions that help to determine what's the current device is. Since website's are optimized for different devices categories today they might look different dependent on the device. So there is a need to distinguish the current look of the current site in order to use other or special locators for elements. Typically the browser window width will be used to determine how the web site appears.
-The following methods can be used within the test case to react on the currents browsers width. 
+The following methods can be used within the test case to react on the currents browsers viewport width. 
 
 **NOTE**: These values are default values which can be configured in the file `config/test.properties`
 
