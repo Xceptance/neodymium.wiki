@@ -7,11 +7,14 @@ The Allure project has created a plugin for Jenkins that simplifies the report h
 
 In order to use that plugin you need to install it first. Log into Jenkins as an administator and navigate to the "Manage Plugins" page.
 [[images/jenkins_plugin_management.png]]
+
 Click then the "Available" tab, search for the "Allure Jenkins Plugin" and install it. Do the same for the "Xvfb plugin" if you want to run browser based tests on the machine that also hosts Jenkins.
+
 [[images/jenkins_available_plugins.png]]
 
 After that you need to configure the new installed plugin(s).
-**NOTE**: Since Xvfb is system specific we can not provide 	 
+
+**NOTE**: Since Xvfb is system specific we can not provide an installation guide for that. 	 
 
 [[images/jenkins_global_config_allure.png]]
 
@@ -22,13 +25,16 @@ After that you need to configure the new installed plugin(s).
 After that you can add a post build action that will create the report. The plugin will access former builds in order to acquire the data that is necessary to create a trending graph like in the screenshot above.
 
 ## Web driver tests
-In order to get web driver based tests running with Jenkins, the build system needs either a web driver and framebuffer setup in order to render a browser or your browser configuration needs to refer a [[Selnium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]].
+In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and framebuffer setup in order to render a browser or your browser configuration needs to refer a [[Selnium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]].
+In that case the browser itself runs on a different host and will be remote controlled with Selenium.
 
 ### Local web driver
+Web driver based tests can be executed with Jenkins
 Jenkins can execute web driver based tests in its own 
 A local web driver can used
 First a web driver and  
 [[https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver]]
 
 ### Remote web driver
+Selenium doesn't only work with local browsers it also is able to remote control a browser via web driver interface of the wire. In order to get that running read the 
 [[Selnium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]]
