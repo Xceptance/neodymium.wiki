@@ -49,7 +49,7 @@ Scenario Outline: Browsing the catalog
 ## Clean up steps in Cucumber
 
 ### How to use dependency injection to share data between the Cucumber steps
-We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[RegisterFromUserMenu.feature|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/features/RegisterFromUserMenu.feature]]
+We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[RegisterFromUserMenu.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
 
 1. Add Cucumber PicoContainer to  to your project
 ```xml
@@ -60,12 +60,12 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
     <scope>test</scope>
 </dependency>
 ```
-2. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/dataHelper/GlobalStorage.java]] example.
+2. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/dataHelper/GlobalStorage.java]] example.
    * This should ideally be a [[POJO|https://en.wikipedia.org/wiki/Plain_old_Java_object]] that just holds data fields that can be other POJOs.
-3. Use dependency injection to set data. Please see [[DataSetup.java|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/dataHelper/DataSetup.java]] example.
+3. Use dependency injection to set data. Please see [[DataSetup.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/dataHelper/DataSetup.java]] example.
    * The `GlobalStorage` is passed in via constructor dependency injection into the setup class.
    * We introduced this extra class in order to avoid messing up your page objects with data set up for cucumber. One reason is that this would be needlessly executed during the Neodymium test. The other reason is that the a second constructor would be needed, since the Selenide page concept relies on a constructer without arguments and this causes more struggle for the page object code.   
-4. Use dependency injection to read the data. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
+4. Use dependency injection to read the data. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
    * The `GlobalStorage` is passed in via constructor dependency injection into the hook class. 
    * The `@After` annotation registers a hook after a scenario which is tagged with the tag given to the annotation. See [[Cucumber documentation|https://github.com/cucumber/cucumber/wiki/Hooks]] for more information. 
 
