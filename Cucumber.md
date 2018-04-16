@@ -49,7 +49,7 @@ Scenario Outline: Browsing the catalog
 ## Clean up steps in Cucumber
 
 ### How to use dependency injection to share data between the Cucumber steps
-We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[RegisterFromUserMenu.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
+We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
 
 1. Add Cucumber PicoContainer to  to your project
 ```xml
@@ -68,11 +68,3 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
 4. Use dependency injection to read the data. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
    * The `GlobalStorage` is passed in via constructor dependency injection into the hook class. 
    * The `@After` annotation registers a hook after a scenario which is tagged with the tag given to the annotation. See [[Cucumber documentation|https://github.com/cucumber/cucumber/wiki/Hooks]] for more information. 
-
-### How to use the scenario name to share data with the clean up steps
-This solution is not recommended and you should rely on the dependency injection variant above. Nevertheless we want to explain how it works in case you are not able to use the solution above. 
-
-1. Add the variables to you scenario name. Please see [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]] example.
-2. Implement a Regex within the matching hook. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
-
-The disadvantages of this approach are that the regex gets complicated with every needed parameter. Furthermore the use of parameters within the scenario name will cause an [[error|https://github.com/allure-framework/allure-cucumberjvm/issues/52]] when creating the Allure report at the moment. 
