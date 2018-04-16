@@ -61,6 +61,7 @@ Reports are generated via Maven command `mvn clean test allure:report` which wil
 </build>
 ``` 
 
+### Steps
 Defining steps
 There are different ways to define steps of your test case that are later on visible in the report. First you can define functions that are annotated. The `@Step` annotation on that method causes the  
 ```Java
@@ -81,9 +82,40 @@ public void myTest()
 	// do stuff
 }
 
-
 @Step("\"{stepName}\" step")
 public void step(String stepName)
 {
 }
+```
+
+### Describing your test cases with annotations
+Allure provides several annotations that help you to enhance your test report. The following annotations need to be applied to your test case. 
+
+```Java
+@Owner("Lisa Smith")
+@Severity(SeverityLevel.BLOCKER)
+@Tag("smoke")
+@Tag("registered")
+public class RegisteredOrderTest extends AbstractTest
+{
+}
+```
+
+Furthermore, you can add general, issue and test management system links that help you to match other places of information with your test report. 
+```Java
+@TmsLink("end-of-script-developer-and-now")
+@Issue("148")
+@Link(url = "https://ask.xceptance.de/t/end-of-script-developer-and-now/148", type = "custom", name = "DemoLink")
+public class HomePageTest extends AbstractTest
+{
+}
+```
+
+To use the TmsLink and Issue annotations you need to specify the urls of the systems in your `pom.xml` as below.
+```xml
+<systemPropertyVariables>
+    <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+    <allure.link.issue.pattern>https://ask.xceptance.de/t/{}</allure.link.issue.pattern>
+    <allure.link.tms.pattern>https://ask.xceptance.de/t/{}</allure.link.tms.pattern>
+    <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>			</systemPropertyVariables>
 ```
