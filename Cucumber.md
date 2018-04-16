@@ -65,6 +65,6 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
 3. Use dependency injection to set data. Please see [[DataSetup.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/dataHelper/DataSetup.java]] example.
    * The `GlobalStorage` is passed in via constructor dependency injection into the setup class.
    * We introduced this extra class in order to avoid messing up your page objects with data set up for cucumber. One reason is that this would be needlessly executed during the Neodymium test. The other reason is that the a second constructor would be needed, since the Selenide page concept relies on a constructer without arguments and this causes more struggle for the page object code.   
-4. Use dependency injection to read the data. Please see [[RegisterHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterHooks.java]] example.
+4. Use dependency injection to read the data. Please see [[UserHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/UserHooks.java]] example.
    * The `GlobalStorage` is passed in via constructor dependency injection into the hook class. 
    * The `@After` annotation registers a hook after a scenario which is tagged with the tag given to the annotation. See [[Cucumber documentation|https://github.com/cucumber/cucumber/wiki/Hooks]] for more information. 
