@@ -117,5 +117,6 @@ To use the TmsLink and Issue annotations you need to specify the urls of the sys
     <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
     <allure.link.issue.pattern>https://ask.xceptance.de/t/{}</allure.link.issue.pattern>
     <allure.link.tms.pattern>https://ask.xceptance.de/t/{}</allure.link.tms.pattern>
-    <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>			</systemPropertyVariables>
+    <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>
+</systemPropertyVariables>
 ```
