@@ -44,7 +44,7 @@ Format: `browserprofile.<configuration tag>.<property>`
 | chromeEmulationProfile | NO | A special property that contains a device name that should be emulated. This property is for chrome only. See chrome device emulation features for valid strings. **NOTE**: Currently are only from chrome predefined devices supported.
 | pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul>
 | headless | NO | Boolean propertey that determines if the browser should run in headless mode. Default value is false. **NOTE**: Currently only supported for Firefox and Chrome
-| 
+
 #### Example
 ```properties
 # latest Google Chrome local in 1600x1200
