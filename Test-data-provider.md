@@ -1,22 +1,111 @@
 We enriched the Neodymium library to have an easy way to structure and manage test data in various ways.
 
-We support the following file types:
-* *.csv
-* *.xml
-* *.json
-* *.properties
+We support the following file formats:
+* CSV
+* XML
+* JSON
+* Properties
 
-If you have the a test data file with the same name but a different file ending. The are recognized in the order above. This means only the *.xml file would be taken into account even though a *.json file would be available.
+> **NOTE**: This is also the order in which data set files and package test data files are searched
 
-![Test data](images/testdata.png "Test data") 
+There are two different types of data files.
+* **Data sets**:
+Contains multiple sets of data for a particular test class. A data set file must have the same name as the test class it is providing data for. For example: A data set file for a class named `foo.java` could be for example `foo.csv` or `foo.json`
+* **Package test data**:
+Provides data for all test classes that are in the same package. Package test data is defined in a file named `package_testdata` which must contain data in one of the supported file formats and so it needs an proper file ending e.g.: `package_testdata.properties`
+
+> **NOTE**: In general both types of data files need to be at the same place (package) as the class is else they can't be found.
+
+
+
+![Test data](images/testdata.png "Test data")
+
+### Data sets
+Data sets are special as each defined set of data automatically causes a separate run of all tests of the class it is defined for. So for example: If you execute a test case and have a data set file with three data sets, it will be automatically executed for each and every defined data set unless told otherwise.
+You can control that behaviour with annoations: `@DataSet` and `@SuppressDataSets` 
+
+* **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from beeing executed multiple times for data sets. On a method it is the same behaviour but just for that method and it will override any DataSet annotation from class or method.
+
+* **@DataSet**: Can be anntotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to reenable execution for all or individual data sets.
+
+#### Example 1
+
+MyTest.csv
+```CSV
+firstname
+Jane
+Jebediah
+Jill
+```
+> **NOTE**: Our CSV implementation treats the first line as variable name definition 
+
+```Java
+@RunWith(NeodymiumRunner.class)
+public class MyTest 
+{
+    @Test // by default all methods will be executed with all data sets that are defined
+    public void allDataSets()
+    {
+        // you can access the current value by using DataUtils
+        String firstname = DataUtils.asString("firstname");
+    }
+}
+```
+On execution of the code above Eclipse' JUnit view will display the following output
+
+![](images/eclipse_junit_view_example_1.png "")
+
+#### Example 2
+> **NOTE**: use same csv file as above
+```Java
+@RunWith(NeodymiumRunner.class)
+@SuppressDataSets // disables data set support for the whole class
+public class MyTest
+{
+    @Test
+    public void noDataSets()
+    {
+    	// this method will run only once and without any data set because of the SuppressDataSets annotation on the class
+    }
+    
+    @Test
+    @DataSet(3) // overrides the class level @SuppressDataSets to run with the third data set
+    public void onlyThirdDataSet()
+    {
+    	// this method will run only with third data set
+    }
+    
+    @Test
+    @DataSet // overrides the class level @SuppressDataSets to run with all data sets
+    public void allDataSets()
+    {
+    	// this method will run with all three data sets
+    }
+}
+```
+![](images/eclipse_junit_view_example_2.png "")
+
+
+### Package test data
+Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on choosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
 
 ## How to use test data
-Create a data map field in your test or base test class. Currently we only support the following data structure `Map<String, String>`. The field name can be of your choice. You simply need to add the `@TestData` annotation.
-```Java
-@TestData
-public Map<String, String> data;
-```
-To gather data from the map you simply call `data.get("name");` Whereas "name" is the key used within the test data file.
+Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from you test case you can use `DataUtils` class or you can access the underlying hash map directly by using `Context.get().data`
+
+There are a few convinience methods in `DataUtils` that might be handy as these methods offer auto type conversion from string
+
+|Method|Description|
+|------|-----------|
+|`String asString(String key)`|returns the value for stored key as string|
+|`int asInt(String key)`|returns the value for stored key as integer|
+|`long asLong(String key)`|returns the value for stored key as long|
+|`double asDouble(String key)`|returns the value for stored key as double|
+|`float asFloat(String key)`|returns the value for stored key as float|
+|`boolean asBool(String key)`|returns the value for stored key as boolean|
+|`T get(Class<T> clazz)`| creates an instance of the given class and tries to set value of member by searching test data for fields with the same name|
+|`randomEmail()`|creates an random email address based on the values from configuration|
+|`randomPassword()`|creates an random password based on the values from configuration|
+
 
 ## How to format test data
 The test data files should follow a specific key value pattern. We show case the format for each type below.
