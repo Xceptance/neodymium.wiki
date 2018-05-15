@@ -94,17 +94,17 @@ Test data and data sets are automatically processed on test execution. The Neody
 
 There are a few convinience methods in `DataUtils` that might be handy as these methods offer auto type conversion from string
 
-Method|Description
-------|-----------
-`String asString(String key)`|returns the value for stored key as string
-`int asInt(String key)`|returns the value for stored key as integer
-`long asLong(String key)`|returns the value for stored key as long
-`double asDouble(String key)`|returns the value for stored key as double
-`float asFloat(String key)`|returns the value for stored key as float
-`boolean asBool(String key)`|returns the value for stored key as boolean
-`T get(Class<T> clazz)`| creates an instance of the given class and tries to set value of member<br /> by searching test data for fields with the same name
-`randomEmail()`|creates an random email address based on the values from configuration
-`randomPassword()`|creates an random password based on the values from configuration
+Method | Description
+--- | ---
+`String asString(String key)` | returns the value for stored key as string
+`int asInt(String key)` | returns the value for stored key as integer
+`long asLong(String key)` | returns the value for stored key as long
+`double asDouble(String key)` | returns the value for stored key as double
+`float asFloat(String key)` | returns the value for stored key as float
+`boolean asBool(String key)` | returns the value for stored key as boolean
+`T get(Class<T> clazz)` | creates an instance of the given class and tries<br /> to set value of member by searching test data<br /> for fields with the same name
+`randomEmail()` | creates an random email address based on<br /> the values from configuration
+`randomPassword()` | creates an random password based on<br /> the values from configuration
 
 
 ## How to format test data
