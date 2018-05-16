@@ -27,15 +27,18 @@ You can control that behaviour with annoations: `@DataSet` and `@SuppressDataSet
 * **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from beeing executed multiple times for data sets. On a method it is the same behaviour but just for that method and it will override any DataSet annotation from class or method.
 
 * **@DataSet**: Can be anntotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to reenable execution for all or individual data sets.
+DataSet annotation can be parameterized to reference a specific data set. One could refer them by using an integer (value) or by using a string (id) 
+  * value: `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1) 
+  * id: `@DataSet(id = "Jebediah's data set")` an string value that refers to an data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
 
 #### Example 1
 
 MyTest.csv
 ```CSV
-firstname
-Jane
-Jebediah
-Jill
+firstname, testId
+Jane, Jane's data set
+Jebediah, Jebediah's data set
+Jill, Jill's data set
 ```
 > **NOTE**: Our CSV implementation treats the first line as variable name definition 
 
