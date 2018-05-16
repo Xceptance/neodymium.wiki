@@ -8,7 +8,8 @@ We support the following file formats:
 
 > **NOTE**: This is also the order in which data set files and package test data files are searched
 
-There are two different types of data files.
+Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the posibility to override it at any time. 
+
 * **Data sets**:
 Contains multiple sets of data for a particular test class. A data set file must have the same name as the test class it is providing data for. For example: A data set file for a class named `foo.java` could be for example `foo.csv` or `foo.json`
 * **Package test data**:
