@@ -1,15 +1,24 @@
 ## Multi browser support
 
-Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. Every listed string of that ordered list references a specific browser configuration (see [Browser configuration](#browser-configuration))
+Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration (see [Browser configuration](#browser-configuration)).
+You also can `@SuppressBrowsers` which will disable multi browser for the method or class. Be aware that `@SuppressBrowsers` on a class can be overridden on method scope by annotating a `@Browser` to a method.
 ```java
 @RunWith(NeodymiumRunner.class)
-@Browser({"Firefox_large", "Chrome_large", "InternetExplorer_small"})
+@Browser("Firefox_large")
+@Browser("Chrome_large")
+@Browser("InternetExplorer_small")
 public class MyTests
 {
     @Test
     public void testMethod()
     {
         // implementation
+    }
+    
+    @Test
+    @SuppressBrowsers
+    public void noBrowserTest()
+    {
     }
 }
 ```
