@@ -89,6 +89,8 @@ public class MyTest
 ```
 ![](images/eclipse_junit_view_example_2.png "")
 
+#### Example 3
+Please checkout our example project to fin more hands on examples: [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
 ### Package test data
 Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on choosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
