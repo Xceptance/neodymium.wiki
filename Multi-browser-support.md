@@ -29,6 +29,16 @@ Neodymium creates the browser instance according to the configuration, injects t
 
 BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 
+### Browser behavior configuration
+The browser behavior describes how the browser in general conducts during test. There are a couple of properties that you can use to alter that.
+
+| Property | Description |
+| -------- | ----------- |
+| neodymium.webDriver.reuseDriver | a `boolean` property indicating whether to use a single driver instance for all tests (defaults to false)
+| neodymium.webDriver.keepBrowserOpen | a `boolean` property indicating whether to keep browser open after test has finished<br>**NOTE:** The webdriver process might stay alive even if you close the browser afterwards
+|neodymium.webDriver.keepBrowserOpenOnFailure | a `boolean` property indicating whether to keep the browser instance open only if the test fails<br>**NOTE:**  The webdriver process might stay alive even if you close the browser afterwards 
+
+
 ### Browser configuration
 Browser configurations are stored in the file `config/browser.properties`
 Since it is a property file a special format is needed to define a configuration.
@@ -53,6 +63,8 @@ Format: `browserprofile.<configuration tag>.<property>`
 | chromeEmulationProfile | NO | A special property that contains a device name that should be emulated. This property is for chrome only. See chrome device emulation features for valid strings. **NOTE**: Currently are only from chrome predefined devices supported.
 | pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul>
 | headless | NO | Boolean propertey that determines if the browser should run in headless mode. Default value is false. **NOTE**: Currently only supported for Firefox and Chrome
+| acceptInsecureCertificates | NO | A boolean property that decides whether the web driver accepts insecure certificate or not. The default behaviour is the one of the used web driver. <ul><li>`true`: the browser accepts insecure certificates</li><li>`false`: the browser does not accepts insecure certificates</li></ul>
+| arguments | NO | Additional command line arguments for the browser to apply. As you can specify only on 'arguments' property for a browser at a time you need to chain multiple arguments
 
 #### Example
 ```properties
