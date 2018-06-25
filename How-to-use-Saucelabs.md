@@ -13,7 +13,7 @@ browserprofile.testEnvironment.saucelabs.password =
 
 In order to use a saucelabs based browser you need to configure that specific browser in `browser.properties` by adding the testEnvironment property.
 
-Example: The following configuration will use a Google Chrome browser of version 50.0 on SauceLabs. A test case that you annotate with `@Browser({"Chrome_SauceLabs"})` will be executed on SauceLabs.
+Example: The following configuration will use a Google Chrome browser of version 50.0 on SauceLabs. A test case that you annotate with `@Browser("Chrome_SauceLabs")` will be executed on SauceLabs.
 ```ini
 browserprofile.Chrome_SauceLabs.name = Chrome 50@saucelabs
 browserprofile.Chrome_SauceLabs.browser = chrome

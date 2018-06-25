@@ -8,12 +8,12 @@ We support the following file formats:
 
 > **NOTE**: This is also the order in which data set files and package test data files are searched
 
-Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the posibility to override it at any time. 
+Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the posibility to override it at the same time. 
 
 * **Data sets**:
 Contains multiple sets of data for a particular test class. A data set file must have the same name as the test class it is providing data for. For example: A data set file for a class named `foo.java` could be for example `foo.csv` or `foo.json`
 * **Package test data**:
-Provides data for all test classes that are in the same package. Package test data is defined in a file named `package_testdata` which must contain data in one of the supported file formats and so it needs an proper file ending e.g.: `package_testdata.properties`
+Provides data for all test classes that are in the same package and inherits to classes all sub packages. Package test data is defined in a file named `package_testdata` which must contain data in one of the supported file formats and so it needs an proper file ending e.g.: `package_testdata.properties`
 
 > **NOTE**: In general both types of data files need to be at the same place (package) as the class is else they can't be found.
 
@@ -89,6 +89,8 @@ public class MyTest
 ```
 ![](images/eclipse_junit_view_example_2.png "")
 
+#### Example 3
+Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
 ### Package test data
 Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on choosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
