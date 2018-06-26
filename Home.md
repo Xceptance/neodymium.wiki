@@ -39,6 +39,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. Structure Code using [[Page Objects]] and [[Components|Page-Objects#components]]
    1. Use Tags to execute test subsets
    1. [[Running tests in parallel batches]]
+   1. [[Highlight and Wait]]
    1. [[Setup continuous tests with Jenkins]]
    1. [[Posters demo store]]
 1. Example Projects
