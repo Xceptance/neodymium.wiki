@@ -25,6 +25,8 @@ Provides data for all test classes that are in the same package and inherits to 
 Data sets are special as each defined set of data automatically causes a separate run of all tests of the class it is defined for. So for example: If you execute a test case and have a data set file with three data sets, it will be automatically executed for each and every defined data set unless told otherwise.
 You can control that behaviour with annoations: `@DataSet` and `@SuppressDataSets` 
 
+* We support data set in the following file formats: CSV, XLM and JSON. Please find an example for each format below.
+
 * **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from beeing executed multiple times for data sets. On a method it is the same behaviour but just for that method and it will override any DataSet annotation from class or method.
 
 * **@DataSet**: Can be anntotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to reenable execution for all or individual data sets.
