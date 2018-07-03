@@ -1,6 +1,6 @@
 The context class provides a function to assist with localization. The function `localizedText(String key)` retrieves a string for the key of the current locale. The mapping is stored within file `config/localization.yaml`.
 
-**Example**
+### Example
 Consider having a site to test with different languages (English, Italian and French) and we need to check the underlying text of the login/logout link. The following yaml file contains the expected values in a special hierarchy.
 First there is the locale (default, en_GB, it_IT, fr_FR). Each locale section contains sub sections that in turn may contain other sections. The localization feature now reads that file and uses the configured locale to determine which locale it should use for the current test.
 To get the expected test for login button of the current locale one would write:
