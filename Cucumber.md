@@ -49,7 +49,7 @@ Scenario Outline: Browsing the catalog
 ## Clean up steps in Cucumber
 
 ### How to use dependency injection to share data between the Cucumber steps
-We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
+We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is used to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
 
 1. Add Cucumber PicoContainer to  to your project
 ```xml
