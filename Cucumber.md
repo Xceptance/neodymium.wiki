@@ -8,7 +8,7 @@
 BDD is a technique in agile software development to achieve a close collaboration between the quality assurance and the business analysis parts of the team. The team focuses on the targets of the stakeholders.
 The user stories are written in a natural language that follows a known structure and utilizes certain keywords to provide some kind of API that can be used by the developers later on to implement the test automation.
 
-Cucumber itself is a popular BDD framework that provides some structural elements to organize the test and uses Gherkin as set of keywords to differentiate the different steps. 
+Cucumber itself is a popular BDD framework that provides some structural elements to organize the test and uses [[Gherkin|https://docs.cucumber.io/gherkin/reference/]] a defined set of keywords to differentiate and organize the steps. 
 
 ### Structural elements:
 * **_Feature_** is equivalent to a JUnit test class 
