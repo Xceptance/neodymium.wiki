@@ -49,7 +49,45 @@ Scenario Outline: Browsing the catalog
 ## Browser setup in Cucumber
 Neodymium provides an utility class that can be called statically from you Cucumber support (hook) classes.
 It's called [[Driver|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Driver.java]] and provides the functionality to setup and tear down WebDrivers. 
+You can choose between the following two ways to setup a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands on example here: [[DriverHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java]].
 
+### Setup via the test data
+By calling a Cucumber Given step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `Driver` class to setup the browser.
+
+```java
+@Given("^\"([^\"]*)\" is open$")
+public static void setUp(final String browserProfileName)
+{
+    Driver.setUp(browserProfileName);
+}
+```
+
+Please see the following example for more hand on experience: [[Browse.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Browse.feature]]
+
+
+### Setup via tagging a scenario with the browser profile name
+If you don't need or want the extra step you can create a general before hook, that does the browser setup if it detects a configured browser profile name within the tags of the scenario.
+
+```java
+@Before()
+public static void setUp(Scenario scenario)
+{
+    Driver.setUpWithBrowserTag(scenario);
+}
+```
+Please see the following example for more hand on experience: [[Search.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature]]
+Note: Since we demonstrate both ways of setting up the WebDriver in the same project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
+
+### Tear down
+To tear down the WebDriver you just need to add a general hook. Beware you need to pass an order number below 10000 to run it after all other `After` hooks. Doing so you make sure that the browser will be teared down once all standard `After` steps have been executed.
+
+```java
+@After(order = 100)
+public void tearDown(Scenario scenario)
+{
+    Driver.tearDown(scenario);
+}
+```
 
 
 ## Clean up steps in Cucumber
