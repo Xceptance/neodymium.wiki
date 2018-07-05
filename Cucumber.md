@@ -14,7 +14,7 @@ Cucumber itself is a popular BDD framework that provides some structural element
 ### Structural elements:
 * **_Feature_** is equivalent to a JUnit test class 
 * **_Scenario_** is matching a JUnit test method
-* **_Scenario Outline_** is matching a JUnit test method with an attached test data table(Examples s.b.)
+* **_Scenario Outline_** is matching a JUnit test method with an attached test data table (Examples see below)
 * **_Background_** could be seen as a JUnit @Before annotated method to set up the environment for each test method in the same way
 * **_Examples_** is used to set up test data for a Scenario
 
