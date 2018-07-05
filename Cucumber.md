@@ -86,7 +86,7 @@ Feature: Browse
 Please see the following example for more hand on experience: [[Browse.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Browse.feature]]
 
 ### Setup via tagging a scenario with the browser profile name
-If you don't need or want the extra step you can create a general before hook, that does the browser setup if it detects a configured browser profile name within the tags of the scenario. Beware tagging a test execution with more than on browser profile name will lead to an exception, since it can't be decided which was meant to run.
+If you don't need or want the extra step you can create a general before hook, that does the browser setup if it detects a configured browser profile name within the tags of the scenario. Beware tagging a test execution with more than one browser profile name will lead to an exception, since it can't be decided which was meant to run.
 
 ```java
 @Before()
