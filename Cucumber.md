@@ -77,7 +77,7 @@ public static void setUp(Scenario scenario)
 ```
 Please see the following example for more hand on experience: [[Search.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature]]
 
-Note: Since we demonstrate both ways of setting up the WebDriver in the same project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
+*Note*: Since we demonstrate both ways of setting up the WebDriver in the same demo project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
 
 ### Tear down
 To tear down the WebDriver you just need to add a general hook. Beware you need to pass an order number below 10000 to run it after all other `After` hooks. Doing so you make sure that the browser will be teared down once all standard `After` steps have been executed.
@@ -89,7 +89,6 @@ public void tearDown(Scenario scenario)
     Driver.tearDown(scenario);
 }
 ```
-
 
 ## Clean up steps in Cucumber
 Sometimes test cases need a special setup on execution. In a perfect test world you could just start your test with a new prepared environment but since this can't be realized in every case you need to clean up after the test execution. Cucumber supports hooks to add an `After` step after a scenario but you can't share data between different step without further programming. We present an easy solution to the problem below.
