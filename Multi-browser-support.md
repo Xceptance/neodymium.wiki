@@ -64,7 +64,7 @@ Format: `browserprofile.<configuration tag>.<property>`
 | pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul>
 | headless | NO | Boolean propertey that determines if the browser should run in headless mode. Default value is false. **NOTE**: Currently only supported for Firefox and Chrome
 | acceptInsecureCertificates | NO | A boolean property that decides whether the web driver accepts insecure certificate or not. The default behaviour is the one of the used web driver. <ul><li>`true`: the browser accepts insecure certificates</li><li>`false`: the browser does not accepts insecure certificates</li></ul>
-| arguments | NO | Additional command line arguments for the browser to apply. As you can specify only on 'arguments' property for a browser at a time you need to chain multiple arguments
+| arguments | NO | Additional command line arguments for the browser to apply. As you can specify only on 'arguments' property for a browser at a time you need to chain multiple arguments. Multiple arguments are chained by semicolon (";") e.g.: `-window-position=0,0 ; -window-size=400,300`<br>Google Chrome uses arguments starting with a double dash (e.g. `--headless`) while Mozilla Firefox uses as single dash. However Chrome even understands arguments without a leading dash while Firefox needs to have the dash in front of arguments. With that said it is preferred to use a single dash for each argument regardless the browser you are configuring.  
 
 #### Example
 ```properties
