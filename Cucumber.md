@@ -2,6 +2,7 @@
 
 ### Table of Contents
 * [[Introduction|Cucumber#introduction]]
+* [[Browser setup in Cucumber|Cucumber#browser-setup-in-cucumber]]
 * [[Clean up steps in Cucumber|Cucumber#clean-up-steps-in-cucumber]]
 
 ## Introduction
@@ -45,6 +46,11 @@ Scenario Outline: Browsing the catalog
     | Chrome_1024x768 | Dining          | Main Dishes     | Tuna Steak        |
     | Chrome_1024x768 | Dining          | Sweets          | Colored Sprinkles |
 ```
+## Browser setup in Cucumber
+Neodymium provides an utility class that can be called statically from you Cucumber support (hook) classes.
+It's called [[Driver|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Driver.java]] and provides the functionality to setup and tear down WebDrivers. 
+
+
 
 ## Clean up steps in Cucumber
 Sometimes test cases need a special setup on execution. In a perfect test world you could just start your test with a new prepared environment but since this can't be realized in every case you need to clean up after the test execution. Cucumber supports hooks to add an `After` step after a scenario but you can't share data between different step without further programming. We present an easy solution to the problem below.
