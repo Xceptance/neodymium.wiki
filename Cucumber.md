@@ -76,6 +76,7 @@ public static void setUp(Scenario scenario)
 }
 ```
 Please see the following example for more hand on experience: [[Search.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature]]
+
 Note: Since we demonstrate both ways of setting up the WebDriver in the same project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
 
 ### Tear down
