@@ -13,17 +13,18 @@ Cucumber itself is a popular BDD framework that provides some structural element
 
 ### Structural elements:
 * **_Feature_** is equivalent to a JUnit test class 
-* **_Scenario Outline_** is matching a JUnit test method
+* **_Scenario_** is matching a JUnit test method
+* **_Scenario Outline_** is matching a JUnit test method with an attached test data table(Examples s.b.)
 * **_Background_** could be seen as a JUnit @Before annotated method to set up the environment for each test method in the same way
 * **_Examples_** is used to set up test data for a Scenario
 
 ### Keywords:
 It is good to know that the keywords are just used to build up a more natural language but the implementation it self doesn't differentiate between. This means you could use the And keyword all the time an it wouldn't make a difference for the execution of the script.
-* **_Given_** mostly the start of a scenario, but can be used for prerequisites
-* **_When_** a start to describe the interaction with the page
-* **_Then_** the keyword to bring up validation phrases
-* **_And_** is used to chain all kinds of phrases
-* **_But_** can be used to start and chain any kind of negative phrases
+* `Given`: mostly the start of a scenario, but can be used for prerequisites
+* `When`: a start to describe the interaction with the page
+* `Then`: the keyword to bring up validation phrases
+* `And`: is used to chain all kinds of phrases
+* `But`: can be used to start and chain any kind of negative phrases
 
 ### Example
 The following example show some basic structure of a test case and demonstrates the usage of the keywords.
@@ -52,7 +53,7 @@ It's called [[Driver|https://github.com/Xceptance/neodymium-library/blob/master/
 You can choose between the following two ways to setup a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands on example here: [[DriverHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java]].
 
 ### Setup via the test data
-By calling a Cucumber Given step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `Driver` class to setup the browser.
+By calling a Cucumber `Given` step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `Driver` class to setup the browser.
 
 ```java
 @Given("^\"([^\"]*)\" is open$")
@@ -62,8 +63,27 @@ public static void setUp(final String browserProfileName)
 }
 ```
 
-Please see the following example for more hand on experience: [[Browse.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Browse.feature]]
+The corresponding feature file could look like this. Each row of the example data leads to a WebDriver setup.
 
+```
+@Browse
+Feature: Browse
+
+  Scenario Outline: Browsing the catalog
+    Given "<browser>" is open
+      And homepage is loaded
+     When I choose main category "<categoryName>" and sub category "<subCategoryName>"
+     Then I see category page with "<subCategoryName>" headline
+
+    Examples: 
+      | browser         | categoryName    | subCategoryName |
+      | Chrome_1024x768 | Transportation  | Air Travel      |
+      | Chrome_1024x768 | World of Nature | Animals         |
+      | FF_1024x768     | Dining          | Main Dishes     |
+      | FF_1024x768     | Dining          | Sweets          |
+```
+
+Please see the following example for more hand on experience: [[Browse.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Browse.feature]]
 
 ### Setup via tagging a scenario with the browser profile name
 If you don't need or want the extra step you can create a general before hook, that does the browser setup if it detects a configured browser profile name within the tags of the scenario.
@@ -75,6 +95,32 @@ public static void setUp(Scenario scenario)
     Driver.setUpWithBrowserTag(scenario);
 }
 ```
+
+The corresponding feature file could look like this. Each row of the example data leads to a WebDriver setup.
+
+```
+@Search
+Feature: Searching for products
+
+  Scenario Outline: Searching for existing products
+    Given homepage is loaded
+     When I search for "<searchTerm>"
+     Then I see category page
+      And result page contains searchterm "<searchTerm>" and shows "<expectedCount>" products
+      And product "<productName>" is visible
+
+    @Chrome_1024x768 
+    Examples: 
+      | searchTerm | expectedCount | productName  |
+      | bear       |             3 | Grizzly Bear |
+
+    @FF_1024x768
+    Examples: 
+      | searchTerm | expectedCount | productName                 |
+      | bee        |             9 | Indian Summer: Orange Beech |
+
+```
+
 Please see the following example for more hand on experience: [[Search.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature]]
 
 *Note*: Since we demonstrate both ways of setting up the WebDriver in the same demo project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
