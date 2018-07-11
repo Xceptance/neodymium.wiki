@@ -1,0 +1,41 @@
+## Visual assert
+Using Selenium based test automation you're able to validate that elements exits and are visible, but it's hard to check that a page is displayed the same way as yesterday when you validated the visuals.
+We provide two different approaches. The first is a pixel based comparing algorithm. The second is a machine learning based recognition. Both approaches take a screenshot of the page in the moment when they are called. Those screenshots are compared to other images in the first approach or processed by an artificial intelligence.
+
+### Pixel compare
+The pixel based approach is comparing a taken screenshot with a prepared one using different detection algorithms. There is an option to mask certain areas to remove them from the detection. 
+This feature is in beta state at the moment. You can check out our unit tests to see how to use it in detail. We will add more documentation on this in the future once the API is final.
+
+#### Configuration
+The configuration is done in `config\visualassertion.properties`. Please see [[VisualAssertion.java|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/visual/image/VisualAssertion.java]] for default values and all configuration possibilities.
+
+#### Demo 
+Please see our [[JUnit test cases|https://github.com/Xceptance/neodymium-library/tree/master/src/test/java/com/xceptance/neodymium/tests/visual/pixel]] for more insight on this topic.
+
+### Machine Learning
+The machine learning approach uses feature vectors generated with an edge detection algorithms to train a network. While using the training mode the network is improved with every execution. Each training run is counted as positive example. Once you turn off the training mode the execution the taken screenshoot is tested against the network. An unmatched image will result in an assertion error.
+
+#### Configuration
+The configuration is done in `config\ai.properties`. Please see [[AiConfiguration.java|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/visual/ai/util/AiConfiguration.java]] for default values and all configuration possibilities.
+
+The following settings are the most important:
+| name | description | values |
+|------|-------------|
+| neodymium.ai.enabled | decides if machine learning is enabled | true, false |
+| neodymium.ai.TRAINING | turns on the training mode | true, false |
+| neodymium.ai.WAITINGTIME | waiting time before an screenshot ois taken to make sure the page is loaded | x ms |
+| neodymium.ai.USE_COLOR_FOR_COMPARISON | decides if the color has an effect on the image detection | true, false |
+| neodymium.ai.INTENDED_PERCENTAGE_MATCH | desired percentage value for the self test, until this barrier is confirmed the network will still learn| 0.0 - 1.0 |
+| neodymium.ai.PERCENTAGE_DIFFERENCE| procedural value for the difference level used for comparing the screenshots to another | 0.0 - 1.0 |
+| neodymium.ai.LEARNING_RATE | learn speed of the neural network, greater values are for faster learning but the accuracy can decrease with higher values| 0.0 - 1.0 |
+
+#### Demo
+We demonstrate how to orchestrate this approach in our example projects [[[Machine Learning Java testcase|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/BrowseRandomVisualAssertTest.java]] and [[[Machine Learning Cucumber feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/BrowseRandomVisualAssert.feature]]
+
+In the end visual assertion is realized with the following call.
+```java
+new AI().execute(Context.get().driver, "<groupName>", "<networkName>");
+```
+We recommend using the test case name as "<groupname>" and the name of the asserted page object as "<networkName>" in order to have an comprehensible structure for the test artifacts. You should have a separate network for each page type to prevent that you just train a very complex true.
+
+At first you need to configure your detection properties and activate the training mode. Afterwards you need to run the test case a sufficient time in order to train the networks accordingly. Once this is done you can switch of the training mode and validate that the generated networks cover the validated pages.
