@@ -49,11 +49,11 @@ Scenario Outline: Browsing the catalog
 ```
 ## Browser setup in Cucumber
 Neodymium provides an utility class that can be called statically from you Cucumber support (hook) classes.
-It's called [[Driver|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Driver.java]] and provides the functionality to setup and tear down WebDrivers. 
+It's called [[Driver|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java]] and provides the functionality to setup and tear down WebDrivers. 
 You can choose between the following two ways to setup a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands on example here: [[DriverHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java]].
 
 ### Setup via the test data
-By calling a Cucumber `Given` step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `Driver` class to setup the browser.
+By calling a Cucumber `Given` step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `WebDriverUtils` class to setup the browser.
 
 ```java
 @Given("^\"([^\"]*)\" is open$")
