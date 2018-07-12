@@ -8,7 +8,7 @@ We support the following file formats:
 
 > **NOTE**: This is also the order in which data set files and package test data files are searched
 
-Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the posibility to override it at the same time. 
+Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the possibility to override it at the same time. 
 
 * **Data sets**:
 Contains multiple sets of data for a particular test class. A data set file must have the same name as the test class it is providing data for. For example: A data set file for a class named `foo.java` could be for example `foo.csv` or `foo.json`
@@ -24,6 +24,8 @@ Provides data for all test classes that are in the same package and inherits to 
 ### Data sets
 Data sets are special as each defined set of data automatically causes a separate run of all tests of the class it is defined for. So for example: If you execute a test case and have a data set file with three data sets, it will be automatically executed for each and every defined data set unless told otherwise.
 You can control that behaviour with annoations: `@DataSet` and `@SuppressDataSets` 
+
+* We support data set in the following file formats: CSV, XML and JSON. Please find an example for each format below.
 
 * **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from beeing executed multiple times for data sets. On a method it is the same behaviour but just for that method and it will override any DataSet annotation from class or method.
 
@@ -96,7 +98,7 @@ Please checkout our example project to find more hands on examples e.g. [Registe
 Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on choosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
 
 ## How to use test data
-Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from you test case you can use `DataUtils` class or you can access the underlying hash map directly by using `Context.get().data`
+Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from your test case you can use `DataUtils` class or you can access the underlying hash map directly by using `Context.get().data`
 
 There are a few convinience methods in `DataUtils` that might be handy as these methods offer auto type conversion from string
 

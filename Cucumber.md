@@ -2,27 +2,29 @@
 
 ### Table of Contents
 * [[Introduction|Cucumber#introduction]]
+* [[Browser setup in Cucumber|Cucumber#browser-setup-in-cucumber]]
 * [[Clean up steps in Cucumber|Cucumber#clean-up-steps-in-cucumber]]
 
 ## Introduction
 BDD is a technique in agile software development to achieve a close collaboration between the quality assurance and the business analysis parts of the team. The team focuses on the targets of the stakeholders.
 The user stories are written in a natural language that follows a known structure and utilizes certain keywords to provide some kind of API that can be used by the developers later on to implement the test automation.
 
-Cucumber itself is a popular BDD framework that provides some structural elements to organize the test and uses Gherkin as set of keywords to differentiate the different steps. 
+Cucumber itself is a popular BDD framework that provides some structural elements to orchestrate the test and uses [[Gherkin|https://docs.cucumber.io/gherkin/reference/]] a defined set of keywords to differentiate and organize the steps. 
 
 ### Structural elements:
 * **_Feature_** is equivalent to a JUnit test class 
-* **_Scenario Outline_** is matching a JUnit test method
+* **_Scenario_** is matching a JUnit test method
+* **_Scenario Outline_** is matching a JUnit test method with an attached test data table (Examples see below)
 * **_Background_** could be seen as a JUnit @Before annotated method to set up the environment for each test method in the same way
 * **_Examples_** is used to set up test data for a Scenario
 
 ### Keywords:
 It is good to know that the keywords are just used to build up a more natural language but the implementation it self doesn't differentiate between. This means you could use the And keyword all the time an it wouldn't make a difference for the execution of the script.
-* **_Given_** mostly the start of a scenario, but can be used for prerequisites
-* **_When_** a start to describe the interaction with the page
-* **_Then_** the keyword to bring up validation phrases
-* **_And_** is used to chain all kinds of phrases
-* **_But_** can be used to start and chain any kind of negative phrases
+* `Given`: mostly the start of a scenario, but can be used for prerequisites
+* `When`: a start to describe the interaction with the page
+* `Then`: the keyword to bring up validation phrases
+* `And`: is used to chain all kinds of phrases
+* `But`: can be used to start and chain any kind of negative phrases
 
 ### Example
 The following example show some basic structure of a test case and demonstrates the usage of the keywords.
@@ -45,11 +47,100 @@ Scenario Outline: Browsing the catalog
     | Chrome_1024x768 | Dining          | Main Dishes     | Tuna Steak        |
     | Chrome_1024x768 | Dining          | Sweets          | Colored Sprinkles |
 ```
+## Browser setup in Cucumber
+Neodymium provides an utility class that can be called statically from you Cucumber support (hook) classes.
+It's called [[Driver|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Driver.java]] and provides the functionality to setup and tear down WebDrivers. 
+You can choose between the following two ways to setup a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands on example here: [[DriverHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java]].
+
+### Setup via the test data
+By calling a Cucumber `Given` step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `Driver` class to setup the browser.
+
+```java
+@Given("^\"([^\"]*)\" is open$")
+public static void setUp(final String browserProfileName)
+{
+    Driver.setUp(browserProfileName);
+}
+```
+
+The corresponding feature file could look like this. Each row of the example data leads to a WebDriver setup.
+
+```
+@Browse
+Feature: Browse
+
+  Scenario Outline: Browsing the catalog
+    Given "<browser>" is open
+      And homepage is loaded
+     When I choose main category "<categoryName>" and sub category "<subCategoryName>"
+     Then I see category page with "<subCategoryName>" headline
+
+    Examples: 
+      | browser         | categoryName    | subCategoryName |
+      | Chrome_1024x768 | Transportation  | Air Travel      |
+      | Chrome_1024x768 | World of Nature | Animals         |
+      | FF_1024x768     | Dining          | Main Dishes     |
+      | FF_1024x768     | Dining          | Sweets          |
+```
+
+Please see the following example for more hand on experience: [[Browse.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Browse.feature]]
+
+### Setup via tagging a scenario with the browser profile name
+If you don't need or want the extra step you can create a general before hook, that does the browser setup if it detects a configured browser profile name within the tags of the scenario. Beware tagging a test execution with more than one browser profile name will lead to an exception, since it can't be decided which was meant to run.
+
+```java
+@Before()
+public static void setUp(Scenario scenario)
+{
+    Driver.setUpWithBrowserTag(scenario);
+}
+```
+
+The corresponding feature file could look like this. Each row of the example data leads to a WebDriver setup.
+
+```
+@Search
+Feature: Searching for products
+
+  Scenario Outline: Searching for existing products
+    Given homepage is loaded
+     When I search for "<searchTerm>"
+     Then I see category page
+      And result page contains searchterm "<searchTerm>" and shows "<expectedCount>" products
+      And product "<productName>" is visible
+
+    @Chrome_1024x768 
+    Examples: 
+      | searchTerm | expectedCount | productName  |
+      | bear       |             3 | Grizzly Bear |
+
+    @FF_1024x768
+    Examples: 
+      | searchTerm | expectedCount | productName                 |
+      | bee        |             9 | Indian Summer: Orange Beech |
+
+```
+
+Please see the following example for more hand on experience: [[Search.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature]]
+
+*Note*: Since we demonstrate both ways of setting up the WebDriver in the same demo project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
+
+### Tear down
+To tear down the WebDriver you just need to add a general hook. Beware you need to pass an order number below 10000 to run it after all other `After` hooks. Doing so you make sure that the browser will be teared down once all standard `After` steps have been executed.
+
+```java
+@After(order = 100)
+public void tearDown(Scenario scenario)
+{
+    Driver.tearDown(scenario);
+}
+```
 
 ## Clean up steps in Cucumber
+Sometimes test cases need a special setup on execution. In a perfect test world you could just start your test with a new prepared environment but since this can't be realized in every case you need to clean up after the test execution. Cucumber supports hooks to add an `After` step after a scenario but you can't share data between different step without further programming. We present an easy solution to the problem below.
 
 ### How to use dependency injection to share data between the Cucumber steps
-We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is uses to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
+We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is used to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
 
 1. Add Cucumber PicoContainer to  to your project
 ```xml
@@ -67,4 +158,4 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
    * We introduced this extra class in order to avoid messing up your page objects with data set up for cucumber. One reason is that this would be needlessly executed during the Neodymium test. The other reason is that the a second constructor would be needed, since the Selenide page concept relies on a constructer without arguments and this causes more struggle for the page object code.   
 4. Use dependency injection to read the data. Please see [[UserHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/UserHooks.java]] example.
    * The `GlobalStorage` is passed in via constructor dependency injection into the hook class. 
-   * The `@After` annotation registers a hook after a scenario which is tagged with the tag given to the annotation. See [[Cucumber documentation|https://github.com/cucumber/cucumber/wiki/Hooks]] for more information. 
+   * The `@After` annotation registers a hook after a scenario which is tagged with the tag given to the annotation. See [[Cucumber documentation|https://docs.cucumber.io/cucumber/api/#hooks]] for more information. 
