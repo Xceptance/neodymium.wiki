@@ -23,13 +23,13 @@ Provides data for all test classes that are in the same package and inherits to 
 
 ### Data sets
 Data sets are special as each defined set of data automatically causes a separate run of all tests of the class it is defined for. So for example: If you execute a test case and have a data set file with three data sets, it will be automatically executed for each and every defined data set unless told otherwise.
-You can control that behaviour with annoations: `@DataSet` and `@SuppressDataSets` 
+You can control that behaviour with annotations: `@DataSet` and `@SuppressDataSets` 
 
 * We support data set in the following file formats: CSV, XML and JSON. Please find an example for each format below.
 
 * **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from beeing executed multiple times for data sets. On a method it is the same behaviour but just for that method and it will override any DataSet annotation from class or method.
 
-* **@DataSet**: Can be anntotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to reenable execution for all or individual data sets.
+* **@DataSet**: Can be annotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to reenable execution for all or individual data sets.
 DataSet annotation can be parameterized to reference a specific data set. One could refer them by using an integer (value) or by using a string (id) 
   * value: `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1) 
   * id: `@DataSet(id = "Jebediah's data set")` an string value that refers to an data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
@@ -62,7 +62,7 @@ On execution of the code above Eclipse' JUnit view will display the following ou
 ![](images/eclipse_junit_view_example_1.png "")
 
 #### Example 2
-> **NOTE**: use same csv file as above
+> **NOTE**: use same CSV file as above
 ```Java
 @RunWith(NeodymiumRunner.class)
 @SuppressDataSets // disables data set support for the whole class
@@ -95,12 +95,12 @@ public class MyTest
 Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
 ### Package test data
-Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on choosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
+Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on chosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
 
 ## How to use test data
-Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from your test case you can use `DataUtils` class or you can access the underlying hash map directly by using `Context.get().data`
+Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from your test case you can use [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java]] class or you can access the underlying hash map directly by using `Neodymium.dataValue("<key>")` from the [[Neodymium|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java]] context class.
 
-There are a few convinience methods in `DataUtils` that might be handy as these methods offer auto type conversion from string
+There are a few convenience methods in `DataUtils` that might be handy as these methods offer auto type conversion from string
 
 Method | Description
 --- | ---

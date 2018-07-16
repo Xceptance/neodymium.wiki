@@ -34,7 +34,7 @@ We demonstrate how to orchestrate this approach in our example projects [[[Machi
 
 In the end visual assertion is realized with the following call.
 ```java
-new AI().execute(Context.get().driver, "<groupName>", "<networkName>");
+new AI().execute(Neodymium.getDriver(), "<groupName>", "<networkName>");
 ```
 We recommend using the test case name as "<groupname>" and the name of the asserted page object as "<networkName>" in order to have an comprehensible structure for the test artifacts. You should have a separate network for each page type to prevent that you just train a very complex true.
 
