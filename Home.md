@@ -29,7 +29,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. [[Test data provider]] (Support, Configuration, DataUtils)
    1. [[Neodymium context]] (Configuration)
    1. [[Localization]]
-1. How tos
+1. How-tos
    1. [[How to set up a WebDriver]]
    1. How to use [[Allure Reports]]
    1. [[How to use Saucelabs]]
