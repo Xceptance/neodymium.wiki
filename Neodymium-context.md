@@ -1,4 +1,6 @@
-The [[Neodymium|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java]] context is a helper class that gives you handy access to certain useful methods and properties as well as the current threads web driver object.
+The [[Neodymium|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java]] context is a helper class that gives you handy access to certain useful methods and properties. In general all tests methods will be executed in a thread which has its own context.
+The context contains all [[test data]] as well as the used web driver, localization data and also an instance of [[NeodymiumConfiguration|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java]] for this test method. This enables you to access and change settings and test data within a test for exactly that test without interferring other tests.
+**NOTE**: In case you need to clear current thread context use `Neodymium.clearThreadContext()`.
 
 ### Data
 If you need access to your test data you can use ```Neodymium.dataValue("<dataKey>")```. Please see [[Test data provider]] for information and convenience methods for this topic.
