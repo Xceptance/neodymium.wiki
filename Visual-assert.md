@@ -13,6 +13,18 @@ This feature is in beta state at the moment. You can check out our unit tests to
 #### Configuration
 The configuration is done in `config\visualassertion.properties`. Please see [[VisualAssertion.java|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/visual/image/VisualAssertion.java]] for default values and all configuration possibilities.
 
+| name | value | description |
+| ---- | ------------- | ----------- |
+| neodymium.visualassertion.algorithm | EXACT, FUZZY (default), COLORFUZZY | the algorithm used for comparison |
+| neodymium.visualassertion.tolerance.colors | 0 - 1 (default 0.1) | Tolerance (percentage) for Eucledian color distance of two pixel |
+| neodymium.visualassertion.tolerance.pixels | 0 - 1 (default 0.1) | Tolerance (percentage) of pixels of an block that are allowed to differ. Only used for FUZZY comparison mode | 
+| neodymium.visualassertion.fuzzy.blocksize.xy | 10 | Side length of a comparison block for the FUZZY algorithm |
+| neodymium.visualassertion.onFailure.createDifferenceImage | Boolean (default true) | create a diffence image in grayscale with black background |
+| neodymium.visualassertion.trainingsMode | Boolean (default true) | Toggles image comparison trainings mode |
+| neodymium.visualassertion.mask.close | Boolean (default false) | Flag whether the masked area shall be increased to better mask content changes that are valid |
+| neodymium.visualassertion.mask.close.width | integer (default 10) |  Size of the masking area when a pixel is found to be different when in training mode. Image this as a black stamp in this size. The middle of the stamp is where the difference pixel is, so you get a nice area around it marked to be ignored as well |
+| neodymium.visualassertion.mask.close.height | integer (default 10) |  see neodymium.visualassertion.mask.close.width |
+
 #### Demo 
 Please see our [[JUnit test cases|https://github.com/Xceptance/neodymium-library/tree/master/src/test/java/com/xceptance/neodymium/tests/visual/pixel]] for more insight on this topic.
 
