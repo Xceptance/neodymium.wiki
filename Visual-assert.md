@@ -39,15 +39,15 @@ The following settings are the most important:
 
 
 
-| name | description | values |
-|------|-------------|--------|
-| neodymium.ai.enabled | decides if machine learning is enabled | true, false |
-| neodymium.ai.TRAINING | turns on the training mode | true, false |
-| neodymium.ai.WAITINGTIME | waiting time before an screenshot ois taken to make sure the page is loaded | x ms |
-| neodymium.ai.USE_COLOR_FOR_COMPARISON | decides if the color has an effect on the image detection | true, false |
-| neodymium.ai.INTENDED_PERCENTAGE_MATCH | desired percentage value for the self test, until this barrier is confirmed the network will still learn| 0.0 - 1.0 |
-| neodymium.ai.PERCENTAGE_DIFFERENCE| procedural value for the difference level used for comparing the screenshots to another | 0.0 - 1.0 |
-| neodymium.ai.LEARNING_RATE | learn speed of the neural network, greater values are for faster learning but the accuracy can decrease with higher values| 0.0 - 1.0 |
+| name | values | description |
+|------|--------|-------------|
+| neodymium.ai.enabled | true, false | decides if machine learning is enabled |
+| neodymium.ai.TRAINING | true, false | turns on the training mode |
+| neodymium.ai.WAITINGTIME | x ms | waiting time before an screenshot ois taken to make sure the page is loaded |
+| neodymium.ai.USE_COLOR_FOR_COMPARISON | true, false | decides if the color has an effect on the image detection |
+| neodymium.ai.INTENDED_PERCENTAGE_MATCH | 0.0 - 1.0| desired percentage value for the self test, until this barrier is confirmed the network will still learn |
+| neodymium.ai.PERCENTAGE_DIFFERENCE | 0.0 - 1.0 | procedural value for the difference level used for comparing the screenshots to another  |
+| neodymium.ai.LEARNING_RATE | 0.0 - 1.0 | learn speed of the neural network, greater values are for faster learning but the accuracy can decrease with higher values |
 
 #### Demo
 We demonstrate how to orchestrate this approach in our example projects [[[Machine Learning Java testcase|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/BrowseRandomVisualAssertTest.java]] and [[[Machine Learning Cucumber feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/BrowseRandomVisualAssert.feature]]
