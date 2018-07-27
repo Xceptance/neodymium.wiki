@@ -35,8 +35,12 @@ The machine learning approach uses feature vectors generated with an edge detect
 The configuration is done in `config\ai.properties`. Please see [[AiConfiguration.java|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/visual/ai/util/AiConfiguration.java]] for default values and all configuration possibilities.
 
 The following settings are the most important:
+
+
+
+
 | name | description | values |
-|------|-------------|
+|------|-------------|--------|
 | neodymium.ai.enabled | decides if machine learning is enabled | true, false |
 | neodymium.ai.TRAINING | turns on the training mode | true, false |
 | neodymium.ai.WAITINGTIME | waiting time before an screenshot ois taken to make sure the page is loaded | x ms |
