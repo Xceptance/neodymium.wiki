@@ -3,7 +3,7 @@ Using Selenium based test automation you're able to validate that elements exits
 We provide two different approaches. The first is a pixel based comparing algorithm. The second is a machine learning based recognition. Both approaches take a screenshot of the page in the moment when they are called. Those screenshots are compared to other images in the first approach or processed by an artificial intelligence.
 
 ### Pixel compare
-The pixel based approach is comparing a taken screenshot with a prepared one using different detection algorithms. There is an option to mask certain areas to remove them from the detection. 
+The pixel based approach compares a taken screenshot with a prepared one using different detection algorithms. There is an option to mask certain areas to remove them from the detection. 
 This feature is in beta state at the moment. You can check out our unit tests to see how to use it in detail. We will add more documentation on this in the future once the API is final.
 
 #### Configuration
