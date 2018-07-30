@@ -1,10 +1,11 @@
-## Test Properties
+## Test properties
 
 Neodymium combines a couple of frameworks that all have their own configuration needs which also effects test execution. Most of these properties can be defined/overwritten with environment variables. However since this is an awkward way of configuration we introduced the file: `config/test.properties`
 The file contains a collection of properties that is used to configure some aspects of the used frameworks. It doesn't cover all of the possible configurations for all the frameworks we've integrated.
-Have a look at this file since is lists all supported properties as well as their default values and its purpose.
+Have a look at this [[file|https://github.com/Xceptance/neodymium-library/blob/master/config/test.properties]] since it lists all supported properties as well as their default values and its purpose. 
+We use [[Owner|http://owner.aeonbits.org/]] a framework to write powerful and flexible properties without in order to avoid writing all the boilerplate code. If you are in need of your own set of global properties we encourage you to give Owner a try.
 
-### Neodymium Properties
+### Neodymium properties
 
 Property | Default value | Description
 -------- | ------------- | -----------
@@ -19,13 +20,13 @@ neodymium.url.site | &lt;none&gt; | The site/channel part of the url
 Property | Default value | Description
 -------- | ------------- | -----------
 neodymium.locale | en_US | The locale that should be used to lookup translations in localization feature
-neodymium.localization.file | config/localization.yaml | Path to the yaml formatted file that contains localized (translated) data for the site
+neodymium.localization.file | config/localization.yaml | Path to the YAML formatted file that contains localized (translated) data for the site
 
 ### Basic authentication properties
 
 Property | Description
 -------- | -----------
-neodymium.basicauth.username | Username that should be used for basic authentification 
+neodymium.basicauth.username | Username that should be used for basic authentification
 neodymium.basicauth.password | Password that should be used for basic authentification
 
 ### Selenide properties
@@ -56,19 +57,17 @@ neodymium.context.device.breakpoint.xlarge | 1200 (pixel) | Maximum browser widt
 Property | Default value | Description
 -------- | ------------- | -----------
 neodymium.javaScriptUtils.timeout | 2000 (ms) | The amount of time to wait until JavaScript is considered to finished execution. Used by "until" function of JavaScriptUtils.
-neodymium.javaScriptUtils.pollingInterval | 200 | The interval at which "until" function checks whether conditions are fullfilled.
-neodymium.javaScriptUtils.javascriptMustHaveBeenActive | true | Indicates that any JavaScript must have run on the web site in order to count the site as loaded.
+neodymium.javaScriptUtils.pollingInterval | 200 | The interval at which "until" function checks whether conditions are fulfilled.
+neodymium.javaScriptUtils.jQueryIsRequired | true | Indicates that jQuery must be on the page and available in order to count the site as loaded.
 neodymium.javaScriptUtils.loading.animationSelector | | Designed to select a loading animation to indicate if site loading has finished or not.  
 
-
-
-## Credentials Properties
+## Credentials properties
 
 Since we support plattforms like SauceLabs and BrowserStack there is a need to store credentials to access their service. In order to use these service you need to provide an URL as well as credentials to access. Both platforms use Selenium Grid protocol which is used to remote control a web browser in the cloud. You can also setup your own browser cloud with Selenium Grid.
 
-Look at the credentials template. It's designed for accessing only browser automation services which usually use an URL, username and a password respective access key. These credentials are needed to access the services that allow you to use remote browser to exectute your tests. SauceLabs usually doesn't use a password. They use an access key which is different from your password and which can be accessed through their web site. So keep that in mind if you want to use such services.
+Look at the credentials template. It's designed for accessing only browser automation services which usually use an URL, username and a password respective access key. These credentials are needed to access the services that allow you to use remote browser to execute your tests. SauceLabs usually doesn't use a password. They use an access key which is different from your password and which can be accessed through their web site. So keep that in mind if you want to use such services.
 
-In the example below there is an Firefox configuraition that references the SauceLabs account from credentials file. The connection is made by the key pattern of the credentials file. `browserprofile.testEnvironment.saucelabs.*` defines a test environment named `saucelabs` which can be referenced in the browser settings as a `testEnvironment`. That actually means that in order to create that particular web driver defined in `browser.properties` the information from `credentials.properties` will be taken into account.
+In the example below there is an Firefox configuration that references the SauceLabs account from credentials file. The connection is made by the key pattern of the credentials file. `browserprofile.testEnvironment.saucelabs.*` defines a test environment named `saucelabs` which can be referenced in the browser settings as a `testEnvironment`. That actually means that in order to create that particular web driver defined in `browser.properties` the information from `credentials.properties` will be taken into account.
 Note: There is only a `credentials.properties.template` file which needs to be renamed to `credentials.properties`   
 
 `config/credentials.properties`
@@ -85,4 +84,4 @@ browserprofile.FF_1024x768.name = Firefox
 browserprofile.FF_1024x768.browser = firefox
 browserprofile.FF_1024x768.browserResolution = 1024x768
 browserprofile.FF_1024x768.testEnvironment = saucelabs
-```  
+```
