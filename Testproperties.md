@@ -29,6 +29,22 @@ Property | Description
 neodymium.basicauth.username | Username that should be used for basic authentification
 neodymium.basicauth.password | Password that should be used for basic authentification
 
+### Proxy configuration  properties
+HTTP proxy settings. Specify host and port of the proxy server and whether it should be used at all.
+If the proxy requires user authentication, make sure to provide the credentials needed.
+You may also configure a comma separated list of hosts that can be used directly, thus bypassing the proxy. 
+Note that the host definitions are interpreted as regular expressions so ensure proper use of escape characters.
+
+Property | Description
+-------- | -----------
+neodymium.proxy | Decide whether or not a proxy is used (Default: false)
+neodymium.proxy.host | The host of the proxy 
+neodymium.proxy.port | The host of the proxy 
+neodymium.proxy.bypassForHosts | The host of the proxy
+neodymium.proxy.socket.userName | The socket username of the proxy
+neodymium.proxy.socket.password | The socket password of the proxy
+neodymium.proxy.socket.version | The socket version of the proxy
+
 ### Selenide properties
 
 Property | Default value | Description
