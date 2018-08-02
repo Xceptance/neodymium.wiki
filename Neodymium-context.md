@@ -20,7 +20,7 @@ If need to take special action because of the used browser you can retrieve the 
 There are convenience functions that help to determine what's the current device is. Since website's are optimized for different devices categories today they might look different dependent on the device. So there is a need to distinguish the current look of the current site in order to use other or special locators for elements. Typically the browser window width will be used to determine how the web site appears.
 The following methods can be used within the test case to react on the currents browsers viewport width. 
 
-**NOTE**: These values are default values which can be configured in the file `config/test.properties`
+**NOTE**: These values are default values which can be configured in the file `config/neodymium.properties`
 
 | Function | Description | 
 |----------|-------------|

@@ -1,8 +1,8 @@
 ## Test properties
 
-Neodymium combines a couple of frameworks that all have their own configuration needs which also effects test execution. Most of these properties can be defined/overwritten with environment variables. However since this is an awkward way of configuration we introduced the file: `config/test.properties`
+Neodymium combines a couple of frameworks that all have their own configuration needs which also effects test execution. Most of these properties can be defined/overwritten with environment variables. However since this is an awkward way of configuration we introduced the file: `config/neodymium.properties`
 The file contains a collection of properties that is used to configure some aspects of the used frameworks. It doesn't cover all of the possible configurations for all the frameworks we've integrated.
-Have a look at this [[file|https://github.com/Xceptance/neodymium-library/blob/master/config/test.properties]] since it lists all supported properties as well as their default values and its purpose. 
+Have a look at this [[file|https://github.com/Xceptance/neodymium-library/blob/master/config/neodymium.properties]] since it lists all supported properties as well as their default values and its purpose. 
 We use [[Owner|http://owner.aeonbits.org/]] a framework to write powerful and flexible properties without in order to avoid writing all the boilerplate code. If you are in need of your own set of global properties we encourage you to give Owner a try.
 
 ### Neodymium properties
@@ -43,7 +43,7 @@ neodymium.debugUtils.highlight | false | Should elements highlighted that are se
 neodymium.debugUtils.highlight.duration | 100 (ms) | How long should an element be highlighted
 neodymium.junit.viewmode | tree | How to display test execution in Eclipse JUnit view. tree - a hierarchical representation, flat - a flat list of tests
 
-### Context properties
+###  Neodymium context properties
 Responsive design breakpoints. Determines at which page width a site is considered to be displayed on a small, medium, large oder extra large device.
 
 Property | Default value | Description

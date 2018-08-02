@@ -7,7 +7,7 @@ Highlighting an element takes as long as the configured duration. Afterwards the
 In case no duration is specified we use 100 milliseconds as default duration.
 
 #### Configuration
-The configurations are stored in the file `config/test.properties`
+The configurations are stored in the file `config/neodymium.properties`
 
 | Property |  Description |
 | -------- | ------------ |
