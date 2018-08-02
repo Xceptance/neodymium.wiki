@@ -3,7 +3,7 @@ Using Selenium based test automation you're able to validate that elements exits
 We provide two different approaches. The first is a pixel based comparing algorithm. The second is a machine learning based recognition. Both approaches take a screenshot of the page in the moment when they are called. Those screenshots are compared to other images in the first approach or processed by an artificial intelligence.
 
 ### Pixel compare
-The pixel based approach compares a taken screenshot with a prepared one using different detection algorithms. There is an option to mask certain areas to remove them from the detection. Currently there are three different type for comparion:
+The pixel based approach compares a taken screenshot with a prepared one using different detection algorithms. There is an option to mask certain areas to remove them from the detection. Currently there are three different types for comparison:
  * **exact match**: Does not use any thresholds, checks for exact pixel by pixel match
  * **color fuzzy**: Uses color (Euclidean distance) and pixel difference thresholds that determine when the difference in a block of pixels is a error. First the difference in color between each pixel in a block is checked, if the number of pixels, for which the color difference is too high, exceeds the number limit in one block, those differences are seen as error and marked.
  * **fuzzy**: Only uses a color threshold to determine a layout error. One detected difference will fail the test. Based on a comparison algorithm (Euclidean distance for colors) from http://www.compuphase.com/cmetric.htm  The algorithm is based on experiments with people, not theoretics.
@@ -56,6 +56,6 @@ In the end visual assertion is realized with the following call.
 ```java
 new AI().execute(Neodymium.getDriver(), "<groupName>", "<networkName>");
 ```
-We recommend using the test case name as "<groupname>" and the name of the asserted page object as "<networkName>" in order to have an comprehensible structure for the test artifacts. You should have a separate network for each page type to prevent that you just train a very complex true.
+We recommend using the test case name as "<groupName>" and the name of the asserted page object as "<networkName>" in order to have an comprehensible structure for the test artifacts. You should have a separate network for each page type to prevent that you just train a very complex true.
 
 At first you need to configure your detection properties and activate the training mode. Afterwards you need to run the test case a sufficient time in order to train the networks accordingly. Once this is done you can switch of the training mode and validate that the generated networks cover the validated pages.
