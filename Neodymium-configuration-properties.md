@@ -1,11 +1,14 @@
-## Test properties
+## Configuration via properties files
 
 Neodymium combines a couple of frameworks that all have their own configuration needs which also effects test execution. Most of these properties can be defined/overwritten with environment variables. However since this is an awkward way of configuration we introduced the file: `config/neodymium.properties`
 The file contains a collection of properties that is used to configure some aspects of the used frameworks. It doesn't cover all of the possible configurations for all the frameworks we've integrated.
 Have a look at this [[file|https://github.com/Xceptance/neodymium-library/blob/master/config/neodymium.properties]] since it lists all supported properties as well as their default values and its purpose. 
 We use [[Owner|http://owner.aeonbits.org/]] a framework to write powerful and flexible properties without in order to avoid writing all the boilerplate code. If you are in need of your own set of global properties we encourage you to give Owner a try.
 
-### Neodymium properties
+## Neodymium properties
+The following properties can be configured in the `config/neodymium.properties` file. Those properties can be accessed via `Neodymium.configuration().[propertyGetterMethod]()`.
+
+### Url properties
 
 Property | Default value | Description
 -------- | ------------- | -----------
@@ -28,22 +31,6 @@ Property | Description
 -------- | -----------
 neodymium.basicauth.username | Username that should be used for basic authentification
 neodymium.basicauth.password | Password that should be used for basic authentification
-
-### Proxy configuration  properties
-HTTP proxy settings. Specify host and port of the proxy server and whether it should be used at all.
-If the proxy requires user authentication, make sure to provide the credentials needed.
-You may also configure a comma separated list of hosts that can be used directly, thus bypassing the proxy. 
-Note that the host definitions are interpreted as regular expressions so ensure proper use of escape characters.
-
-Property | Description
--------- | -----------
-neodymium.proxy | Decide whether or not a proxy is used (Default: false)
-neodymium.proxy.host | The host of the proxy 
-neodymium.proxy.port | The host of the proxy 
-neodymium.proxy.bypassForHosts | The host of the proxy
-neodymium.proxy.socket.userName | The socket username of the proxy
-neodymium.proxy.socket.password | The socket password of the proxy
-neodymium.proxy.socket.version | The socket version of the proxy
 
 ### Selenide properties
 
@@ -76,6 +63,19 @@ neodymium.javaScriptUtils.timeout | 2000 (ms) | The amount of time to wait until
 neodymium.javaScriptUtils.pollingInterval | 200 | The interval at which "until" function checks whether conditions are fulfilled.
 neodymium.javaScriptUtils.jQueryIsRequired | true | Indicates that jQuery must be on the page and available in order to count the site as loaded.
 neodymium.javaScriptUtils.loading.animationSelector | | Designed to select a loading animation to indicate if site loading has finished or not.  
+
+### Proxy configuration  properties
+HTTP proxy settings. Specify host and port of the proxy server and whether it should be used at all. If the proxy requires user authentication, make sure to provide the credentials needed. You may also configure a comma separated list of hosts that can be used directly, thus bypassing the proxy. Note that the host definitions are interpreted as regular expressions so ensure proper use of escape characters. Beside the `config/neodymium.properties` file the proxy configuration can be also be configured within a `config/proxy.properties` file. In case you need a separate file for CI environments.
+
+Property | Description
+-------- | -----------
+neodymium.proxy | Decide whether or not a proxy is used (Default: false)
+neodymium.proxy.host | The host of the proxy 
+neodymium.proxy.port | The host of the proxy 
+neodymium.proxy.bypassForHosts | The host of the proxy
+neodymium.proxy.socket.userName | The socket username of the proxy
+neodymium.proxy.socket.password | The socket password of the proxy
+neodymium.proxy.socket.version | The socket version of the proxy
 
 ## Credentials properties
 
