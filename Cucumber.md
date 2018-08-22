@@ -19,7 +19,7 @@ Cucumber itself is a popular BDD framework that provides some structural element
 * **_Examples_** is used to set up test data for a Scenario
 
 ### Keywords:
-It is good to know that the keywords are just used to build up a more natural language but the implementation it self doesn't differentiate between. This means you could use the And keyword all the time an it wouldn't make a difference for the execution of the script.
+It is good to know that the keywords are just used to build up a more natural language but the implementation it self doesn't differentiate between. This means you could use the And keyword all the time and it wouldn't make a difference for the execution of the script.
 * `Given`: mostly the start of a scenario, but can be used for prerequisites
 * `When`: a start to describe the interaction with the page
 * `Then`: the keyword to bring up validation phrases
