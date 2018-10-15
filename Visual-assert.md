@@ -50,7 +50,7 @@ The following settings are the most important:
 | neodymium.ai.LEARNING_RATE | 0.0 - 1.0 | learn speed of the neural network, greater values are for faster learning but the accuracy can decrease with higher values |
 
 #### Demo
-We demonstrate how to orchestrate this approach in our example projects [[[Machine Learning Java testcase|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/BrowseRandomVisualAssertTest.java]] and [[[Machine Learning Cucumber feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/BrowseRandomVisualAssert.feature]]
+We demonstrate how to orchestrate this approach in our example projects [[Machine Learning Java testcase|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/BrowseRandomVisualAssertTest.java]] and [[Machine Learning Cucumber feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/BrowseRandomVisualAssert.feature]]
 
 In the end visual assertion is realized with the following call.
 ```java
