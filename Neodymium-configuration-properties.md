@@ -9,8 +9,8 @@ We use [[Owner|http://owner.aeonbits.org/]] a framework to write powerful and fl
 The following properties can be configured in the `config/neodymium.properties` file. Those properties can be accessed via `Neodymium.configuration().[propertyGetterMethod]()`.
 
 Those properties can be overwritten in the following way/order (The sytem environment overwrites everything):
- * the standard way via neodymium.properties
- * configure your development environment via  dev-neodymium.properties (This file should not committed)
+ * the standard way via `config/neodymium.properties`
+ * configure your development environment via `config/dev-neodymium.properties` (This file should not be committed)
  * a temporary properties file to change the configuration for a single test case during runtime (ConfigFactory.setProperty("neodymium.temporaryConfigFile", "file:PATH/[temporaryFile].properties")
  * System.getProperties() (passing configuration properties via the `-D` switch on command line)
  * System.getenv() (set configuration properties via your your system environment e.g. PATH) 

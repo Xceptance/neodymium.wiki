@@ -30,8 +30,11 @@ Neodymium creates the browser instance according to the configuration, injects t
 BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 
 ### Browser profile configuration
-Browser configurations are stored in the file `config/browser.properties`
-Since it is a property file a special format is needed to define a configuration.
+Browser configurations are stored in the file `config/browser.properties`. Since it is a property file a special format is needed to define a configuration.
+
+You can overwrite it the following way:
+ * the standard way via `config/browser.properties`
+ * configure your development environment via `config/dev-browser.properties` (This file should not be committed)
 
 Format: `browserprofile.<configuration tag>.<property>`
 
@@ -67,4 +70,4 @@ browserprofile.Chrome_1600x1200.browserResolution = 1600x1200
 browserprofile.Firefox_1500x1000.name = Firefox 1500x1000
 browserprofile.Firefox_1500x1000.browser = firefox
 browserprofile.Firefox_1500x1000.browserResolution = 1500x1000
-``` 
+```
