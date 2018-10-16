@@ -9,13 +9,13 @@ You can download the common ones here:
 * [[InternetExplorerDriver|https://www.microsoft.com/en-us/download/details.aspx?id=44069]]
 * [[GhostDriver (PhantomJS)|https://github.com/detro/ghostdriver/releases]]
 
-After downloading you can configure them in the `config/browser.properties` file.
+After downloading you can configure them in the `config/neodymium.properties` file.
 Find the line that is matching the WebDriver of your choice
 e.g. `neodymium.webDriver.chrome.pathToDriverServer =  C:/dev/webdriver/chromedriver.exe`
 
 ## Setup a specific browser
-Sometimes the browser of your choice is not configured in your system path and the WebDriver is not able to find it. Or you would like to test a certain browser e.g. a developer edition or an extended service release. You need to configure the path to the browser in the `config/browser.properties` file. 
+Sometimes the browser of your choice is not configured in your system path and the WebDriver is not able to find it. Or you would like to test a certain browser e.g. a developer edition or an extended service release. You need to configure the path to the browser in the `config/neodymium.properties` file. 
 
 e.g. `neodymium.webDriver.firefox.pathToBrowser =  C:/Program Files (x86)/Mozilla Firefox/firefox.exe`
 
-More documentation on the settings within the `config/browser.properties` can be found on the [[Multi browser support]] page.
+More documentation on the settings within the `config/neodymium.properties` can be found on the [[Multi browser support]] page.

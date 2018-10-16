@@ -29,17 +29,7 @@ Neodymium creates the browser instance according to the configuration, injects t
 
 BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 
-### Browser behavior configuration
-The browser behavior describes how the browser in general conducts during test. There are a couple of properties that you can use to alter that.
-
-| Property | Description |
-| -------- | ----------- |
-| neodymium.webDriver.reuseDriver | a `boolean` property indicating whether to use a single driver instance for all tests (defaults to false)
-| neodymium.webDriver.keepBrowserOpen | a `boolean` property indicating whether to keep browser open after test has finished<br>**NOTE:** The webdriver process might stay alive even if you close the browser afterwards
-|neodymium.webDriver.keepBrowserOpenOnFailure | a `boolean` property indicating whether to keep the browser instance open only if the test fails<br>**NOTE:**  The webdriver process might stay alive even if you close the browser afterwards 
-
-
-### Browser configuration
+### Browser profile configuration
 Browser configurations are stored in the file `config/browser.properties`
 Since it is a property file a special format is needed to define a configuration.
 
@@ -52,19 +42,19 @@ Format: `browserprofile.<configuration tag>.<property>`
 
 | Property | Mandatory | Description |
 | -------- | ---------:| --------- |
-| name | YES | is a more detailed name of this browser/device test. This name will be used for reporting
-| browser | YES | determines what browser will be used for this test. Valid values are `iphone`, `ipad`, `android`, `firefox`, `chrome`, `internetexplorer`, `safari`
-| version | YES if used for device emulation | determines which version of the browser should be used **OR** determines the version of the OS of an emulated device by default version references the browser version, but in case of saucelabs device emulation usage it may be used for the OS version instead
-| browserResolution | NO | determines width and height of the browser window. If not specified the default will be used instead not applicable for mobile device emulation can be defined as e.g. `1200x900` or `1200X900` or `1200,900`
-| screenResolution | NO | determines width and height of the emulated operating system only applicable for Windows, Linux and MacOS devices can be defined as e.g. `1280x1024` or `1280X1024` or `1280,1024`
-| platform | NO | defines on which (emulated) platform the test should run. See [SauceLabs Platform-Configurator](https://wiki.saucelabs.com/display/DOCS/Platform+Configurator) for further more information
-| deviceOrientation | NO | defines the screen orientation. only for mobile/tablet device emulation valid values: `portrait` or `landscape`
-| testEnvironment | NO | determines where the testcase will be executed. possible values are `local` and `saucelabs`. **NOTE**: you only need to set this property if you want to use saucelabs as test environment. by default the value `local` is assumed.
-| chromeEmulationProfile | NO | A special property that contains a device name that should be emulated. This property is for chrome only. See chrome device emulation features for valid strings. **NOTE**: Currently are only from chrome predefined devices supported.
-| pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul>
-| headless | NO | Boolean propertey that determines if the browser should run in headless mode. Default value is false. **NOTE**: Currently only supported for Firefox and Chrome
-| acceptInsecureCertificates | NO | A boolean property that decides whether the web driver accepts insecure certificate or not. The default behaviour is the one of the used web driver. <ul><li>`true`: the browser accepts insecure certificates</li><li>`false`: the browser does not accepts insecure certificates</li></ul>
-| arguments | NO | Additional command line arguments for the browser to apply. As you can specify only on 'arguments' property for a browser at a time you need to chain multiple arguments. Multiple arguments are chained by semicolon (";") e.g.: `-window-position=0,0 ; -window-size=400,300`<br>Google Chrome uses arguments starting with a double dash (e.g. `--headless`) while Mozilla Firefox uses as single dash. However Chrome even understands arguments without a leading dash while Firefox needs to have the dash in front of arguments. With that said it is preferred to use a single dash for each argument regardless the browser you are configuring.  
+| name | YES | is a more detailed name of this browser/device test. This name will be used for reporting |
+| browser | YES | determines what browser will be used for this test. Valid values are `iphone`, `ipad`, `android`, `firefox`, `chrome`, `internetexplorer`, `safari` |
+| version | YES if used for device emulation | determines which version of the browser should be used **OR** determines the version of the OS of an emulated device by default version references the browser version, but in case of saucelabs device emulation usage it may be used for the OS version instead |
+| browserResolution | NO | determines width and height of the browser window. If not specified the default will be used instead not applicable for mobile device emulation can be defined as e.g. `1200x900` or `1200X900` or `1200,900` |
+| screenResolution | NO | determines width and height of the emulated operating system only applicable for Windows, Linux and MacOS devices can be defined as e.g. `1280x1024` or `1280X1024` or `1280,1024` |
+| platform | NO | defines on which (emulated) platform the test should run. See [SauceLabs Platform-Configurator](https://wiki.saucelabs.com/display/DOCS/Platform+Configurator) for further more information |
+| deviceOrientation | NO | defines the screen orientation. only for mobile/tablet device emulation valid values: `portrait` or `landscape` |
+| testEnvironment | NO | determines where the testcase will be executed. possible values are `local` and `saucelabs`. **NOTE**: you only need to set this property if you want to use saucelabs as test environment. by default the value `local` is assumed. |
+| chromeEmulationProfile | NO | A special property that contains a device name that should be emulated. This property is for chrome only. See chrome device emulation features for valid strings. **NOTE**: Currently are only from chrome predefined devices supported. |
+| pageLoadStrategy | NO | This property defines when the web driver will return from a page load. Value can be normal, eager or non <ul><li>`normal`: (default) call returns when load event was fired</li><li>`eager`:  returns when DOMContentLoaded event was fired</li><li>`none`: returns immediately</li></ul> |
+| headless | NO | Boolean propertey that determines if the browser should run in headless mode. Default value is false. **NOTE**: Currently only supported for Firefox and Chrome |
+| acceptInsecureCertificates | NO | A boolean property that decides whether the web driver accepts insecure certificate or not. The default behaviour is the one of the used web driver. <ul><li>`true`: the browser accepts insecure certificates</li><li>`false`: the browser does not accepts insecure certificates</li></ul> |
+| arguments | NO | Additional command line arguments for the browser to apply. As you can specify only on 'arguments' property for a browser at a time you need to chain multiple arguments. Multiple arguments are chained by semicolon (";") e.g.: `-window-position=0,0 ; -window-size=400,300`<br>Google Chrome uses arguments starting with a double dash (e.g. `--headless`) while Mozilla Firefox uses as single dash. However Chrome even understands arguments without a leading dash while Firefox needs to have the dash in front of arguments. With that said it is preferred to use a single dash for each argument regardless the browser you are configuring. |
 
 #### Example
 ```properties
