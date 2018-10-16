@@ -49,12 +49,12 @@ The following properties can be configured in the `config/neodymium.properties` 
 ###  Neodymium context properties
 Responsive design breakpoints. Determines at which page width a site is considered to be displayed on a small, medium, large oder extra large device.
 
-Property | Default value | Description
--------- | ------------- | -----------
-neodymium.context.device.breakpoint.small | 544 (pixel) | Maximum browser width for small devices (0 - 544)
-neodymium.context.device.breakpoint.medium | 769 (pixel) | Maximum browser width for medium devices (545 - 769)
-neodymium.context.device.breakpoint.large | 992 (pixel) | Maximum browser width for large devices (770 - 992)
-neodymium.context.device.breakpoint.xlarge | 1200 (pixel) | Maximum browser width for extra large devices (993 - 1200)
+| Property | Default value | Description |
+| -------- | ------------- | ----------- |
+| neodymium.context.device.breakpoint.small | 576 (pixel) | Maximum browser width for extra small devices (0 - 576) |
+| neodymium.context.device.breakpoint.medium | 768 (pixel) | Maximum browser width for small devices (577 - 768) |
+| neodymium.context.device.breakpoint.large | 992 (pixel) | Maximum browser width for medium devices (769 - 992) |
+| neodymium.context.device.breakpoint.xlarge | 1200 (pixel) | Maximum browser width for large devices (993 - 1200) |
 
 ### JavaScriptUtils properties
 | Property | Default value | Description |
