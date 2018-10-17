@@ -18,4 +18,4 @@ Sometimes the browser of your choice is not configured in your system path and t
 
 e.g. `neodymium.webDriver.firefox.pathToBrowser =  C:/Program Files (x86)/Mozilla Firefox/firefox.exe`
 
-More documentation on the settings within the `config/neodymium.properties` can be found on the [[Multi browser support]] page.
+More documentation on the settings within the `config/neodymium.properties` can be found on the [[Neodymium configuration properties]] page.

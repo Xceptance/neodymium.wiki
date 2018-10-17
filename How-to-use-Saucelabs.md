@@ -3,6 +3,10 @@ With our multi browser support we are able to execute the browser based tests au
 
 To be able to use SauceLabs for test execution you need to provide an account in the file `config/credentials.properties`. Instead of entering you password you need to record an access key. That key can be obtained from your account user settings on their website.
 
+In case you need to overwrite those credentials within your development environment you can do it the following way:
+ * the standard way via `config/credentials.properties`
+ * configure your development environment via `config/dev-credentials.properties` (This file should not be committed)
+
 ```ini
 ## Sauce Labs Credentials
 browserprofile.testEnvironment.saucelabs.url = https://ondemand.saucelabs.com:443/wd/hub
