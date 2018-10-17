@@ -24,12 +24,14 @@ The following methods can be used within the test case to react on the currents 
 
 | Function | Description | 
 |----------|-------------|
-| boolean isMobile() | true if 0 <= width < 544 |
-| boolean isTablet() | true if 544 <= width < 769 |
+| boolean isExtraSmallDevice() | true if 0 <= width < 576 |
+| boolean isSmallDevice() | true if 576 <= width < 768 |
+| boolean isMediumDevice() | true if 768 <= width < 992 |
+| boolean isLargeDevice() | true if 992 <= width < 1200 |
+| boolean isExtraLargeDevice() | true if width >= 1200 |
+| boolean isMobile() | true if width < 768 |
+| boolean isTablet() | true if 768 <= width < 992 |
 | boolean isDesktop() | true if width >= 992 |
-| boolean isSmallDesktop() | true if 769 <= width < 992 |
-| boolean isLargeDesktop() | true if 992 <= width < 1200 |
-| boolean isExtraLargeDesktop() | true if width >= 1200 |
 
 Furthermore you have a direct access to different function that help you to determine the size of the web site directly.
 
