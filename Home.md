@@ -25,16 +25,19 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. JUnit
    1. [[Cucumber]]
 1. Framework Sugar
-   1. [[Multi browser support]] (Configuration)
+   1. [[Multi browser support]] (Configuration for browsers)
    1. [[Test data provider]] (Support, Configuration, DataUtils)
    1. [[Neodymium context]] (Configuration)
+   1. [[Neodymium configuration properties]] (General Neodymium configuration)
    1. [[Localization]]
 1. How-tos
    1. [[How to set up a WebDriver]]
+   1. How to use [[Allure]]
    1. How to use [[Allure Reports]]
    1. [[How to use Saucelabs]]
    1. [[How to create you own browser cloud|Selenium-grid]]
    1. Use [[Logging]]
+   1. Use [[Selenium grid]]
    1. [[Selenide]]
    1. Structure Code using [[Page Objects]] and [[Components|Page-Objects#components]]
    1. Use Tags to execute test subsets
@@ -42,6 +45,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. [[Highlight and Wait]]
    1. [[Setup continuous tests with Jenkins]]
    1. [[Posters demo store]]
+   1. [[Visual assert]] (Currently this feature is in beta status)
 1. Example Projects
    1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
    1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]
