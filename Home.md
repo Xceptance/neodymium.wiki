@@ -46,6 +46,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. [[Setup continuous tests with Jenkins]]
    1. [[Posters demo store]]
    1. [[Visual assert]] (Currently this feature is in beta status)
+   1. Use the [[Utility classes]] (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
 1. Example Projects
    1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
    1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]

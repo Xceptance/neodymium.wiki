@@ -1,0 +1,105 @@
+We added several utility classes in order to address problems that most test automation project face. 
+We won't cover every function at this place but we want to bring the classes to your awareness in order to have a look if the needed functionality is already implemented.
+If you encounter other things that should be supported by Neodymium don't hesitate to get in contact with us.
+
+## SelenideAddons
+The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/SelenideAddons.java]] class contains several methods that we think are missing in the Selenide API. We provide new Conditions or shortcuts to functions that are hard to use if you don't have deeper knowledge of Selenide. 
+
+### Example
+```java
+  // validate that the placeholder attribute contains non digit characters using a regex
+  $("#search-container .search-field").should(SelenideAddons.matchAttribute("placeholder", "\\D+"));
+```
+
+## AllureAddons
+The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
+
+### Example
+```java
+  // wrap an action otherwise you would need to create an extra function and annotate it using @Step 
+  AllureAddons.step("Need to see this description in the report", () -> {
+    // Some actions
+    $("#masthead .search-toggle").click();
+  });
+```
+
+## JavaScriptUtils
+The [[JavaScriptUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/JavaScriptUtils.java]] class contains methods that help you to validate the state/readiness of a webpage via JavaScript.
+
+### Example
+```java
+  // This methods waits for three events when configured (jQuery is active, DOM is loaded, the loading animation is gone)
+  // Especially waiting that the loading animation is gone prevent you from using timeout mechanisms and slowing down your test automation
+  JavaScriptUtils.waitForReady();
+  
+  // Some actions that require a fully loaded website
+  $("#masthead .search-toggle").click();
+```
+
+## DataUtils
+The [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java]] class contains methods to handle your test data easily.
+
+We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found.
+
+Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it.
+
+### Example
+Create a plain old java object (Pojo) that contains all fields you need.
+```java
+// the date pojo you want to use
+public class TestPojo
+{
+    private String field;
+
+    private String otherField;
+
+    public String getField()
+    {
+        return field;
+    }
+
+    public void setField(String field)
+    {
+        this.field = field;
+    }
+
+    public String getOtherField()
+    {
+        return otherField;
+    }
+
+    public void setOtherField(String otherField)
+    {
+        this.otherField = otherField;
+    }
+}
+```
+
+Setup your test data so that you have all values that you gonna need. BTW: If you don't need a field for a certain test case leave it out it will result in a `null` for this field.
+```json
+[
+    {"field":"value1", 
+     "otherField":"otherValue2",
+     "willIgnoreThis","whenInstantiatingThePojo"}
+]
+```
+
+Use the `DataUtils.get` method to instantiate the Pojo. This can also be done in a `@Before` annotated method to achieve a bette code seperation.
+```java
+// the test class instantiating the pojo
+@RunWith(NeodymiumRunner.class)
+public class SomeTest
+{
+    @Test
+    public void test()
+    {
+        //instantiate the pojo
+        TestPojo pojo = DataUtils.get(TestPojo.class);
+        //use the pojo
+        doSomething(pojo);
+    }
+}
+```
+
+## WebDriverUtils
+The [[WebDriverUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java]] class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [[Cucumber]] documentation.
