@@ -1,6 +1,7 @@
 [[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report from test execution results. Allure brings also some Java programming features that allows you to determine steps, add parameters and attachments to enhance the created report. See the [[Allure documentation|https://docs.qameta.io/allure]] for more details.
 
 [[images/allure_demo_report_overview.png|alt=allure_report_example]]
+//TODO: link for demo report doesn't exist
 Check out their [[demo report|https://ci.qameta.io/job/allure2/job/master/Demo_Report/index.html]]
 
 Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generates the report from test results. Since Allure writes their own test results besides JUnit results the tool needs to be integrated into test cycle. Maven Surefire is a Maven plugin which covers test phase in lifecycle. You need to add the following configuration to your pom.xml in order to get Allure reports working. 
