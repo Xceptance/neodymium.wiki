@@ -151,14 +151,35 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
     <scope>test</scope>
 </dependency>
 ```
-//TODO: link for GlobalStorage.java doesn't exist
-2. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/dataHelper/GlobalStorage.java]] example.
+2. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/GlobalStorage.java]] example.
    * This should ideally be a [[POJO|https://en.wikipedia.org/wiki/Plain_old_Java_object]] that just holds data fields that can be other POJOs.
-//TODO: link for DataSetup.java doesn't exist
-3. Use dependency injection to set data. Please see [[DataSetup.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/dataHelper/DataSetup.java]] example.
-   * The `GlobalStorage` is passed in via constructor dependency injection into the setup class.
-   * We introduced this extra class in order to avoid messing up your page objects with data set up for cucumber. One reason is that this would be needlessly executed during the Neodymium test. The other reason is that the a second constructor would be needed, since the Selenide page concept relies on a constructer without arguments and this causes more struggle for the page object code.   
-//TODO: link for UserHooks.java doesn't exist
-4. Use dependency injection to read the data. Please see [[UserHooks.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/UserHooks.java]] example.
-   * The `GlobalStorage` is passed in via constructor dependency injection into the hook class. 
-   * The `@After` annotation registers a hook after a scenario which is tagged with the tag given to the annotation. See [[Cucumber documentation|https://docs.cucumber.io/cucumber/api/#hooks]] for more information. 
+
+3. Use dependency injection to initilize GlobalStorage object in class you will use it. In our example it's [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]] 
+```Java
+    private GlobalStorage storage;
+
+    public RegisterSupport(GlobalStorage storage)
+    {
+        // The storage is passed via dependency injection
+        this.storage = storage;
+    }
+```
+4. Now you can set data from scenario. 
+```Java
+    @Given("^user setup: \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
+    public void setUpUser(String firstName, String lastName, String eMail, String password)
+    {
+        // set up user for the clean up steps
+        storage.user = new User(firstName, lastName, eMail, password);
+    };
+```
+5. Use data were you need it
+```Java
+    @Given("^login page is opened after registration$")
+    public void registerUserSetup()
+    {
+        // use the user coming from dependency injection
+        registerUser(storage.user);
+    }
+```
+**NOTE**: Don't forget to delete user after test. To do this mark needed scenario with `@DeleteUserAfterwards` and annotate relevant function with `    @After("@DeleteUserAfterwards")`
