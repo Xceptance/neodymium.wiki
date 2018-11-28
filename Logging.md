@@ -29,5 +29,4 @@ In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we d
    * Pitfall: Make sure that the `properties.projectPath` within the properties file is matching you project structure.
 
 ## Usage
-//TODO: link for RegisterTest doesn't exist
-In the [[RegisterTest|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/neodymium/tests/smoke/RegisterTest.java]] test case we demonstrate how to extend the functionality of the step method to set up specific actions for [[Allure reports]] to enrich your console output throughout the test.
+In the [[RegisterTest|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java]] test case we demonstrate how to extend the functionality of the step method to set up specific actions for [[Allure reports]] to enrich your console output throughout the test.
