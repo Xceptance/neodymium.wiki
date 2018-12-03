@@ -153,8 +153,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
 ```
 2. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/GlobalStorage.java]] example.
    * This should ideally be a [[POJO|https://en.wikipedia.org/wiki/Plain_old_Java_object]] that just holds data fields that can be other POJOs.
-
-3. Use dependency injection to initilize GlobalStorage object in class you will use it. In our example it's [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]] 
+3. Use dependency injection to initialize a GlobalStorage object within the class that will use it. Please check the following file for a hands on example [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]].
 ```Java
     private GlobalStorage storage;
 
@@ -164,7 +163,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
         this.storage = storage;
     }
 ```
-4. Now you can set data from scenario. 
+4. Now you can set the GlobalStorage with the passed data from scenario. 
 ```Java
     @Given("^user setup: \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
     public void setUpUser(String firstName, String lastName, String eMail, String password)
@@ -173,7 +172,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
         storage.user = new User(firstName, lastName, eMail, password);
     };
 ```
-5. Use data were you need it
+5. Afterwards you can use the data in every step that has a need for it.
 ```Java
     @Given("^login page is opened after registration$")
     public void registerUserSetup()
@@ -182,4 +181,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
         registerUser(storage.user);
     }
 ```
-**NOTE**: Don't forget to delete user after test. To do this mark needed scenario with `@DeleteUserAfterwards` and annotate relevant function with `    @After("@DeleteUserAfterwards")`
+**NOTE**: Don't forget to delete user after test. To do this mark needed scenario with `@DeleteUserAfterwards` and annotate the function implementing this with the same tag using a Cucumber `After` annotation. See [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]] class for a hands on example.
+```Java
+    @After("@DeleteUserAfterwards")
+```
