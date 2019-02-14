@@ -10,6 +10,12 @@ String expected = Neodymium.localizedText("usermenu.login");
 
 Depending of the set locale this would result in the different values that are provided inside the YAML file. For instance the locale is `it_IT` the function would retrieve `Accedi`. There is also a fallback mechanism that allows you to have some kind of global definitions. For instance the local `en_GB` does not have any value defined for the login text. In that case the `localizedText` function would try to search for a value for the locales `en` which is also undefined. Finally the `default` locale would be used to find a value. If the key can't be found overall then the function call will result in an assertion error.
 
+If you need the localized text for a locale that differst from the default/configured on you can add the locale as a parameter to the function call.
+```Java
+String expected = Neodymium.localizedText("usermenu.login", "fr_FR");
+```
+This would retrieve `Connexion` even if `it_IT` was set a default locale.
+
 **NOTE**: The current set locale will be read from file `config/test.properties`. The property is named `neodymium.locale` and defaults to `neodymium.locale=default` if not set.
 
 **NOTE**: The special language fallback e.g. `en_US` or `en_GB` to the prefix `en` can be used to prevent duplication
