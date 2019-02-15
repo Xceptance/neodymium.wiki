@@ -20,6 +20,8 @@ This would retrieve `Connexion` even if `it_IT` was set a default locale.
 
 **NOTE**: The special language fallback e.g. `en_US` or `en_GB` to the prefix `en` can be used to prevent duplication
 
+**NOTE**: Using the YAML format helps us structuring the localization file in an easy manner. Nevertheless, some YAML features Introduce some pitfalls. The YAML spec defines an auto-conversion for keys and values. We expect to keys to be of type `String`, so make sure to escape keys that will be converted. Please see the example below for guidance e.g. the translation of `Yes` or `911`.
+
 ```YAML
 default:
     usermenu:
@@ -27,6 +29,9 @@ default:
         logout: Logout
     countryselector:
         text: NONE # This is not on US and that is right now our default
+    general:
+        "Yes": "Yes"
+        "911": 911
 
 # Great Britian
 en_GB:
@@ -40,6 +45,9 @@ it_IT:
         logout: Esci
     countryselector:
         text: italiano (Italia)
+    general:
+        "Yes": sì
+        "911": 112
 
 # France
 fr_FR:
@@ -48,4 +56,7 @@ fr_FR:
         logout: Déconnexion
     countryselector:
         text: français (France)
+    general:
+        "Yes": Oui
+        "911": 112
 ```
