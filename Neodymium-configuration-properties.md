@@ -44,6 +44,8 @@ Those properties can be overwritten in the following way/order (The sytem enviro
 | Property | Default value | Description |
 | -------- | ------------- | ----------- |
 | neodymium.selenide.timeout | 3000 (ms) | How long should Selenide wait to match a condition |
+| neodymium.selenide.fastSetValue | false | The values of input field will be set via JavaScript |
+| neodymium.selenide.clickViaJs | false | The clicks will be executed via JavaScript |
 
 ### Debugging properties
 
