@@ -20,7 +20,7 @@ This would retrieve `Connexion` even if `it_IT` was set as the default locale.
 
 **NOTE**: The special language fallback e.g. `en_US` or `en_GB` to the prefix `en` can be used to prevent duplication
 
-**NOTE**: Using the YAML format helps us structuring the localization file in an easy manner. Nevertheless, some YAML features Introduce some pitfalls. The YAML spec defines an auto-conversion for keys and values. We expect to keys to be of type `String`, so make sure to escape keys that will be converted. Please see the example below for guidance e.g. the translation of `Yes` or `911`.
+**NOTE**: Using the YAML format helps us structuring the localization file in an easy manner. Nevertheless, some YAML features may introduce pitfalls. The YAML spec defines an auto-conversion for keys and values. We expect the keys to always be of type `String`, so make sure to quote keys that would otherwise be converted to booleans or numbers. Please see the example below for guidance, e.g. the translation of `Yes` or `911`.
 
 ```YAML
 default:
