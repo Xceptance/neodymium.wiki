@@ -31,3 +31,15 @@ In your account setting on SauceLabs you can find you personal access key by cli
 
 
 [[images/saucelabs_accesskey.png|alt=Access Key]]
+
+##Proxy setup
+In case you need to access the test environment of your choice via a proxy, you are able to configure the proxy using the following settings.
+```ini
+# boolean to activate the proxy usage
+browserprofile.testEnvironment.saucelabs.proxy = true
+browserprofile.testEnvironment.saucelabs.proxy.host = PROXY_HOST 
+browserprofile.testEnvironment.saucelabs.proxy.port = 8500
+browserprofile.testEnvironment.saucelabs.proxy.username = PROXY_USERNAME
+browserprofile.testEnvironment.saucelabs.proxy.password = PROXY_PASSWORD
+```
+**NOTE**: Please note the property key names contain `saucelabs` which will be used later on to reference that configuration
