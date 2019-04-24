@@ -35,6 +35,7 @@ The next steps would be to setup your testing environment. Most of the things ar
    1. How to use [[Allure]]
    1. How to use [[Allure Reports]]
    1. [[How to use Saucelabs]]
+   1. [[How to use TestingBot]]
    1. [[How to create you own browser cloud|Selenium-grid]]
    1. Use [[Logging]]
    1. Use [[Selenium grid]]
