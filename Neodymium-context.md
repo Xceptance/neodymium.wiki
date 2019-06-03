@@ -13,7 +13,8 @@ The Neodymium class offers you access to the instantiated version of our [[Neody
 
 ### WebDriver and browser
 In case you need access to the current WebDriver. You can retrieve it by calling ```Neodymium.getDriver()```.
-If need to take special action because of the used browser you can retrieve the browser profile name by calling ```Neodymium.getBrowserProfileName()```.
+If need to take special action because of the used browser profile you can retrieve the browser profile name by calling ```Neodymium.getBrowserProfileName()```.
+If the used browser type requires special interactions you can retrieve the browser profile name by calling ```Neodymium.getBrowserName()```.
 
 ### Web site dimension 
 
