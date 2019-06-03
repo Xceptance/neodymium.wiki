@@ -19,3 +19,14 @@ Sometimes the browser of your choice is not configured in your system path and t
 e.g. `neodymium.webDriver.firefox.pathToBrowser =  C:/Program Files (x86)/Mozilla Firefox/firefox.exe`
 
 More documentation on the settings within the `config/neodymium.properties` can be found on the [[Neodymium configuration properties]] page.
+
+## Safari WebDriver setup 
+Please follow the required steps from [[Testing with WebDriver in Safari|https://developer.apple.com/documentation/webkit/testing_with_webdriver_in_safari]] out of the Apple developer documentation to enable Safari on your Mac.
+
+Once the Safari WebDriver is available you just need to configure a browser profile within the `config\browser.properties` file. This could look like the following profile.
+
+```properties
+  browserprofile.Safari_1024x768.name = Local Safari 1024x768
+  browserprofile.Safari_1024x768.browser = safari
+  browserprofile.Safari_1024x768.screenResolution = 1024x768
+``` 
