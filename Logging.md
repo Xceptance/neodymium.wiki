@@ -1,32 +1,54 @@
 We added logging support via [[Simple Logging Facade for Java (SLF4J)|https://www.slf4j.org/]]. Doing so everybody is able to configure a logging framework.
 
-In the [[Neodymium-example|https://github.com/Xceptance/neodymium-example]] we demonstrate how to use [[Apache Log4j 2|https://logging.apache.org/log4j/2.x/]] as a logging framework.
-
 ## Setup
-1. Add a Logger of your choice to your `pom.xml`
-   ```xml
-    <dependency>
-        <groupId>org.apache.logging.log4j</groupId>
-        <artifactId>log4j-slf4j-impl</artifactId>
-        <version>2.10.0</version>
-        <scope>test</scope>
-    </dependency>
-   ```
+With version 3.3.0 of Neodymium we added a basic logging configuration to the framework itself. We decided to use [[Apache Log4j 2|https://logging.apache.org/log4j/2.x/]] as a logging framework.
 
-   If you don't want to use logging and don't want to be bothered about it on the console you can add a no operation implementation of the logger.
-   ```xml
-    <dependency>
-        <groupId>org.slf4j</groupId>
-        <artifactId>slf4j-nop</artifactId>
-        <version>1.7.25</version>
-        <scope>test</scope>
-    </dependency>
-   ```
+Now you should be able to instantiate a logger and find messages of level `warning` and above within the console. Additionally, every logging event of severity `error` or above will be appended to `[PROJECT_PATH]\target\log\neodymium-error.log`.
 
-2. Add a configuration 
-   * Log4j 2 requires a configuration this can be done in [[various ways|https://logging.apache.org/log4j/2.x/manual/configuration.html]]. 
-   * We added a demo config `src/test/resources/log4j2.properties`.
-   * Pitfall: Make sure that the `properties.projectPath` within the properties file is matching you project structure.
+If you want to change our configuration you need to write your own configuration. Unfortunately, Log4j doesn't provide a non-programmatic way of extending a configuration. Therefor we think creating a new configuration is the easiest setup.
+
+The following code block shows our basic configuration. This is a good starting point to write your own. Please check out the [[Log4j documentation|https://logging.apache.org/log4j/2.x/manual/configuration.html]] for more details.
+
+```properties
+  status = warn
+  name = NeodymiumConfiguration
+
+  property.filename = target/log/neodymium-error.log
+
+  appender.console.type = Console
+  appender.console.name = STDOUT
+  appender.console.layout.type = PatternLayout
+  appender.console.layout.pattern = %d{HH:mm:ss} %p - %c{1.}: %m%n
+  appender.console.filter.threshold.type = ThresholdFilter
+  appender.console.filter.threshold.level = trace
+
+  appender.file.type = File
+  appender.file.name = FILE
+  appender.file.append = true
+  appender.file.fileName = ${filename}
+  appender.file.layout.type = PatternLayout
+  appender.file.layout.pattern = %d %p - %c{1.} [%t]: %m%n
+  appender.file.filter.threshold.type = ThresholdFilter
+  appender.file.filter.threshold.level = error
+
+  rootLogger.level = warn
+  rootLogger.appenderRef.file.ref = FILE
+  rootLogger.appenderRef.console.ref = STDOUT
+```
 
 ## Usage
-In the [[RegisterTest|https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java]] test case we demonstrate how to extend the functionality of the step method to set up specific actions for [[Allure reports]] to enrich your console output throughout the test.
+To create a `Logger` you just need to instantiate it via the `LoggerFactory`. See the following code block for mor insight.
+
+```java
+  import org.slf4j.Logger;
+  import org.slf4j.LoggerFactory;
+
+  ...
+
+  Logger logger = LoggerFactory.getLogger("LOGGER_SCOPE"));
+  logger.trace("trace");
+  logger.debug("debug");
+  logger.info("info");
+  logger.warn("warn");
+  logger.error("error");
+```
