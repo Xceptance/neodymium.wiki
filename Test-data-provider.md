@@ -162,3 +162,254 @@ Test specific data overwrites the fields from package test data.
 You can add test data on package levels in order to structure and manage you test data that should be shared between tests. Package test data only just take the first data set into account. All other data sets are ignored.
 
 In order to use package test data you need to add a file with the name `package_testdata` and the file ending of one of the supported types.
+
+## Complex test data objects
+In larger test projects you often find the need to work with more complex test objects e.g. containing lists of simple test objects. If you forward an arbitrary class to the following function `DataUtils.get(Class<T> clazz)` Neodymium will parse the available data structure and map the matching fields.
+
+The easiest way to use this feature is to format the test data using JSON> This is due to the fact that we require substructures to be formatted as JSON in order to parse and map them. Please see the following example.
+
+### Test data
+```json
+[
+	{
+		"testId": "asObject",
+		"clubCardNumber": 1234567890,
+		"creditCard": {
+			"cardNumber": "4111111111111111",
+			"ccv": "123",
+			"month": "10",
+			"year": "2018"
+		},
+		"age": 23,
+		"names": [
+			"abc",
+			"def",
+			"ghi"
+		],
+		"persons": [
+			{
+				"firstName": "a",
+				"lastName": "b"
+			},
+			{
+				"firstName": "c",
+				"lastName": "d"
+			}
+		],
+		"keyValueMap": {
+			"key": "value"
+		},
+		level: "HIGH"
+	}
+]
+```
+
+### Test data objects
+TestCompoundClass:
+```Java
+public class TestCompoundClass
+{
+    enum Level
+    {
+        LOW,
+        MEDIUM,
+        HIGH
+    }
+
+    String clubCardNumber;
+
+    int age;
+
+    TestCreditCard creditCard;
+
+    List<String> names;
+
+    List<TestPerson> persons;
+
+    Map<String, String> keyValueMap;
+
+    Level level;
+
+    public List<TestPerson> getPersons()
+    {
+        return persons;
+    }
+
+    public void setPersons(List<TestPerson> persons)
+    {
+        this.persons = persons;
+    }
+
+    public List<String> getNames()
+    {
+        return names;
+    }
+
+    public void setNames(List<String> names)
+    {
+        this.names = names;
+    }
+
+    public int getAge()
+    {
+        return age;
+    }
+
+    public void setAge(int age)
+    {
+        this.age = age;
+    }
+
+    public String getClubCardNumber()
+    {
+        return clubCardNumber;
+    }
+
+    public void setClubCardNumber(String clubCardNumber)
+    {
+        this.clubCardNumber = clubCardNumber;
+    }
+
+    public TestCreditCard getCreditCard()
+    {
+        return creditCard;
+    }
+
+    public void setCreditCard(TestCreditCard creditCard)
+    {
+        this.creditCard = creditCard;
+    }
+
+    public Map<String, String> getKeyValueMap()
+    {
+        return keyValueMap;
+    }
+
+    public void setKeyValueMap(Map<String, String> keyValueMap)
+    {
+        this.keyValueMap = keyValueMap;
+    }
+
+    public Level getLevel()
+    {
+        return level;
+    }
+
+    public void setLevel(Level level)
+    {
+        this.level = level;
+    }
+}
+```
+
+TestCreditCard:
+```Java
+public class TestCreditCard
+{
+    private String cardNumber;
+
+    private String ccv;
+
+    private int month;
+
+    private int year;
+
+    public String getCardNumber()
+    {
+        return cardNumber;
+    }
+
+    public void setCardNumber(String cardNumber)
+    {
+        this.cardNumber = cardNumber;
+    }
+
+    public String getCcv()
+    {
+        return ccv;
+    }
+
+    public void setCcv(String ccv)
+    {
+        this.ccv = ccv;
+    }
+
+    public int getMonth()
+    {
+        return month;
+    }
+
+    public void setMonth(int month)
+    {
+        this.month = month;
+    }
+
+    public int getYear()
+    {
+        return year;
+    }
+
+    public void setYear(int year)
+    {
+        this.year = year;
+    }
+}
+```
+
+TestPerson:
+```Java
+public class TestPerson
+{
+    String firstName;
+
+    String lastName;
+
+    public String getFirstName()
+    {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName)
+    {
+        this.firstName = firstName;
+    }
+
+    public String getLastName()
+    {
+        return lastName;
+    }
+
+    public void setLastName(String lastName)
+    {
+        this.lastName = lastName;
+    }
+}
+```
+
+###Usage
+```Java
+@Test
+@DataSet(id = "asObject")
+public void testGetClass() throws Exception
+{
+    TestCompoundClass testClass = DataUtils.get(TestCompoundClass.class);
+
+    Assert.assertEquals("1234567890", testClass.getClubCardNumber());
+    Assert.assertEquals("4111111111111111", testClass.getCreditCard().getCardNumber());
+    Assert.assertEquals("123", testClass.getCreditCard().getCcv());
+    Assert.assertEquals(10, testClass.getCreditCard().getMonth());
+    Assert.assertEquals(2018, testClass.getCreditCard().getYear());
+    Assert.assertEquals(23, testClass.getAge());
+    Assert.assertEquals(3, testClass.getNames().size());
+    Assert.assertEquals("abc", testClass.getNames().get(0));
+    Assert.assertEquals("def", testClass.getNames().get(1));
+    Assert.assertEquals("ghi", testClass.getNames().get(2));
+    Assert.assertEquals(2, testClass.getPersons().size());
+    Assert.assertEquals("a", testClass.getPersons().get(0).getFirstName());
+    Assert.assertEquals("b", testClass.getPersons().get(0).getLastName());
+    Assert.assertEquals("c", testClass.getPersons().get(1).getFirstName());
+    Assert.assertEquals("d", testClass.getPersons().get(1).getLastName());
+    Assert.assertEquals("value", testClass.getKeyValueMap().get("key"));
+    Assert.assertEquals(TestCompoundClass.Level.HIGH, testClass.getLevel());
+}
+```
