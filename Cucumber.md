@@ -142,18 +142,11 @@ Sometimes test cases need a special setup on execution. In a perfect test world 
 ### How to use dependency injection to share data between the Cucumber steps
 We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is used to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
 
-1. Add Cucumber PicoContainer to  to your project
-```xml
-<dependency>
-    <groupId>info.cukes</groupId>
-    <artifactId>cucumber-picocontainer</artifactId>
-    <version>[Should match the Cucumber version of the Neodymium library]</version>
-    <scope>test</scope>
-</dependency>
-```
-2. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/GlobalStorage.java]] example.
+In Neodymium version 3.3.0 we moved the PicoContainer dependency into the library to avoid incompatibilities in child projects if we update the Cucumber version.
+
+1. Implement a global storage object that can hold the data that is supposed to be shared. Please see [[GlobalStorage.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/GlobalStorage.java]] example.
    * This should ideally be a [[POJO|https://en.wikipedia.org/wiki/Plain_old_Java_object]] that just holds data fields that can be other POJOs.
-3. Use dependency injection to initialize a GlobalStorage object within the class that will use it. Please check the following file for a hands on example [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]].
+2. Use dependency injection to initialize a GlobalStorage object within the class that will use it. Please check the following file for a hands on example [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]].
 ```Java
     private GlobalStorage storage;
 
@@ -163,7 +156,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
         this.storage = storage;
     }
 ```
-4. Now you can set the GlobalStorage with the passed data from scenario. 
+3. Now you can set the GlobalStorage with the passed data from scenario. 
 ```Java
     @Given("^user setup: \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
     public void setUpUser(String firstName, String lastName, String eMail, String password)
@@ -172,7 +165,7 @@ We demonstrate how to share data between steps using [[Cucumber PicoContainer|ht
         storage.user = new User(firstName, lastName, eMail, password);
     };
 ```
-5. Afterwards you can use the data in every step that has a need for it.
+4. Afterwards you can use the data in every step that has a need for it.
 ```Java
     @Given("^login page is opened after registration$")
     public void registerUserSetup()
