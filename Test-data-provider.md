@@ -164,9 +164,9 @@ You can add test data on package levels in order to structure and manage you tes
 In order to use package test data you need to add a file with the name `package_testdata` and the file ending of one of the supported types.
 
 ## Complex test data objects
-In larger test projects you often find the need to work with more complex test objects e.g. containing lists of simple test objects. If you forward an arbitrary class to the following function `DataUtils.get(Class<T> clazz)` Neodymium will parse the available data structure and map the matching fields.
+In larger test projects you often find the need to work with more complex test objects e.g. containing lists of simple test objects. If you forward an arbitrary class to the following function `DataUtils.get(Class<T> clazz)` Neodymium will parse the available data structure and map the corresponding fields.
 
-The easiest way to use this feature is to format the test data using JSON> This is due to the fact that we require substructures to be formatted as JSON in order to parse and map them. Please see the following example.
+The easiest way to use this feature is to format the test data using JSON. This is due to the fact that we require substructures to be formatted as JSON in order to parse and map them. Please see the following example.
 
 ### Test data
 ```json
