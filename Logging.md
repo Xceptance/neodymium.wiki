@@ -5,7 +5,7 @@ With version 3.3.0 of Neodymium we added a basic logging configuration to the fr
 
 Now you should be able to instantiate a logger and find messages of level `warning` and above within the console. Additionally, every logging event of severity `error` or above will be appended to `[PROJECT_PATH]\target\log\neodymium-error.log`.
 
-Unfortunately, Log4j 2 doesn't provide a non-programmatic way of extending an existing configuration. Hence, if you want to change our configuration you will need to write your own.
+Unfortunately, Log4j doesn't provide a non-programmatic way of extending an existing configuration. Hence, the easiest way to change our configuration is to overwrite ours with your own.
 
 The following listing shows the Log4j configuration provided by Neodymium. This is a good starting point to write your own. Please check out the official [[Log4j documentation|https://logging.apache.org/log4j/2.x/manual/configuration.html]] for more details.
 
@@ -37,7 +37,7 @@ The following listing shows the Log4j configuration provided by Neodymium. This 
 ```
 
 ## Usage
-Before you can log a message you'll need a proper logger instance, obviously. The easiest and recommended way to retrieve a `Logger` instance is to use `LoggerFactory.getLogger()` as follows:
+Before you can log a message you'll need a proper logger instance. The easiest and recommended way to retrieve a `Logger` instance is to use `LoggerFactory.getLogger()` as follows:
 
 ```java
   import org.slf4j.Logger;
