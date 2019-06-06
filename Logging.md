@@ -5,9 +5,9 @@ With version 3.3.0 of Neodymium we added a basic logging configuration to the fr
 
 Now you should be able to instantiate a logger and find messages of level `warning` and above within the console. Additionally, every logging event of severity `error` or above will be appended to `[PROJECT_PATH]\target\log\neodymium-error.log`.
 
-If you want to change our configuration you need to write your own configuration. Unfortunately, Log4j doesn't provide a non-programmatic way of extending a configuration. Therefor we think creating a new configuration is the easiest setup.
+Unfortunately, Log4j 2 doesn't provide a non-programmatic way of extending an existing configuration. Hence, if you want to change our configuration you will need to write your own.
 
-The following code block shows our basic configuration. This is a good starting point to write your own. Please check out the [[Log4j documentation|https://logging.apache.org/log4j/2.x/manual/configuration.html]] for more details.
+The following listing shows the Log4j configuration provided by Neodymium. This is a good starting point to write your own. Please check out the official [[Log4j documentation|https://logging.apache.org/log4j/2.x/manual/configuration.html]] for more details.
 
 ```properties
   status = warn
@@ -37,7 +37,7 @@ The following code block shows our basic configuration. This is a good starting 
 ```
 
 ## Usage
-To create a `Logger` you just need to instantiate it via the `LoggerFactory`. See the following code block for mor insight.
+Before you can log a message you'll need a proper logger instance, obviously. The easiest and recommended way to retrieve a `Logger` instance is to use `LoggerFactory.getLogger()` as follows:
 
 ```java
   import org.slf4j.Logger;
@@ -45,7 +45,7 @@ To create a `Logger` you just need to instantiate it via the `LoggerFactory`. Se
 
   ...
 
-  Logger logger = LoggerFactory.getLogger("LOGGER_SCOPE"));
+  Logger logger = LoggerFactory.getLogger("NAME_OF_LOGGER"));
   logger.trace("trace");
   logger.debug("debug");
   logger.info("info");
