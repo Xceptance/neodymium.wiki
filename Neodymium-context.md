@@ -1,20 +1,37 @@
 The [[Neodymium|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java]] context is a helper class that gives you handy access to certain useful methods and properties. In general all tests methods will be executed in a thread which has its own context.
 The context contains all [[test data]] as well as the used web driver, localization data and also an instance of [[NeodymiumConfiguration|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java]] for this test method. This enables you to access and change settings and test data within a test for exactly that test without interferring other tests.
+
 **NOTE**: In case you need to clear current thread context use `Neodymium.clearThreadContext()`.
 
 ### Data
-If you need access to your test data you can use ```Neodymium.dataValue("<dataKey>")```. Please see [[Test data provider]] for information and convenience methods for this topic.
+If you need access to your test data you can use: 
+
+```Neodymium.dataValue("<dataKey>")```
+
+Please see [[Test data provider]] for information and convenience methods for this topic.
 
 ### Localization
-The Neodymium class offers you access to our [[Localization]] feature by calling ```Neodymium.localizedText("<LocalizationKey>")```.
+The Neodymium class offers you access to our [[Localization]] feature by calling: 
+
+```Neodymium.localizedText("<LocalizationKey>")```
 
 ### Configuration
-The Neodymium class offers you access to the instantiated version of our [[NeodymiumConfiguration|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java]] class. Now you can access every by setting by calling ```Neodymium.configuration().<settingFunctionName>()```.
+The Neodymium class offers you access to the instantiated version of our [[NeodymiumConfiguration|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java]] class. Now you can access every by setting by calling:
+
+```Neodymium.configuration().<settingFunctionName>()```
 
 ### WebDriver and browser
-In case you need access to the current WebDriver. You can retrieve it by calling ```Neodymium.getDriver()```.
-If need to take special action because of the used browser profile you can retrieve the browser profile name by calling ```Neodymium.getBrowserProfileName()```.
-If the used browser type requires special interactions you can retrieve the browser name (type) by calling ```Neodymium.getBrowserName()```.
+In case you need access to the current WebDriver. You can retrieve it by calling:
+
+```Neodymium.getDriver()```
+
+If need to take special action because of the used browser profile you can retrieve the browser profile name by calling:
+
+```Neodymium.getBrowserProfileName()```
+
+If the used browser type requires special interactions you can retrieve the browser name (type) by calling 
+
+```Neodymium.getBrowserName()```.
 
 ### Web site dimension 
 
