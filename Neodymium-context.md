@@ -31,7 +31,7 @@ If need to take special action because of the used browser profile you can retri
 
 If the used browser type requires special interactions you can retrieve the browser name (type) by calling 
 
-```Neodymium.getBrowserName()```.
+```Neodymium.getBrowserName()```
 
 ### Web site dimension 
 
