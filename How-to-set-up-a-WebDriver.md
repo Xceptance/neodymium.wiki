@@ -29,4 +29,45 @@ Once the Safari WebDriver is available you just need to configure a browser prof
   browserprofile.Safari_1024x768.name = Local Safari 1024x768
   browserprofile.Safari_1024x768.browser = safari
   browserprofile.Safari_1024x768.screenResolution = 1024x768
-``` 
+```
+
+## Teardown
+Normally Neodymium takes care of quitting the WebDriver instances and there is nothing to do or to worry about. Nevertheless there are some use and edge cases you need to handle yourself or know what you can do.
+
+### KeepBrowserOpen and KeepBrowserOpenOnFailure
+Those settings are configured via the [[Neodymium configuration properties]]. We recommend to activate them only for local test development to avoid resource issues within your CI environment.
+
+If those options are activated we can't quit the WebDriver since this would also result in closing the browser that should stay open. Unfortunately, after you inspected the open browsers and closed them the WebDriver wich started the browser stay open. Therefor you need to quit those processes manual via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
+
+### Reuse of WebDrivers
+Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefor it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [[Neodymium configuration properties]].
+
+Nevertheless, it could be needed that you quit specific WebDrivers due to some reason. E.g. prevent side effects from some browser state taht is not easy to clear or free resources within the testenvironment.
+
+In such case we provide two functionalities that can be used.
+
+#### Teardown a specific WebDriver to prevent the reuse
+This function can be used in a with `@After` annotated function within a JUnit test case. You can define a specific condition that decides wether a WebDriver should be closed or not. 
+
+```Java
+  @After
+  public void after()
+  {
+    if (someConditionIsFulfilled)
+    {
+      WebDriverUtils.preventReuseAndTearDown();
+    }
+  }
+```
+
+#### Clear the cache of WebDriver available for reuse
+This function can be used within a function of a JUnit test case that is annotated with @AfterClass to clear the WebDriverCache of the WebDrivers ready for reuse. When no matching WebDriver can be found in the cache a new one will be generated.
+**Attention:** It is save to run this function during a sequential test execution. It can have repercussions (e.g. longer test duration) in a parallel execution environment.
+     
+```Java
+  @AfterClass
+  public void afterClass()
+  {
+    BrowserStatement.quitCachedBrowser();
+  }
+```
