@@ -94,6 +94,23 @@ public class MyTest
 #### Example 3
 Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
+### Data set file location 
+Neodymium provides the `@Datafile` annotation to override the data sets file location. Usually, this file is expected to be named as the test case and to be located in the same package in the resource folder. By using this feature you are able to reuse the same data set for multiple test cases.
+
+The file referred to by this annotation needs to reside within the resource path. You need to provide the full path to the file relative to the resource folder, including the file extension.
+
+```Java
+@DataFile("com/xceptance/neodymium/testclasses/data/set/json/CanReadDataSetJson.json")
+public class CanReadDataSetJsonAgain
+{
+  @Test
+  public void test()
+  {
+    DataUtils.asString(key);
+  }
+}
+```
+
 ### Package test data
 Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on chosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
 
