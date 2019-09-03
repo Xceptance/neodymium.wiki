@@ -68,6 +68,6 @@ This function can be used within a function of a JUnit test case that is annotat
   @AfterClass
   public void afterClass()
   {
-    BrowserStatement.quitCachedBrowser();
+    WebDriverUtils.quitReusableCachedBrowsers();
   }
 ```
