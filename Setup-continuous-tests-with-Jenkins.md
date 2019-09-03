@@ -1,11 +1,11 @@
 # What is Jenkins
-Jenkins is a CI (contiuous integration) and CD (continuous delivery) software that builds software in a concise repeatable way.
+Jenkins is a CI (continuous integration) and CD (continuous delivery) software that builds software in a concise repeatable way.
 
 ## Allure plugin for Jenkins
-The Allure project has created a plugin for Jenkins that simplifies the report handling and enables the trend history generation for the reccent builds.
+The Allure project has created a plugin for Jenkins that simplifies the report handling and enables the trend history generation for the recent builds.
 [[images/allure_jenkins.png|alt=Allure Jenkins Plugin]]
 
-In order to use that plugin you need to install it first. Log into Jenkins as an administator and navigate to the "Manage Plugins" page.
+In order to use that plugin you need to install it first. Log into Jenkins as an administrator and navigate to the "Manage Plugins" page.
 [[images/jenkins_plugin_management.png]]
 
 Click then the "Available" tab, search for the "Allure Jenkins Plugin" and install it. Do the same for the "Xvfb plugin" if you want to run browser based tests on the machine that also hosts Jenkins.
@@ -25,7 +25,7 @@ After that you need to configure the new installed plugin(s).
 After that you can add a post build action that will create the report. The plugin will access former builds in order to acquire the data that is necessary to create a trending graph like in the screenshot above.
 
 ## Web driver tests
-In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and framebuffer setup in order to render a browser or your browser configuration needs to refer a [[Selnium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]].
+In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and frame buffer setup in order to render a browser or your browser configuration needs to refer a [[Selenium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]].
 In that case the browser itself runs on a different host and will be remote controlled with Selenium.
 
 ### Local web driver
@@ -37,4 +37,4 @@ First a web driver and
 
 ### Remote web driver
 Selenium doesn't only work with local browsers it also is able to remote control a browser via web driver interface of the wire. In order to get that running read the 
-[[Selnium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]]
+[[Selenium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]]
