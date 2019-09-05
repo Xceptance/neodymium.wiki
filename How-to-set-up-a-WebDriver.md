@@ -1,7 +1,7 @@
 Within the file `config/browser.properties` you can setup the browsers used throughout testing.
 
 ## Set up a specific WebDriver
-Therefor you have to download and provide a specific [[Selenium WebDriver|http://www.seleniumhq.org/projects/webdriver/]].
+Therefore you have to download and provide a specific [[Selenium WebDriver|http://www.seleniumhq.org/projects/webdriver/]].
 
 You can download the common ones here:
 * [[ChromeDriver|https://sites.google.com/a/chromium.org/chromedriver/downloads]]
@@ -37,12 +37,12 @@ Normally Neodymium takes care of quitting the WebDriver instances and there is n
 ### KeepBrowserOpen and KeepBrowserOpenOnFailure
 Those settings are configured via the [[Neodymium configuration properties]]. We recommend to activate them only for local test development to avoid resource issues within your CI environment.
 
-If those options are activated we can't quit the WebDriver since this would also result in closing the browser that should stay open. Unfortunately, after you inspected the open browsers and closed them the WebDriver wich started the browser stay open. Therefor you need to quit those processes manual via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
+If those options are activated we can't quit the WebDriver since this would also result in closing the browser that should stay open. Unfortunately, after you inspected the open browsers and closed them the WebDriver which started the browser stay open. Therefore you need to quit those processes manual via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
 
 ### Reuse of WebDrivers
-Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefor it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [[Neodymium configuration properties]].
+Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefore it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [[Neodymium configuration properties]].
 
-Nevertheless, it could be needed that you quit specific WebDrivers due to some reason. E.g. prevent side effects from some browser state taht is not easy to clear or free resources within the testenvironment.
+Nevertheless, it could be needed that you quit specific WebDrivers due to some reason. E.g. prevent side effects from some browser state that is not easy to clear or free resources within the test environment.
 
 In such case we provide two functionalities that can be used.
 
