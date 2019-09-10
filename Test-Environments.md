@@ -2,7 +2,7 @@
 Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environment can be a self hosted Selenium Grid or some test environment service like SauceLabs or TestingBot. These services are cloud based browser provider that you can use to execute browser based tests. They provide real and emulated devices like personal computer, tablets and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
 With our multi browser support we are able to execute the browser based tests automatically in the cloud.
 
-##Credentials 
+## Credentials 
 To be able to use a test environment service for test execution you need to provide an account in the file `config/credentials.properties`. Instead of entering your password you need to provide some kind of access key. The credentials key can be obtained from the accounts user settings on their website.
 
 In case you need to overwrite those credentials within your development environment you can do it the following way:
