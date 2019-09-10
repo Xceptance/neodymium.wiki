@@ -73,15 +73,15 @@ Responsive design breakpoints. Determines at which page width a site is consider
 | neodymium.javaScriptUtils.jQueryIsRequired | true | Indicates that jQuery must be on the page and available in order to count the site as loaded. |
 | neodymium.javaScriptUtils.loading.animationSelector | | Designed to select a loading animation to indicate if site loading has finished or not. |
 
-### Proxy configuration  properties
+### Proxy configuration properties
 HTTP proxy settings. Specify host and port of the proxy server and whether it should be used at all. If the proxy requires user authentication, make sure to provide the credentials needed. You may also configure a comma separated list of hosts that can be used directly, thus bypassing the proxy. Note that the host definitions are interpreted as regular expressions so ensure proper use of escape characters. Beside the `config/neodymium.properties` file the proxy configuration can be also be configured within a `config/proxy.properties` file. In case you need a separate file for CI environments.
 
 | Property | Description |
 | -------- | ----------- |
 | neodymium.proxy | Decide whether or not a proxy is used (Default: false) |
 | neodymium.proxy.host | The host of the proxy |
-| neodymium.proxy.port | The host of the proxy |
-| neodymium.proxy.bypassForHosts | The host of the proxy |
+| neodymium.proxy.port | The port of the proxy |
+| neodymium.proxy.bypassForHosts | The hosts that bypass the proxy |
 | neodymium.proxy.socket.userName | The socket username of the proxy |
 | neodymium.proxy.socket.password | The socket password of the proxy |
 | neodymium.proxy.socket.version | The socket version of the proxy |
