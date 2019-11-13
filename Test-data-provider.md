@@ -183,7 +183,9 @@ In order to use package test data you need to add a file with the name `package_
 ## Complex test data objects
 In larger test projects you often find the need to work with more complex test objects e.g. containing lists of simple test objects. If you forward an arbitrary class to the following function `DataUtils.get(Class<T> clazz)` Neodymium will parse the available data structure and map the corresponding fields.
 
-The easiest way to use this feature is to format the test data using JSON. This is due to the fact that we require substructures to be formatted as JSON in order to parse and map them. Please see the following example.
+If you just need a specific part of the data Neodymium provides a second function: `DataUtils.get(String jsonPath, Class<T> clazz)` using a JsonPath to locate the requested element.
+
+The easiest way to use those features is to format the test data using JSON. This is due to the fact that we require substructures to be formatted as JSON in order to parse and map them. Please see the following example.
 
 ### Test data
 ```json
@@ -233,28 +235,23 @@ public class TestCompoundClass
         HIGH
     }
 
-    String clubCardNumber;
+    private String clubCardNumber;
 
-    int age;
+    private int age;
 
-    TestCreditCard creditCard;
+    private TestCreditCard creditCard;
 
-    List<String> names;
+    private List<String> names;
 
-    List<TestPerson> persons;
+    private List<TestPerson> persons;
 
-    Map<String, String> keyValueMap;
+    private Map<String, String> keyValueMap;
 
-    Level level;
+    private Level level;
 
     public List<TestPerson> getPersons()
     {
         return persons;
-    }
-
-    public void setPersons(List<TestPerson> persons)
-    {
-        this.persons = persons;
     }
 
     public List<String> getNames()
@@ -262,19 +259,9 @@ public class TestCompoundClass
         return names;
     }
 
-    public void setNames(List<String> names)
-    {
-        this.names = names;
-    }
-
     public int getAge()
     {
         return age;
-    }
-
-    public void setAge(int age)
-    {
-        this.age = age;
     }
 
     public String getClubCardNumber()
@@ -282,19 +269,9 @@ public class TestCompoundClass
         return clubCardNumber;
     }
 
-    public void setClubCardNumber(String clubCardNumber)
-    {
-        this.clubCardNumber = clubCardNumber;
-    }
-
     public TestCreditCard getCreditCard()
     {
         return creditCard;
-    }
-
-    public void setCreditCard(TestCreditCard creditCard)
-    {
-        this.creditCard = creditCard;
     }
 
     public Map<String, String> getKeyValueMap()
@@ -302,19 +279,9 @@ public class TestCompoundClass
         return keyValueMap;
     }
 
-    public void setKeyValueMap(Map<String, String> keyValueMap)
-    {
-        this.keyValueMap = keyValueMap;
-    }
-
     public Level getLevel()
     {
         return level;
-    }
-
-    public void setLevel(Level level)
-    {
-        this.level = level;
     }
 }
 ```
@@ -336,19 +303,9 @@ public class TestCreditCard
         return cardNumber;
     }
 
-    public void setCardNumber(String cardNumber)
-    {
-        this.cardNumber = cardNumber;
-    }
-
     public String getCcv()
     {
         return ccv;
-    }
-
-    public void setCcv(String ccv)
-    {
-        this.ccv = ccv;
     }
 
     public int getMonth()
@@ -356,19 +313,9 @@ public class TestCreditCard
         return month;
     }
 
-    public void setMonth(int month)
-    {
-        this.month = month;
-    }
-
     public int getYear()
     {
         return year;
-    }
-
-    public void setYear(int year)
-    {
-        this.year = year;
     }
 }
 ```
@@ -377,28 +324,18 @@ TestPerson:
 ```Java
 public class TestPerson
 {
-    String firstName;
+    private String firstName;
 
-    String lastName;
+    private String lastName;
 
     public String getFirstName()
     {
         return firstName;
     }
 
-    public void setFirstName(String firstName)
-    {
-        this.firstName = firstName;
-    }
-
     public String getLastName()
     {
         return lastName;
-    }
-
-    public void setLastName(String lastName)
-    {
-        this.lastName = lastName;
     }
 }
 ```
@@ -409,24 +346,63 @@ public class TestPerson
 @DataSet(id = "asObject")
 public void testGetClass() throws Exception
 {
-    TestCompoundClass testClass = DataUtils.get(TestCompoundClass.class);
+    TestCompoundClass testCompound = DataUtils.get(TestCompoundClass.class);
+    Assert.assertEquals("1234567890", testCompound.getClubCardNumber());
+    Assert.assertEquals(null, testCompound.getNotSet());
+    Assert.assertEquals(null, testCompound.getNullValue());
+    Assert.assertEquals(new Double(12.34), testCompound.getNumberValue());
+    Assert.assertEquals("containing strange things like spaces and äüø", testCompound.getDescription());
+    Assert.assertEquals("4111111111111111", testCompound.getCreditCard().getCardNumber());
+    Assert.assertEquals("123", testCompound.getCreditCard().getCcv());
+    Assert.assertEquals(10, testCompound.getCreditCard().getMonth());
+    Assert.assertEquals(2018, testCompound.getCreditCard().getYear());
+    Assert.assertEquals(23, testCompound.getAge());
+    Assert.assertEquals(3, testCompound.getNames().size());
+    Assert.assertEquals("abc", testCompound.getNames().get(0));
+    Assert.assertEquals("def", testCompound.getNames().get(1));
+    Assert.assertEquals("ghi", testCompound.getNames().get(2));
+    Assert.assertEquals(2, testCompound.getPersons().size());
+    Assert.assertEquals("a", testCompound.getPersons().get(0).getFirstName());
+    Assert.assertEquals("b", testCompound.getPersons().get(0).getLastName());
+    Assert.assertEquals("c", testCompound.getPersons().get(1).getFirstName());
+    Assert.assertEquals("d", testCompound.getPersons().get(1).getLastName());
+    Assert.assertEquals("value", testCompound.getKeyValueMap().get("key"));
+    Assert.assertEquals(TestCompoundClass.Level.HIGH, testCompound.getLevel());
+}
+@Test
+@DataSet(id = "asObject")
+public void testGetByPath() throws Exception
+{
+    Double numberValue = DataUtils.get("$.numberValue", Double.class);
+    Assert.assertEquals(new Double(12.34), numberValue);
 
-    Assert.assertEquals("1234567890", testClass.getClubCardNumber());
-    Assert.assertEquals("4111111111111111", testClass.getCreditCard().getCardNumber());
-    Assert.assertEquals("123", testClass.getCreditCard().getCcv());
-    Assert.assertEquals(10, testClass.getCreditCard().getMonth());
-    Assert.assertEquals(2018, testClass.getCreditCard().getYear());
-    Assert.assertEquals(23, testClass.getAge());
-    Assert.assertEquals(3, testClass.getNames().size());
-    Assert.assertEquals("abc", testClass.getNames().get(0));
-    Assert.assertEquals("def", testClass.getNames().get(1));
-    Assert.assertEquals("ghi", testClass.getNames().get(2));
-    Assert.assertEquals(2, testClass.getPersons().size());
-    Assert.assertEquals("a", testClass.getPersons().get(0).getFirstName());
-    Assert.assertEquals("b", testClass.getPersons().get(0).getLastName());
-    Assert.assertEquals("c", testClass.getPersons().get(1).getFirstName());
-    Assert.assertEquals("d", testClass.getPersons().get(1).getLastName());
-    Assert.assertEquals("value", testClass.getKeyValueMap().get("key"));
-    Assert.assertEquals(TestCompoundClass.Level.HIGH, testClass.getLevel());
+    String description = DataUtils.get("$.description", String.class);
+    Assert.assertEquals("containing strange things like spaces and äüø", description);
+
+    TestCreditCard creditCard = DataUtils.get("$.creditCard", TestCreditCard.class);
+    Assert.assertEquals("4111111111111111", creditCard.getCardNumber());
+    Assert.assertEquals("123", creditCard.getCcv());
+    Assert.assertEquals(10, creditCard.getMonth());
+    Assert.assertEquals(2018, creditCard.getYear());
+
+    String name = DataUtils.get("$.names[2]", String.class);
+    Assert.assertEquals("ghi", name);
+
+    String lastName = DataUtils.get("$.persons[1].lastName", String.class);
+    Assert.assertEquals("d", lastName);
+
+    TestCompoundClass.Level level = DataUtils.get("$.level", TestCompoundClass.Level.class);
+    Assert.assertEquals(TestCompoundClass.Level.HIGH, level);
+
+    @SuppressWarnings("unchecked")
+    List<String> firstNames = DataUtils.get("$.persons[*].firstName", List.class);
+    Assert.assertEquals("a", firstNames.get(0));
+    Assert.assertEquals("c", firstNames.get(1));
+
+    Object nullValue = DataUtils.get("$.nullValue", Object.class);
+    Assert.assertEquals(null, nullValue);
+
+    Object notSet = DataUtils.get("$.notSet", Object.class);
+    Assert.assertEquals(null, notSet);
 }
 ```
