@@ -5,10 +5,19 @@ If you encounter other things that should be supported by Neodymium don't hesita
 ## SelenideAddons
 The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/SelenideAddons.java]] class contains several methods that we think are missing in the Selenide API. We provide new Conditions or shortcuts to functions that are hard to use if you don't have deeper knowledge of Selenide. 
 
-### Example
+### Example 1
 ```java
   // validate that the placeholder attribute contains non digit characters using a regex
   $("#search-container .search-field").should(SelenideAddons.matchAttribute("placeholder", "\\D+"));
+```
+
+### Example 2
+```java
+  // use the following function to execute a whole code block that results in a StaleElementReferenceException from time to time 
+  // it will result in an automatic retry in case of error
+  SelenideAddons.$safe(() -> {
+      $("selectorOne").find("selectorTwo").shouldBe(visible);
+  });
 ```
 
 ## AllureAddons
@@ -41,7 +50,7 @@ The [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/m
 
 We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found.
 
-Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it.
+Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it. Please visit also our [[Test data provider]] wiki page for mor examples on this.
 
 ### Example
 Create a plain old java object (Pojo) that contains all fields you need.
