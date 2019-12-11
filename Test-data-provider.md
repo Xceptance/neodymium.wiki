@@ -183,7 +183,7 @@ In order to use package test data you need to add a file with the name `package_
 ## Complex test data objects
 In larger test projects you often find the need to work with more complex test objects e.g. containing lists of simple test objects. If you forward an arbitrary class to the following function `DataUtils.get(Class<T> clazz)` Neodymium will parse the available data structure and map the corresponding fields.
 
-If you just need a specific part of the data Neodymium provides a second function: `DataUtils.get(String jsonPath, Class<T> clazz)` using a JsonPath to locate the requested element.
+If you just need a specific part of the data Neodymium provides a second function: `DataUtils.get(String jsonPath, Class<T> clazz)` using a [JsonPath](https://github.com/json-path/JsonPath) to locate the requested element.
 
 The easiest way to use those features is to format the test data using JSON. This is due to the fact that we require substructures to be formatted as JSON in order to parse and map them. Please see the following example.
 
@@ -237,6 +237,14 @@ public class TestCompoundClass
 
     private String clubCardNumber;
 
+    private String description;
+
+    private Object notSet;
+
+    private Double numberValue;
+
+    private Object nullValue = "notNullString";
+
     private int age;
 
     private TestCreditCard creditCard;
@@ -282,6 +290,26 @@ public class TestCompoundClass
     public Level getLevel()
     {
         return level;
+    }
+
+    public String getDescription()
+    {
+        return description;
+    }
+
+    public Double getNumberValue()
+    {
+        return numberValue;
+    }
+
+    public Object getNullValue()
+    {
+        return nullValue;
+    }
+
+    public Object getNotSet()
+    {
+        return notSet;
     }
 }
 ```
