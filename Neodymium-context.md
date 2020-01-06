@@ -29,9 +29,22 @@ If need to take special action because of the used browser profile you can retri
 
 ```Neodymium.getBrowserProfileName()```
 
-If the used browser type requires special interactions you can retrieve the browser name (type) by calling 
+If the used browser type requires special interactions you can retrieve the browser name (type) by calling:
 
 ```Neodymium.getBrowserName()```
+
+### Site
+The Neodymium class offers you to check the current [[Site]] by calling: 
+
+```Neodymium.isSite("site")```
+
+If the current [[Site]] is UK this function returns true.
+```Java
+    if (Neodymium.isSite("UK"))
+    {
+      return true;
+    }
+```
 
 ### Web site dimension 
 
