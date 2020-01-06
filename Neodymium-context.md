@@ -34,13 +34,20 @@ If the used browser type requires special interactions you can retrieve the brow
 ```Neodymium.getBrowserName()```
 
 ### Site
-The Neodymium class offers you to check the current [[Site]] by calling: 
+The Neodymium class offers a function to check if the current `site` matches given sites by calling: 
 
-```Neodymium.isSite("site")```
+```Neodymium.isSite(String... sites)```
 
 If the current [[Site]] is UK this function returns true.
 ```Java
+    // check against one site identifier 
     if (Neodymium.isSite("UK"))
+    {
+      return true;
+    }
+
+    // check against multiple site identifiers
+    if (Neodymium.isSite("US", "DE", "JP"))
     {
       return true;
     }
