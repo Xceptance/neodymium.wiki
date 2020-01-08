@@ -38,7 +38,7 @@ The Neodymium class offers a function to check if the current `site` matches giv
 
 ```Neodymium.isSite(String... sites)```
 
-If the current [[Site]] is UK this function returns true.
+If the current [[Site|Neodymium-configuration-properties#url-properties]] is UK this function returns true.
 ```Java
     // check against one site identifier 
     if (Neodymium.isSite("UK"))
