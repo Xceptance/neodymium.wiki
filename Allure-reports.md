@@ -75,7 +75,7 @@ Displaying the HTML report on your local machine provides some challenges. As mo
 
 First of there is the `mvn allure:serve` command. You have to run this command in your project folder. Allure will then create a local Jetty server instance and copy the report of your tests to it.  Afterwards it will open your default browser and display the report. Your data will be lost after the server instances is closed again. Preventing you from looking at it later or using it for the trend graph.
 
-The second solution is to create a simple HTTP server via phyton. For this you need to have a version of phyton installed.(you can download it [here](https://www.python.org/downloads/). Make sure you add python to your system path environment variable via the installer.
+The second solution is to create a simple HTTP server via phyton. For this you need to have a version of phyton installed. On PC operating on MacOS or Linux, Python is installed by default. On Windows PCs you need to install it. You can download it from [here](https://www.python.org/downloads/). Follow the installation instructions given by the installer. Make sure you add python to your system path environment variable via the option displayed in this picture.
 
 ![python installer](images/python_installer.png)
 
