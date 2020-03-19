@@ -1,14 +1,14 @@
 Welcome to the Neodymium-Library wiki!
 
-With this wiki we want to show case how to set up a test automation project. 
+With this wiki we want to showcase how to set up a test automation project. 
 
-We set up some example projects to demonstrate how to structure your test code improve the console output with logging your steps. At first we would like to give a litte information about the technology and concepts we used:
+We set up some example projects to demonstrate how to structure your test code and improve the console output by logging your steps. But first we would like to give a little information about the technology and concepts we used:
 * [[Selenide]]
 * [[Cucumber]]
 * [[Page Objects]]
 * [[Allure]]
 
-The next steps would be to setup your testing environment. Most of the things are already shipped within the Neodymium-Library. We implemented multi browser support and integrated Selenium as well as Selenide. 
+The next step would be to setup your testing environment. Most of the things are already shipped within the Neodymium-Library. We implemented multi-browser support and integrated Selenium as well as Selenide. 
 
 * [[How to set up a WebDriver]]
 * [[Logging]]

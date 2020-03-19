@@ -1,9 +1,9 @@
-[[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report from test execution results. Allure brings also some Java programming features that allows you to determine steps, add parameters and attachments to enhance the created report. See the [[Allure documentation|https://docs.qameta.io/allure]] for more details.
+[[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report from test execution results. Allure also brings some Java programming features that allows you to define test steps and add parameters and attachments that can enhance the created report. See the [[Allure documentation|https://docs.qameta.io/allure]] for more details.
 
 [[images/allure_demo_report_overview.png|alt=allure_report_example]]
 Check out their [[demo report|https://demo.qameta.io/allure/]]
 
-Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generates the report from test results. Since Allure writes their own test results besides JUnit results the tool needs to be integrated into test cycle. Maven Surefire is a Maven plugin which covers test phase in lifecycle. You need to add the following configuration to your pom.xml in order to get Allure reports working. 
+Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generate the report from test results. Since Allure writes their own test results besides the JUnit results, the tool needs to be integrated into test cycle. Maven Surefire is a Maven plugin which covers the unit test phase during the build lifecycle. Please add the following configuration to your pom.xml in order to get Allure reports working. 
 
 ```xml
 <properties>
@@ -63,7 +63,8 @@ Reports are generated via Maven command `mvn clean test allure:report` which wil
 
 ### Steps
 Defining steps
-There are different ways to define steps of your test case that are later on visible in the report. First you can define functions that are annotated. The `@Step` annotation on that method causes the  
+ 
+There are different ways to define the steps of your test case. These will appear in the report later on. The first way is to use the `@Step` annotation on the method that represents a step in your test:  
 ```Java
 @Step("FirstStep")
 public void myFirstStep()
@@ -71,6 +72,8 @@ public void myFirstStep()
 	// do stuff
 }
 ```
+
+The second way is to use a step() method that passes the step description to the annotation:
 
 ```Java
 public void myTest()
@@ -89,7 +92,7 @@ public void step(String stepName)
 ```
 
 ### Describing your test cases with annotations
-Allure provides several annotations that help you to enhance your test report. The following annotations need to be applied to your test case. 
+Allure also provides several other annotations that can help you enhance your test report. The following annotations need to be applied to your test case. 
 
 ```Java
 @Owner("Lisa Smith")
@@ -101,7 +104,8 @@ public class RegisteredOrderTest extends AbstractTest
 }
 ```
 
-Furthermore, you can add general, issue and test management system links that help you to match other places of information with your test report. 
+Furthermore, you can add general, issue and test management system (TMS) links via annotation that will that will appear in your test report. 
+
 ```Java
 @TmsLink("end-of-script-developer-and-now")
 @Issue("148")
@@ -112,6 +116,7 @@ public class HomePageTest extends AbstractTest
 ```
 
 To use the TmsLink and Issue annotations you need to specify the urls of the systems in your `pom.xml` as below.
+
 ```xml
 <systemPropertyVariables>
     <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
