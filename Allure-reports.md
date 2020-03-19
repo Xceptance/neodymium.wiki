@@ -69,4 +69,19 @@ Allure reports can have a trend graph that indicates test execution results over
 In order to get the graph created during `allure:report` you need to provide the result (history) files of the previous test executions. To accomplish that in an easy way we provide a script in example and template project that does the necessary file copy actions. For Linux/MacOS you need to run `testAndBuildReport.sh`. For Microsoft Windows os you need to run `testAndBuildReport.bat`.
 These scripts copy the required files to their destination and run maven afterwards (`mvn test allure:report` to be precise)  
 
+## How to display Reports
+
+Displaying the HTML report on your local machine provides some challenges. As most browser block the local reloading of javascript by default. There are two different solutions to be able to look at your report locally, without compromising your security. 
+
+First of there is the `mvn allure:serve` command. You have to run this command in your project folder. Allure will then create a local Jetty server instance and copy the report of your tests to it.  Afterwards it will open your default browser and display the report. Your data will be lost after the server instances is closed again. Preventing you from looking at it later or using it for the trend graph.
+
+The second solution is to create a simple HTTP server via phyton. For this you need to have a version of phyton installed.(you can download it [here](https://www.python.org/downloads/). Make sure you add python to your system path environment variable via the installer.
+
+![python installer](images/python_installer.png)
+
+
+
+Open a console, navigate to your project folder and execute the command `python -m http.server`(For python versions below python 3 the command is `python -m SimpleHTTPServer`). Now navigate to the index.html.
+
+
 ## Differences between Cucumber and Selenide?
