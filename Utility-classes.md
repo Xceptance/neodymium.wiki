@@ -87,13 +87,15 @@ public class TestPojo
 Setup your test data so that you have all values that you gonna need. BTW: If you don't need a field for a certain test case leave it out it will result in a `null` for this field.
 ```json
 [
-    {"field":"value1", 
+  {
+     "field":"value1", 
      "otherField":"otherValue2",
-     "willIgnoreThis","whenInstantiatingThePojo"}
+     "willIgnoreThis":"whenInstantiatingThePojo"
+  }
 ]
 ```
 
-Use the `DataUtils.get` method to instantiate the Pojo. This can also be done in a `@Before` annotated method to achieve a bette code seperation.
+Use the `DataUtils.get` method to instantiate the Pojo (Plain Old Java Object). This can also be done in a `@Before` annotated method to achieve a better code separation.
 ```java
 // the test class instantiating the pojo
 @RunWith(NeodymiumRunner.class)
