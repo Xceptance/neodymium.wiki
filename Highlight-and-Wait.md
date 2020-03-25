@@ -18,4 +18,8 @@ The configurations are stored in the file `config/neodymium.properties`
 ```properties
 neodymium.debugUtils.highlight = true
 neodymium.debugUtils.highlight.duration = 100
-``` 
+```
+
+#### Highlighting and Shadow Dom
+
+Highlighting currently does not work with shadow dom elements. Therfore it should be deactivated before testing them.
