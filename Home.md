@@ -47,8 +47,11 @@ The next step would be to setup your testing environment. Most of the things are
    1. [[Posters demo store]]
    1. [[Visual assert]] (Currently this feature is in beta status)
    1. Use the [[Utility classes]] (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
+   1. Work with [[Shadow DOM|Shadow DOM Testing]]
+   1. [[IFrame handeling]]
 1. Example Projects
    1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
    1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]
    1. [[Neodymium Cucumber Example|https://github.com/Xceptance/neodymium-cucumber-example]]
+   1. [[Neodymium Showcase|https://github.com/Xceptance/neodymium-showcase]]
 1. [[Resources]]
