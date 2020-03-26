@@ -20,6 +20,16 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
   });
 ```
 
+### Example 3
+Drag and drop webpage sliders until a given value.
+Use the following function to execute linear 2d movements. We provide methods for horizontal and vertical movements. 
+The code example shows a horizontal movement. 
+```java
+  SelenideAddons.dragAndDropHorizontalUntilText(SelenideElement webpageSliderLocator, int movementOffset, SelenideElement webSliderTextContainerLocator, String sliderValueUntilToMove);
+  });
+```
+ 
+
 ## AllureAddons
 The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
 
