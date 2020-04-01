@@ -25,8 +25,7 @@ Drag and drop webpage sliders until a given value.
 Use the following function to execute linear 2d movements. We provide methods for horizontal and vertical movements. 
 The code example shows a horizontal movement. 
 ```java
-  SelenideAddons.dragAndDropHorizontalUntilText(SelenideElement webpageSliderLocator, int movementOffset, SelenideElement webSliderTextContainerLocator, String sliderValueUntilToMove);
-  });
+  SelenideAddons.dragAndDropHorizontalUntilText(SelenideElement webpageSliderLocator, int horizontalMoveOffset, int timeToSleep, int retryToMoveSlider, String sliderValueAttributeName, String sliderValueUntilToMove);
 ```
  
 
