@@ -25,6 +25,14 @@ In case you need access to the current WebDriver. You can retrieve it by calling
 
 ```Neodymium.getDriver()```
 
+If you need EventFiringWebDriver instance of current WebDriver, please call the method below, it will make all casts for you
+
+```Neodymium.getEventFiringWebdriver()```
+
+For the case, when an instance of RemoteWebDriver, which is wrapped in current WebDriver, is needed, please use the method below, it will make all casts for you
+
+```Neodymium.getRemoteWebDriver()```
+
 If need to take special action because of the used browser profile you can retrieve the browser profile name by calling:
 
 ```Neodymium.getBrowserProfileName()```
