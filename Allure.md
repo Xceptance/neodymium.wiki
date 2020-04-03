@@ -125,3 +125,6 @@ To use the TmsLink and Issue annotations you need to specify the urls of the sys
     <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>
 </systemPropertyVariables>
 ```
+
+### Reports
+For more information on Allure reports. Look [here](https://github.com/Xceptance/neodymium-library/wiki/Allure-reports).
