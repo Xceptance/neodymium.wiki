@@ -174,7 +174,7 @@ In Neodymium version 3.3.0 we moved the PicoContainer dependency into the librar
         registerUser(storage.user);
     }
 ```
-**NOTE**: Don't forget to delete the user after the test. To do this mark the needed scenario with `@DeleteUserAfterwards` and annotate the function implementing this with the same tag using a Cucumber `After` annotation. See [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]] class for a hands on example.
+**NOTE**: Don't forget to delete the user after the test. To do this, mark the needed scenario with `@DeleteUserAfterwards` and annotate the function implementing this with the same tag using a Cucumber `After` annotation. See [[RegisterSupport.java|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java]] class for a hands on example.
 ```Java
     @After("@DeleteUserAfterwards")
 ```
