@@ -140,7 +140,7 @@ public void tearDown(Scenario scenario)
 Sometimes test cases need a special setup on execution. In a perfect test world you could just start your test with a new prepared environment but since this can't be realized in every case you need to clean up after the test execution. Cucumber supports hooks to add an `After` step after a scenario but you can't share data between different steps without further programming. We present an easy solution to the problem below.
 
 ### How to use dependency injection to share data between the Cucumber steps
-We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is used to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]]
+We demonstrate how to share data between steps using [[Cucumber PicoContainer|https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer]]. This technique is used to implement clean up steps for [[Register.feature|https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature]].
 
 In Neodymium version 3.3.0 we moved the PicoContainer dependency into the library to avoid incompatibilities in child projects when we update the Cucumber version.
 
