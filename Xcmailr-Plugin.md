@@ -54,6 +54,10 @@ To view html content in the browser please call `XcMailrHelper.openHtmlContentWi
 Analog to the above described `XcMailrApi.retrieveLastEmailBySubject(tempEmail, subject)`,
 it's possible to query emails by a sender using method `XcMailrApi.retrieveLastEmailBySender(tempEmail, sender)`
 
+To select an e-mail by any other property (like sender, subject, text content and html content) or combination of properties and
+to define response format (html/json/header) use `XcMailrApi.fetchEmails(email, from, subject, textContent, htmlContent, format,lastMatch)`
+
+Use the `lastMatch` parameter of the method above to communicate, if you want to receive all matching e-mails (set value to `false`) or only the last one (set value to `true`) 
 
 
 
