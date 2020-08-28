@@ -1,9 +1,9 @@
-[[Selenide|https://github.com/codeborne/selenide/]] is a test automation framework that give you an extra layer above [[Selenium Webdriver|https://github.com/SeleniumHQ/selenium]] that allows you to write concise test.
+[[Selenide|https://github.com/codeborne/selenide/]] is a test automation framework built on top of [[Selenium Webdriver|https://github.com/SeleniumHQ/selenium]] that allows you to write concise test.
 
-If you have ever used jQuery the syntax will look familiar to you. Furthermore you don't have to worry about some of the major problems you would have to conquer if you were using plain Selenium Webdriver as there are:
+If you have ever used jQuery the syntax will look familiar to you. Furthermore you don't have to worry about some of the major problems you would have to overcome if you were using a plain Selenium Webdriver since Selenide introduces:
 * Stale element handling 
 * Handling timeouts
-* Shutdown the browser
+* Shutting down the browser
 
 
 

@@ -1,7 +1,7 @@
 Within the file `config/browser.properties` you can setup the browsers used throughout testing.
 
 ## Set up a specific WebDriver
-Therefore you have to download and provide a specific [[Selenium WebDriver|http://www.seleniumhq.org/projects/webdriver/]].
+For that, you have to download and provide a specific [[Selenium WebDriver|http://www.seleniumhq.org/projects/webdriver/]].
 
 You can download the common ones here:
 * [[ChromeDriver|https://sites.google.com/a/chromium.org/chromedriver/downloads]]
@@ -10,7 +10,7 @@ You can download the common ones here:
 * [[GhostDriver (PhantomJS)|https://github.com/detro/ghostdriver/releases]]
 
 After downloading you can configure them in the `config/neodymium.properties` file.
-Find the line that is matching the WebDriver of your choice
+Find the line that matches the WebDriver of your choice
 e.g. `neodymium.webDriver.chrome.pathToDriverServer =  C:/dev/webdriver/chromedriver.exe`
 
 ## Setup a specific browser
@@ -32,22 +32,22 @@ Once the Safari WebDriver is available you just need to configure a browser prof
 ```
 
 ## Teardown
-Normally Neodymium takes care of quitting the WebDriver instances and there is nothing to do or to worry about. Nevertheless there are some use and edge cases you need to handle yourself or know what you can do.
+Normally Neodymium takes care of quitting the WebDriver instances and there is nothing else to do or to worry about. Nevertheless there may be some use and edge cases you need to handle yourself or know what you can do.
 
 ### KeepBrowserOpen and KeepBrowserOpenOnFailure
-Those settings are configured via the [[Neodymium configuration properties]]. We recommend to activate them only for local test development to avoid resource issues within your CI environment.
+Those settings are configured via the [[Neodymium configuration properties]]. We recommend that you only activate these properties for local test development to avoid resource issues within your CI environment.
 
-If those options are activated we can't quit the WebDriver since this would also result in closing the browser that should stay open. Unfortunately, after you inspected the open browsers and closed them the WebDriver which started the browser stay open. Therefore you need to quit those processes manual via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
+If those options are activated, the WebDrivers that opened the browsers can't be terminated since this would also result in closing the browsers that should stay open. Unfortunately, after you inspected the open browsers and closed them, the WebDrivers then stay open. Therefore you need to quit those processes manually via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
 
 ### Reuse of WebDrivers
 Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefore it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [[Neodymium configuration properties]].
 
-Nevertheless, it could be needed that you quit specific WebDrivers due to some reason. E.g. prevent side effects from some browser state that is not easy to clear or free resources within the test environment.
+Nevertheless, you may want to quit specific WebDrivers for some reason. E.g. prevent side effects from some browser state that is not easy to clear or free up resources within the test environment.
 
-In such case we provide two functionalities that can be used.
+In such cases we provide two functionalities that can be used.
 
-#### Teardown a specific WebDriver to prevent the reuse
-This function can be used in a with `@After` annotated function within a JUnit test case. You can define a specific condition that decides wether a WebDriver should be closed or not. 
+#### Teardown a specific WebDriver to prevent its reuse
+This function can be used in a `@After` annotated function within a JUnit test case. You can define a specific condition that decides whether a WebDriver should be closed or not. 
 
 ```Java
   @After
@@ -60,9 +60,9 @@ This function can be used in a with `@After` annotated function within a JUnit t
   }
 ```
 
-#### Clear the cache of WebDriver available for reuse
-This function can be used within a function of a JUnit test case that is annotated with @AfterClass to clear the WebDriverCache of the WebDrivers ready for reuse. When no matching WebDriver can be found in the cache a new one will be generated.
-**Attention:** It is save to run this function during a sequential test execution. It can have repercussions (e.g. longer test duration) in a parallel execution environment.
+#### Clear the cache of a WebDriver available for reuse
+This function can be used within a function of a JUnit test case that is annotated with @AfterClass to clear the WebDriverCache of the WebDrivers ready for reuse. When no matching WebDriver can be found in the cache, a new one will be generated.
+**Attention:** It is safe to run this function during a sequential test execution. It can however have repercussions (e.g. longer test duration) in a parallel execution environment.
      
 ```Java
   @AfterClass

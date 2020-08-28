@@ -32,9 +32,9 @@ If needed the user can add more special functions based on the generell one.
 The code example shows a horizontal movement until a given text.
 ```java
   private void leftHorizontalDragAndDropUntilText(SelenideElement elementToMove, SelenideElement elementToCheck, int horizontalMovement, String sliderValueAttributeName, String moveUntil) 
-	{
-		SelenideAddons.dragAndDropUntilCondition(elementToMove, elementToCheck, horizontalMovement, 0, 3000, 10, Condition.attribute(sliderValueAttributeName, moveUntil));
-	}
+  {
+    SelenideAddons.dragAndDropUntilCondition(elementToMove, elementToCheck, horizontalMovement, 0, 3000, 10, Condition.attribute(sliderValueAttributeName, moveUntil));
+  }
 ```
 
 ## AllureAddons
