@@ -37,6 +37,13 @@ The code example shows a horizontal movement until a given text.
   }
 ```
 
+### Example 4
+Sometimes it comes handy to open a HTML snippet within the current browser and perform interactions or validations upon it e.g. if you validate emails.
+```java
+  String htmlSnippet = "<div dir=\"auto\">Hi<div dir=\"auto\"><br></div><div dir=\"auto\">How are you?)</div><div dir=\"auto\"><br></div><div dir=\"auto\">Bye</div></div>";
+  SelenideAddons.openHtmlContentWithCurrentWebDriver(htmlSnippet);
+```
+
 ## AllureAddons
 The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
 
