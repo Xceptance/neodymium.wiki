@@ -23,19 +23,24 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
 ### Example 3
 Drag and drop webpage sliders until a given condition.
 Use the following function to execute linear 2d movements. 
-The code example shows the generell function to execute a sider movement. 
+The code example shows the basic function to execute a sider movement. 
 The amount of retries and the time to wait between the movements can be set by the user.
 ```java
-  SelenideAddons.dragAndDropUntilCondition(SelenideElement elementToMove, SelenideElement elementToCheck, int horizontalMovement, int verticalMovement, int pauseBetweenMovements, int retryMovements, Condition condition));
+  SelenideAddons.dragAndDropUntilCondition((SelenideElement) elementToMove, (SelenideElement) elementToCheck, (int) horizontalMovement, (int) verticalMovement, (int) pauseBetweenMovements, (int) retryMovements, (Condition) condition));
 ```
-If needed the user can add more special functions based on the generell one.
+If needed the user can add more special functions based on the basic function.
 The code example shows a horizontal movement until a given text.
 ```java
-  private void leftHorizontalDragAndDropUntilText(SelenideElement elementToMove, SelenideElement elementToCheck, int horizontalMovement, String sliderValueAttributeName, String moveUntil) 
+  private void leftHorizontalDragAndDropUntilText((SelenideElement) elementToMove, (SelenideElement) elementToCheck, (int) horizontalMovement, (String) sliderValueAttributeName, (String) moveUntil) 
   {
     SelenideAddons.dragAndDropUntilCondition(elementToMove, elementToCheck, horizontalMovement, 0, 3000, 10, Condition.attribute(sliderValueAttributeName, moveUntil));
   }
 ```
+If there is no possible condition to validate the interaction or it is no needed for some reasons you can use the following function. E.g. unlocking something with a simple slide interaction.
+```java
+  SelenideAddons.dragAndDrop((SelenideElement) elementToMove, (int) horizontalMovement, (int) verticalMovement);
+```
+
 
 ### Example 4
 Sometimes it comes handy to open a HTML snippet within the current browser and perform interactions or validations upon it e.g. if you validate emails.
