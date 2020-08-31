@@ -86,6 +86,19 @@ HTTP proxy settings. Specify host and port of the proxy server and whether it sh
 | neodymium.proxy.socket.password | The socket password of the proxy |
 | neodymium.proxy.socket.version | The socket version of the proxy |
 
+### Local proxy configuration properties
+The following settings can be used to setup an embedded local proxy. The proxy can be used with a (self signed) certificate to authenticate the proxy that acts as a man in the middle(MITM). This certificate can be provided by the user or generated on the fly.
+
+| Property | Default value | Description |
+| -------- | ------------- | ----------- |
+| neodymium.localproxy | false | Create a local proxy to use it for basic authentication, header manipulations or similar things |
+| neodymium.localproxy.certificate | false | Should a self signed certificate be used for the MITM proxy |
+| neodymium.localproxy.certificate.generate | true | Decides if a certificate should be created on the fly |
+| neodymium.localproxy.certificate.archiveFile | ./config/Certificates.p12 | The path to the certificate archive file that contains the root certificate for the MITM proxy |
+| neodymium.localproxy.certificate.archivetype | PKCS12 |  The type of the certificate archive |
+| neodymium.localproxy.certificate.name | | The name of the root certificate for the MITM proxy |
+| neodymium.localproxy.certificate.password | | The password of the root certificate for the MITM proxy |
+
 ### Browser behavior configuration
 The browser behavior describes how the browser in general conducts during test. There are a couple of properties that you can use to alter that.
 
