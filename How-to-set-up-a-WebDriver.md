@@ -44,7 +44,7 @@ Another edge case can be the reuse of WebDrivers. The start routine of a browser
 
 Nevertheless, you may want to quit specific WebDrivers for some reason. E.g. prevent side effects from some browser state that is not easy to clear or free up resources within the test environment.
 
-In such cases we provide two functionalities that can be used.
+In such cases we provide three ways how such a behaviour can be achieved.
 
 #### Teardown a specific WebDriver to prevent its reuse
 This function can be used in a `@After` annotated function within a JUnit test case. You can define a specific condition that decides whether a WebDriver should be closed or not. 
@@ -70,4 +70,12 @@ This function can be used within a function of a JUnit test case that is annotat
   {
     WebDriverUtils.quitReusableCachedBrowsers();
   }
+```
+
+#### Configuring the max reuse setting 
+The following two settings need to be configured within the Neodymium configuration e.g. `config/neodymium.properties`. Activate the reuse in general and configure the number of reuses. If not specified or set below 1 the driver will be reused unlimited times. Setting the property to 1 means that the driver is reused once, so the web driver is used twice in total.
+
+```properties
+  neodymium.webDriver.reuseDriver = true
+  neodymium.webDriver.maxReuse
 ```

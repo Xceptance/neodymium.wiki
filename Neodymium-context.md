@@ -41,6 +41,14 @@ If the used browser type requires special interactions you can retrieve the brow
 
 ```Neodymium.getBrowserName()```
 
+If an embedded local proxy is used within the test. Its instance can be retrieved via the following method to utilize it for even more scenarios.
+
+```Neodymium.getLocalProxy()```
+
+The current state and the objects belonging to the current execution of the browser can be retrieved via following method. The retrieved `WebDriverStateContainer` contains the current `WebDriver`, the embedded loca `BrowserUpProxy` if used and a counter that state how often the current execution setup was used.
+
+```Neodymium.getWebDriverStateContainer()```
+
 ### Site
 The Neodymium class offers a function to check if the current `site` matches given sites by calling: 
 

@@ -105,6 +105,7 @@ The browser behavior describes how the browser in general conducts during test. 
 | Property | Description |
 | -------- | ----------- |
 | neodymium.webDriver.reuseDriver | a `boolean` property indicating whether to use a single driver instance for all tests (defaults to false) |
+| neodymium.webDriver.maxReuse | The number of reuses. If not specified or set below 1 the driver will be reused unlimited times. Setting the property to 1 means that the driver is reused once, so the web driver is used twice in total. |
 | neodymium.webDriver.keepBrowserOpen | a `boolean` property indicating whether to keep browser open after test has finished<br>**NOTE:** The WebDriver process might stay alive even if you close the browser afterwards |
 |neodymium.webDriver.keepBrowserOpenOnFailure | a `boolean` property indicating whether to keep the browser instance open only if the test fails<br>**NOTE:** The WebDriver process might stay alive even if you close the browser afterwards |
 | neodymium.webDriver.firefox.legacyMode | a `boolean` property indicating whether to run Firefox WebDrivers in "legacy" mode<br>**Note:** The legacy mode does not work with Firefox 48+. Use Firefox 45 ESR |
