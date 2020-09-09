@@ -8,15 +8,14 @@ We set up some example projects to demonstrate how to structure your test code a
 * [[Page Objects]]
 * [[Allure]]
 
-The next step would be to setup your testing environment. Most of the things are already shipped within the Neodymium-Library. We implemented multi-browser support and integrated Selenium as well as Selenide. 
-
+## Prepare the Test Development Environment
+The next step would be to setup your test execution environment to develop and launch your Neodymium tests. Most of the things are already shipped within the Neodymium-Library.
 * [[How to set up a WebDriver]]
 * [[Logging]]
-* [[Allure Reports]]
 
-## Table of Contents
-* [[Introduction|Home]]
-1. First Steps
+## Test Development with Neodymium
+We implemented multi-browser support and integrated Selenium as well as Selenide. Please refer to the bullets below to learn more about the specials Neodymium offers.
+1. First Steps using our  Neodymium-Template
    1. [[Getting Started]]
 1. Building the Project
    1. IDE

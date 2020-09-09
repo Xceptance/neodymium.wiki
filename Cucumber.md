@@ -1,4 +1,4 @@
-[[Cucumber|https://github.com/cucumber/cucumber]] is a Behavior-Driven Development(BDD) framework.
+[[Cucumber|https://github.com/cucumber/cucumber]] is a Behavior-Driven Development (BDD) framework.
 
 ### Table of Contents
 * [[Introduction|Cucumber#introduction]]
