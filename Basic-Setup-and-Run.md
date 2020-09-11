@@ -88,3 +88,22 @@ The Selenium Grid Hub can be launched with a command like `java -jar selenium-se
 Here we also provide a separate Howto, see [[Selenium grid]] for a further explanation. I'll find also the Neodymium configuration that is necessary to run tests in browsers within a Selenium Grid.
 
 # Run Neodymium
+A precondition to run test cases from within Neodymium is the working setup as descriped above. Then some test cases should be developed and ready to be executed. The question is now: How to run all or certain test cases? How to run all or certain test cases and let's say only a certain dataset? How to run test cases in browsers with a matching resolution or even only in a special browser? The bigger the automated test portfolio grows the more you need to have the need to run only what is needed. This meets test development requirements as well as professional inquiries about the quality of a special functional area where you may want to execute selected test cases only in order to get a quick quality statement. With Neodymium you'll be able to find a solution and this section aims to get some light into this topic.
+
+Neodymium uses the JUnit framework. So, the simplest way would be to say: Run a JUnit test. And this is also the reason, why you can run Neodymium tests in all fashions of running JUnit. The following sections are covering those we know and use frequently in our test automation customer projects. You may chose one or more approches when working with Neodymium.
+
+## Run as JUnit Test
+As a test developer you're surly working in the IDE of your choise. Here you might launch one test case by selecting the corresponding Java file and go to *Run as JUnit Test*. The respective menu item can be found somewhere in the context. This is possible and if you do so, then the test case will start with bringing up a browser, doing test steps. The result is then visible in the JUnit view in the IDE, that reports the overall results as well as more or less readable output about the fails, that you might analyse further on.
+
+This is a quick way to run the test case and might also be useable as long as do not want to run only one or more datasets annotated to this test case. Running as JUnit Test causes also all annotated browsers to run. To limit this you must change the annotated datasets and browsers in the test ware itself. This means you have to temporary change the code just to execute a test case.
+
+Another point to mention is the test case configuration. Launching a test case via Runs as JUnit always takes the current configuration specified in the test suite. So it is not easy to pass a certain configuration, e.g. the URL for the *system under test* to run against to the test execution run without changing the configuration before. You'd therefore must change the respective configuration manually before launching the test case.
+
+Running test cases from within the IDE using Run as JUnit is more for the test developer who is quite familar with the technical details of the test suite and has access to modify the test ware and its configuration.
+
+## Run Profile Defined Tests
+As Neodymium is running JUnit based test cases with Apache Maven it is possible to configure [[Maven Profiles|https://maven.apache.org/guides/introduction/introduction-to-profiles.html]] in the [[Maven POM|https://maven.apache.org/guides/introduction/introduction-to-the-pom.html]] file `pom.xml`. The test execution can then be started related to the Maven Profile `<id>your-profile-id</id>`, where can you define as much as needed.
+
+A Profile Defined Test can be launched with a command like `mvn clean test -P your-profile-id`. This way you can control the run execution parameters. Test cases can be included and excluded and one can maintain lists of test cases to be executed.
+
+However .. Datasets and Browsers and Confiuration?
