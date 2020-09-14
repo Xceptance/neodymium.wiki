@@ -95,7 +95,7 @@ Neodymium uses the JUnit framework. So, the simplest way would be to say: Run a 
 ## Run as JUnit Test
 As a test developer you're surly working in the IDE of your choise. Here you might launch one test case by selecting the corresponding Java file and go to *Run as JUnit Test*. The respective menu item can be found somewhere in the context. This is possible and if you do so, then the test case will start with bringing up a browser, doing test steps. The result is then visible in the JUnit view in the IDE, that reports the overall results as well as more or less readable output about the fails, that you might analyse further on.
 
-This is a quick way to run the test case and might also be useable as long as do not want to run only one or more datasets annotated to this test case. Running as JUnit Test causes also all annotated browsers to run. To limit this you must change the annotated datasets and browsers in the test ware itself. This means you have to temporary change the code just to execute a test case.
+This is a quick way to run the test case and might also be useable as long as do not want to run only one or more Datasets annotated to this test case. Running as JUnit Test causes also all annotated browsers to run. To limit this you must change the annotated Datasets and browsers in the test ware itself. This means you have to temporary change the code just to execute a test case.
 
 Another point to mention is the test case configuration. Launching a test case via Runs as JUnit always takes the current configuration specified in the test suite. So it is not easy to pass a certain configuration, e.g. the URL for the *system under test* to run against to the test execution run without changing the configuration before. You'd therefore must change the respective configuration manually before launching the test case.
 
@@ -104,6 +104,20 @@ Running test cases from within the IDE using Run as JUnit is more for the test d
 ## Run Profile Defined Tests
 As Neodymium is running JUnit based test cases with Apache Maven it is possible to configure [[Maven Profiles|https://maven.apache.org/guides/introduction/introduction-to-profiles.html]] in the [[Maven POM|https://maven.apache.org/guides/introduction/introduction-to-the-pom.html]] file `pom.xml`. The test execution can then be started related to the Maven Profile `<id>your-profile-id</id>`, where can you define as much as needed.
 
-A Profile Defined Test can be launched with a command like `mvn clean test -P your-profile-id`. This way you can control the run execution parameters. Test cases can be included and excluded and one can maintain lists of test cases to be executed.
+A Profile Defined Test can be launched with a command like `mvn clean test -P your-profile-id`. This way you can control the run execution parameters. Test cases can be included and excluded and one can maintain lists of test cases to be executed following the instructions from the Maven [[Inclusions and Exclusions of Tests|https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html]] section.
 
-However .. Datasets and Browsers and Confiuration?
+However with this calling method it is *not possible* to run a test case with a certain Dataset or Browser because this can not be selected within the Maven Profile. For instance if a wrote a test case against an localized application that should work for either localization. The used localization may be defained in Datasets of this test case. Then this Profile Defined approch can not control to run a set of test cases where Datasets match a certain localization. This may become a disadvantage when you have to report about let's say: Does the special application function still work in German? Now head over to the next section to also get an idea how to manage this with Neodymium.
+
+## Run Parameterized Tests
+The bigger your test portfolio becomes, the longer get the execution durations, the longer you need to get your quality statement in consequence. There is a strong need to have the chance to execute exactly *those* test cases *with these* Datasets against *this* browser with *only these* resoltions for example. With Neodymium you'll be able to manage this in an fairly easy way. Two techniques have their roles doing so. The Maven Surefire and the Multi Dataset and Browser technique implemented in Neodymium.
+
+The Maven Surefire plugin is used in Neodymium and one can pass a run execution parameter that defines a pattern to run the matching test cases (@Test annotated Java classes) and matching Datasets and Browsers (Java class methods). The related Apache Maven documentation can be found in the section [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]].
+
+The second technique you may use to control the test execution is the way Neodymium treats multiple Datasets as well as multiple Browsers. Neodymium checks on startup the annotated Datasets and Browser configurations. Each Dataset can have a `<testId>dataset label</testId>`. It is attached to its test case with `@DataSet(id = "dataset label")`. The dataset label should contain any string for the selection. These can be e.g. localization, language or any other key word, that might help to select the test case Dataset. Here is an suggestion about this out of a Webshop test automation project: `DE/de_DE/yellow product with invoice`. Additionally it is a good idea in terms of Browser and resolution selection to define Browser configuration in Neodymium, that contain the Browser name like Chrome, Firefox, Edge as well as the configured resolution like 1920x1080, 1024x768 because this enables the parameterized selection on test execution.
+
+Neodymium internally extends the test case class method name for the Datasets and Browser configurations that are annotated to the test case class and/or test case class method. In the result each test expands to
+```xml
+  <test class>.<test class method> :: <testId dataset label> <dataset number> / <dataset total amount> :: <browser configuration label>
+```
+
+... to be continued
