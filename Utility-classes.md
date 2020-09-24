@@ -77,7 +77,7 @@ The [[JavaScriptUtils|https://github.com/Xceptance/neodymium-library/blob/master
 ## DataUtils
 The [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java]] class contains methods to handle your test data easily.
 
-We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found.
+We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found. If you need to check if a certain key exists you can use `exists(String key)`.
 
 Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it. Please visit also our [[Test data provider]] wiki page for mor examples on this.
 
