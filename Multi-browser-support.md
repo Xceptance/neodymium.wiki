@@ -71,3 +71,11 @@ browserprofile.Firefox_1500x1000.name = Firefox 1500x1000
 browserprofile.Firefox_1500x1000.browser = firefox
 browserprofile.Firefox_1500x1000.browserResolution = 1500x1000
 ```
+
+### Global browser profile configuration
+The following properties can be configured on a global level. A specific configuration on browser profile level will override the global value. 
+```properties
+browserprofile.global.pageLoadStrategy = true|false
+browserprofile.global.headless = true|false
+browserprofile.global.acceptInsecureCertificates = normal|eager|none
+```
