@@ -95,3 +95,8 @@ Furthermore you have a direct access to different function that help you to dete
 | Dimension getPageSize() | current **page** width and height packaged as Dimension object |
 | Dimension getWindowSize() | current **window** width and height packaged as Dimension object |
 
+### Version
+The Neodymium version can be retrieved using the following function:
+
+```Neodymium.getNeodymiumVersion()```
+
