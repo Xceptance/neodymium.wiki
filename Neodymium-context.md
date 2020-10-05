@@ -100,3 +100,8 @@ The Neodymium version can be retrieved using the following function:
 
 ```Neodymium.getNeodymiumVersion()```
 
+### Fixed random support
+Neodymium provides access to the current Random instance of Neodymium. This can be used to have a fixed random setup to repeat  runs from CI executions.
+
+```Neodymium.getRandom()```
+
