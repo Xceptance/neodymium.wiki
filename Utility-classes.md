@@ -7,8 +7,8 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
 
 ### Example 1
 ```java
-  // validate that the placeholder attribute contains non digit characters using a regex
-  $("#search-container .search-field").should(SelenideAddons.matchAttribute("placeholder", "\\D+"));
+  // validate that the value attribute contains non digit characters using a regex
+  $("#search-container .search-field").should(SelenideAddons.matchValue("placeholder", "\\D+"));
 ```
 
 ### Example 2
