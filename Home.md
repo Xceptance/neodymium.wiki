@@ -21,7 +21,7 @@ The next step would be to setup your testing environment. Most of the things are
 1. Building the Project
    1. IDE
    1. [Maven](Build-with-Maven)
-1. Running Tests
+1. Test execution with
    1. [[JUnit]]
    1. [[Cucumber]]
 1. Framework Sugar

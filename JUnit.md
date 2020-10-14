@@ -33,34 +33,61 @@ Please check the [[Test data provider]] page for detailed information.
 ## Test Execution order
 In general the standard test execution order of JUnit > 4.11 applies. More info here https://github.com/junit-team/junit4/wiki/Test-execution-order. This means in default there is no fixed order within the methods annotated with `@Test` since they are retrieved as map.
 
-For Neodymium this results in a mixture of ordered and unordered. The test methods are retrieved as map but while computing the test multiplication for test data sets and browsers they are added as a complete sets (cross product of method, test data sets and browsers) for each method that is effected by Neodymium's annotations(see above).
+For Neodymium this results in a mixture of ordered and unordered. The test methods are retrieved as map but while computing the test multiplication for test data sets and browsers they are added as a complete sets (cross product of method, browsers and test data sets) for each method that is effected by Neodymium's annotations(see above). JUnit's method ordering is applied first. The order of the used browsers is the same as stated within the test. The data sets are executed in the order they are listed within the data file or as specified by using the `@DataSet` annotation. The browsers are applied before the data sets.
 
-In addition it's possible to fix the method order by using JUnit's `@FixMethodOrder` annotation. Please see example below:
-
+In addition it's possible to fix the method order by using JUnit's `@FixMethodOrder` annotation. Please see example below and let's assume we use a data file with 3 data sets:
 ```Java
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 @RunWith(NeodymiumRunner.class)
-public class DemoTest
+@Browser("Chrome_1024x768")
+@Browser("FF_1024x768")
+@FixMethodOrder(MethodSorters.DEFAULT)
+public class OrderDemoTest
 {
     @Test
-    public void ensureFunctionalityC()
+    public void testC()
     {
-        System.out.println("third");
-        // add test code
+        System.out.println("testC with browser: '" + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
     }
 
     @Test
-    public void ensureFunctionalityB()
+    // this overwrites the order of the data file
+    @DataSet(id = "dataSet3")
+    @DataSet(id = "dataSet2")
+    @DataSet(id = "dataSet1")
+    public void testB()
     {
-        System.out.println("second");
-        // add test code
+        System.out.println("testB with " + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
     }
 
     @Test
-    public void ensureFunctionalityA()
+    // this overwrites the order of the test class
+    @Browser("FF_1024x768")
+    @Browser("Chrome_1024x768")
+    public void testAA()
     {
-        System.out.println("first");
-        // add test code
+        System.out.println("testA with " + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
     }
 }
+```
+
+The console output of the code above would look like this:
+```
+testA with FF_1024x768' and data set: 'dataSet1'.
+testA with FF_1024x768' and data set: 'dataSet2'.
+testA with FF_1024x768' and data set: 'dataSet3'.
+testA with Chrome_1024x768' and data set: 'dataSet1'.
+testA with Chrome_1024x768' and data set: 'dataSet2'.
+testA with Chrome_1024x768' and data set: 'dataSet3'.
+testB with Chrome_1024x768' and data set: 'dataSet3'.
+testB with Chrome_1024x768' and data set: 'dataSet2'.
+testB with Chrome_1024x768' and data set: 'dataSet1'.
+testB with FF_1024x768' and data set: 'dataSet3'.
+testB with FF_1024x768' and data set: 'dataSet2'.
+testB with FF_1024x768' and data set: 'dataSet1'.
+testC with browser: 'Chrome_1024x768' and data set: 'dataSet1'.
+testC with browser: 'Chrome_1024x768' and data set: 'dataSet2'.
+testC with browser: 'Chrome_1024x768' and data set: 'dataSet3'.
+testC with browser: 'FF_1024x768' and data set: 'dataSet1'.
+testC with browser: 'FF_1024x768' and data set: 'dataSet2'.
+testC with browser: 'FF_1024x768' and data set: 'dataSet3'.
 ```
