@@ -77,5 +77,5 @@ The following two settings need to be configured within the Neodymium configurat
 
 ```properties
   neodymium.webDriver.reuseDriver = true
-  neodymium.webDriver.maxReuse
+  neodymium.webDriver.maxReuse = 2
 ```
