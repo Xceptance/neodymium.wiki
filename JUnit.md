@@ -40,7 +40,7 @@ In addition it's possible to fix the method order by using JUnit's `@FixMethodOr
 @RunWith(NeodymiumRunner.class)
 @Browser("Chrome_1024x768")
 @Browser("FF_1024x768")
-@FixMethodOrder(MethodSorters.DEFAULT)
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class OrderDemoTest
 {
     @Test
@@ -56,34 +56,34 @@ public class OrderDemoTest
     @DataSet(id = "dataSet1")
     public void testB()
     {
-        System.out.println("testB with " + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
+        System.out.println("testB with browser: '" + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
     }
 
     @Test
     // this overwrites the order of the test class
     @Browser("FF_1024x768")
     @Browser("Chrome_1024x768")
-    public void testAA()
+    public void testA()
     {
-        System.out.println("testA with " + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
+        System.out.println("testA with browser: '" + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
     }
 }
 ```
 
 The console output of the code above would look like this:
 ```
-testA with FF_1024x768' and data set: 'dataSet1'.
-testA with FF_1024x768' and data set: 'dataSet2'.
-testA with FF_1024x768' and data set: 'dataSet3'.
-testA with Chrome_1024x768' and data set: 'dataSet1'.
-testA with Chrome_1024x768' and data set: 'dataSet2'.
-testA with Chrome_1024x768' and data set: 'dataSet3'.
-testB with Chrome_1024x768' and data set: 'dataSet3'.
-testB with Chrome_1024x768' and data set: 'dataSet2'.
-testB with Chrome_1024x768' and data set: 'dataSet1'.
-testB with FF_1024x768' and data set: 'dataSet3'.
-testB with FF_1024x768' and data set: 'dataSet2'.
-testB with FF_1024x768' and data set: 'dataSet1'.
+testA with browser: 'FF_1024x768' and data set: 'dataSet1'.
+testA with browser: 'FF_1024x768' and data set: 'dataSet2'.
+testA with browser: 'FF_1024x768' and data set: 'dataSet3'.
+testA with browser: 'Chrome_1024x768' and data set: 'dataSet1'.
+testA with browser: 'Chrome_1024x768' and data set: 'dataSet2'.
+testA with browser: 'Chrome_1024x768' and data set: 'dataSet3'.
+testB with browser: 'Chrome_1024x768' and data set: 'dataSet3'.
+testB with browser: 'Chrome_1024x768' and data set: 'dataSet2'.
+testB with browser: 'Chrome_1024x768' and data set: 'dataSet1'.
+testB with browser: 'FF_1024x768' and data set: 'dataSet3'.
+testB with browser: 'FF_1024x768' and data set: 'dataSet2'.
+testB with browser: 'FF_1024x768' and data set: 'dataSet1'.
 testC with browser: 'Chrome_1024x768' and data set: 'dataSet1'.
 testC with browser: 'Chrome_1024x768' and data set: 'dataSet2'.
 testC with browser: 'Chrome_1024x768' and data set: 'dataSet3'.
