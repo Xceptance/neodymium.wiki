@@ -32,7 +32,7 @@ Please check the [[Test data provider]] page for detailed information.
 
 ## Test execution order
 In general the test execution order of JUnit > 4.11 applies. More info [here](https://github.com/junit-team/junit4/wiki/Test-execution-order). This means by default there is no fixed order within the methods annotated with `@Test`.
-The test methods are retrieved as map but while computing the test multiplication for test data sets and browsers they are added as complete sets (cross product of method, browsers and test data sets) for each method that is effected by Neodymium's annotations (see above). JUnit's method ordering is applied first. The order of the used browsers is the same as stated within the test. The data sets are executed in the order they are listed within the data file or as specified by using the `@DataSet` annotation. The browsers are applied before the data sets.
+The test methods are retrieved as unordered list but while computing the test multiplication for test data sets and browsers they are added as complete sets (cross product of method, browsers and test data sets) for each method that is effected by Neodymium's annotations (see above). JUnit's method ordering is applied first. The order of the used browsers is the same as stated within the test. The data sets are executed in the order they are listed within the data file or as specified by using the `@DataSet` annotation. The browsers are applied before the data sets.
 
 As stated above, JUnit does not execute the computed test methods in any particular order. For cases where a fix and predictable execution order is desired/required, JUnit's `FixMethodOrder` annotation can be used for Neodymium tests as well (see example below).
 
