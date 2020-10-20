@@ -73,9 +73,12 @@ browserprofile.Firefox_1500x1000.browserResolution = 1500x1000
 ```
 
 ### Global browser profile configuration
-The following properties can be configured on a global level. A specific configuration on browser profile level will override the global value. 
+The following properties can be configured on a global level. A specific configuration on browser profile level will override the global value.
+Please check the "Browser profile configuration" section above for more details regarding the properties and their usage.
+
 ```properties
-browserprofile.global.pageLoadStrategy = true|false
+browserprofile.global.pageLoadStrategy = normal|eager|none
 browserprofile.global.headless = true|false
-browserprofile.global.acceptInsecureCertificates = normal|eager|none
+browserprofile.global.acceptInsecureCertificates = true|false
+browserprofile.global.browserResolution = 1200x900
 ```
