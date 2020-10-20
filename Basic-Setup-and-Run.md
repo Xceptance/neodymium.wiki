@@ -1,61 +1,111 @@
-This page collects some basic setup requirements to execute Neodymium tests. There are different ways how to setup a Neodymium test execution environment. The **Setup Neodymium** section gives an overview and more details you might have to consider.
+# About
+This page assembles some basic setup requirements to execute Neodymium tests.
 
-The following section **Run Neodymium** talks about different approaches to run test cases in your Neodymium test automation project. There are also different ways where you can select the one fitting best for your test automation.
+There are several ways to setup an execution evironment for Neodymium tests.
+The section **Setup Neodymium** gives an overview and more details you might have to consider.
+
+The following section **Run Neodymium** is about potential approaches to run test cases in your Neodymium test automation project.
 
 # Setup Neodymium
-Of course you already read about the [[Neodymium-Template|https://github.com/Xceptance/neodymium-template]] project. This is a good point to start with. But even if you put it into your preferred local machine developer location it may not execute as expected. This is because your machine might lack some **Basic Setup**. 
+You might have already read about the [[Neodymium-Template|https://github.com/Xceptance/neodymium-template]] project. This is a good point to start with. 
+But even if you put it into your preferred location on your machine it may not execute as expected. This is because your machine might lack some **Basic Setup**.
 
-When the basic setup is complete it is up to your test automation project to specifiy which browsers you want to run the tests against. Neodymium offers a [[Multi browser support]]. Also all necessary browsers must be installed on the machine that runs the tests. If you plan to run tests not in local installed browsers you may consider to run Neodymium with a Selenium Grid.
-Have a look at the [[config/browser.properties|https://github.com/Xceptance/neodymium-library/blob/master/config/browser.properties]] configuration file to see how the browser configuration is managed within Neodymium. Between Neodymium and Browser the Webdriver is working. The Webdriver makes it possible to control the different browsers and to make them do what the test is about. This being explained you need to prepare your test execution environment with the **Project Specific Setup** for your test automation.
+Once the basic setup is done it is up to your test automation project to specify the browsers you want to run the tests with (see Neodymium's [[Multi-Browser support]]).
+Furthermore, all necessary browsers must be installed on the same machine that executes the tests.
+In case you plan to run tests with browsers not available on the machine that executes the tests, you may consider to run Neodymium with Selenium Grid.
+Please also take a look at the [[config/browser.properties|https://github.com/Xceptance/neodymium-library/blob/master/config/browser.properties]] configuration file to know how Neodymium manages browser configurations.
+
+Neodymium doesn't communicate with the browser directly but uses Selenium WebDriver to control and interact with it.
+For this reason, you will need to prepare your test execution environment as described in **Project Specific Setup**.
 
 ## Basic Setup
-First of all, Neodymium is a Java based software library. Neodymium moreover often uses the [[Apache Maven|https://maven.apache.org/]] framework. Both - Java and Maven - need to be installed and configured correctly to work together before you may execute a Neodymium test case.
+First of all, Neodymium is a Java based software library. Thus, you'll need to have Java installed and properly configured.
+Moreover, Neodymium needs to be integrated into the build process of your test automation project.
+For this purpose, we recommend [[Apache Maven|https://maven.apache.org/]], the de-facto standard build and dependency management tool for Java based projects, and show how to configure it for a seamless integration of Neodymium.
 
 1. Install Java
-Already this basic setup step depends on the system you may want to run Neodymium on. Check if you can get Java run whereever you may want to run the test cases from. At the end of the Java installation we recommend to check if it is working correctly using the command `java -version`. It should output the Java version information and may contain `openjdk version "11.0.3"`. Then you are done with this step.
-**Note** Since Neodymium-4.0.0 it needs to have a Java-11 runtime environment. Please check also to not break other Java based application dependencies on the selected system. You may have to decide to stick on Neodymium-3.6.0, which requires Java-8.
+This basic setup step depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. 
+To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. 
+It should output the Java version information and may contain further product information, e.g. `openjdk version "11.0.3"`.
+
+**Note** Since v4.0.0, Neodymium requires a Java11 runtime environment as minimum. 
+Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
+In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum.
 
 1. Install Maven
-As already said, Neodymium requires also Maven to run. Maven already needs to have Java which is assumed to be in place now. Also the Maven installation depends on the system you are on. As of now Neodymium works with Maven-3.6.3. Check therefore if your system already provides an appropriate installation method for Maven. If you run a Windows box you have to install it manually like this:
-    1. Download `apache-maven-*-bin.zip` from [[Maven|https://maven.apache.org/download.cgi]]
-    1. Unpack it to where you like to have it installed. Maven unpacks to a new directory e.g. apache-maven-3.6.x/ where sub directories like bin/ and lib/ can be found.
-    1. Open "Edit the system environment variables" at Windows, then add a new System variable `MAVEN_HOME` pointing to the directory apache-maven-3.6.x/ as unpacked in the step before. Then edit the Path System variable and add `;%MAVEN_HOME%\bin` at the end. Do not forget the semicolon separator.
+As already said, we recommend to use Maven as build and dependency management tool.
+Maven requires Java which is assumed to be in place now. The installation of Maven itself depends on machine's operation system.
 
-    You're done with the Maven installation if the command `mvn -version` says something like `Apache Maven 3 .. Maven home .. Java version 11 ..`.
+Therefore, check if your operation system already provides an appropriate installation method for Maven.
+In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]].
+To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`.
+It should say something like `Apache Maven 3 .. Maven home .. Java version 11 ..`.
 
 ### Docker
-Using a [[Docker|https://www.docker.com/]] environment the basic setup for Neodymium is already complete in the Docker image `maven:3.6.3-jdk-11` available from [[Docker Hub|https://hub.docker.com/]]. You may then run Neodymium in a dockered Debian based system where Java as well as Maven are already in place. Currently we do not provide a Neodymium Docker image.
+When using [[Docker|https://www.docker.com/]] as build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-11` available at [[Docker Hub|https://hub.docker.com/]].
+However, please notice that you may still need to install additional software as described in [[Project Specific Setup]].
 
 ## Project Specific Setup
-The test automation project specific Neodymium setup starts with some decisions to be made. One may answer these questions:
-- Do you need to execute your tests in browsers on the local (test developer) machine?
+The project specific setup of Neodymium starts with some decisions to be made according to the answers of the following questions:
+1. Do you need to execute your tests in browsers on the local (test developer) machine?
   - Yes: Okay, then go ahead with **Prepare Local Test Execution**.
   - No: Then you'll see the test results in the output and report, but not the locally driven browser.
-- Do you aim to execute your tests in browsers provided on demand by an external service?
-  - Yes: Okay, you may have a look on how to manage this with Neodymium and check out **Prepare External Test Execution**.
+1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service?
+  - Yes: Okay, you may have a look at **Prepare External Test Execution** to known how to manage this with Neodymium.
   - No: Then Neodymium offers another way.
-- Do you like to execute the tests on remotely installed browsers and Neodymium acting in the middle driving the test execution?
+1. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
   - Yes: Okay, please have a look at **Prepare Remote Test Execution**.
   - No: Let's see what Neodymium offers in the future.
 
-You may also mix up all these test execution types using Neodymium and there is no programatic limit in Neodymium. You'll also be able to control where your tests should run via command line when starting a Neodymium test run with help of the Neodymium browser configuration. But this is later subject of the **Run Neodymium** section.
+Of course, you may also mix up all these test execution types; there is no programatic limit in Neodymium.
+And, with the help of Neodymium browser profiles, you'll be able to control where your tests should run via command line when starting a test run.
+This is subject of the upcoming section **Run Neodymium**.
 
 ### Prepare Local Test Execution
-At least the Test Developer in the most cases needs to have to prepare his local machine for test execution in local installed browsers. This way the browser can be observed when running the test cases and this eases investigations needed everywhere in the test development tasks. Browsers can also be configured to run headless. You might have already seen this in the `config/browser.properties`. During headless test execution runs you can continue using your Desktop and watch the test result at the end of the run in an automatically opened report.
+In most cases, the test developer is one of those people who needs to prepare his machine for test execution with locally installed browsers.
+This allows to watch the browser executing the test steps and eases investigations needed for test development tasks.
+However, browsers can also be configured to run headless (without using a display).
+You might have already encountered this term in `config/browser.properties`.
+When running Neodymium with a browser in headless mode, you won't be able to watch the execution of the test inside the browser.
+But it allows you to continue using your Desktop and to inspect the test result at the end of the run in an automatically opened report.
 
-For local test execution the browsers as well as the respective Webdrivers need to be installed on the local machine. To avoid conflicts in the test execution runs we recommend to install the appropriate Webdriver version for the installed browser. There is already a separate Howto for this, see [[How to set up a WebDriver]].
+For local test execution, the desired browsers as well as the corresponding Webdriver binaries need to be installed on the local machine.
+We strongly recommend to install the appropriate version of the WebDriver binary for the installed browser. For details, see [[How to set up a WebDriver]].
 
-Neodymium uses Webdrivers and browsers as configured in `config/neodymium.properties`. Adjust these configurations according to your local installation paths. Then you are technically done. You may now start to declare browsers along with their properties at `config/browser.properties` and annotate them to the test cases as shown in [[Multi browser support]] code snippets. Try to run such test case with `mvn clean test allure:serve` and watch the output and the browser starting up doing test case steps as well as the report shown at the end.
+Paths to WebDriver binaries and browsers are configured in `config/neodymium.properties`. Adjust them according to your local installation paths.
+
+You may then start to declare additional browser profiles along with their properties in `config/browser.properties`.
+Once done, a browser profile can be referenced in the `@Browser` annotation(s) of your test class as described in [[Multi browser support]].
+
+Finally, try to run a test by issueing the command
+```
+ mvn clean test allure:serve -Dtest=<NameOfTestClass>
+```
+where `<NameOfTestClass>` is to be replaced with the name of your test class.
+Now, watch the output and the browser starting up doing test case steps as well as the report shown at the end.
 
 ### Prepare External Test Execution
-If tests should be executed on devices you do not always have available (Mobile), then the External Test Execution approach is often used in test automation projects. Such projects can use an external service that provides all these special devices and the test result along with a video showing the test execution comes back. Neodymium-4.0.0 works with SauceLabs and TestingBot.
+The *External Test Execution* approach is often feasible for test automation projects that require tests to be run on devices not always have available (e.g. mobile devices).
+Such projects use an external service (e.g. TestingBot) that provides all these special devices.
+Usually, a visual recording of the test execution is provided along with the results of the run.
+Starting with Neodymium v4.0.0, support for SauceLabs and TestingBot is built-in.
 
-To configure the external test execution in Neodymium, we provide a separete Howto [[Test Environments]]. There you find all needed configurations and preconditions.
+To configure external test execution in Neodymium, please follow the instructions described in [[Test Environments]].
+There you'll find all needed configurations and preconditions.
+
 
 ### Prepare Remote Test Execution
-Latest if your local machine can not support all browsers to be tested you will find the approach to execute tests remotely on other machines useful. One may setup several virtual machines hosting a certain browser along with the respective Webdriver of course (see Prepare Local Test Execution section). Each remote machine works within a Selenium Grid as a *Selenium Grid Node* and may support several browsers within the grid. The necessary Selenium Grid software is available [[here|https://selenium-release.storage.googleapis.com/index.html]]. The Selenium Grid Node needs to be started with a configuration file, that explains its capabilities when registering to the *Selenium Grid Hub*.
+At the latest when your local machine does not support all browsers to be tested, you may consider to execute tests remotely on machines that support such browsers.
+This can be achieved using [[Selenium Grid|https://www.selenium.dev/documentation/en/grid/].
+All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
 
-An example Selenium Grid Node configuration may look like this `node-example.config`:
+For example, let's assume you setup several virtual machines hosting a certain browser along with the respective Webdriver binary of course (see Prepare Local Test Execution section).
+Each virtual machine can then be set up to act as *Selenium Grid Node* supporting various browsers within a Selenium Grid.
+
+Upon startup of a Selenium Grid Node, its capabilities (including the supported browsers) are announced to the *Selenium Grid Hub* when registering to it.
+For this reason, the node's capabilities have to be specified in some configuration file that is passed as start parameter (see below).
+
+A configuration for a Selenium Grid Node may like this:
 ```json
 {
   "capabilities":
@@ -79,48 +129,95 @@ An example Selenium Grid Node configuration may look like this `node-example.con
   "role": "node"
 }
 ```
-The Selenium Grid Node can then be started with a command like `java -jar selenium-server-standalone-3.9.1.jar -role node -nodeConfig node-example.config`.
 
-The machine where Neodymium resides is controlling the test execution within the Selenium Grid. Therefore another service must run, the Selenium Grid Hub. In Neodymium you only configure the connection to the Selenium Grid Hub as well as the browsers somewhere available on any of the nodes.
-
-The Selenium Grid Hub should be launched before any Selenium Grid Node with a command like `java -jar selenium-server-standalone-3.9.1.jar -role hub`. This process gives some output where you can see the node registering and so on.
-
-Here we also provide a separate Howto, see [[Selenium grid]] for a further explanation. I'll find also the Neodymium configuration that is necessary to run tests in browsers within a Selenium Grid.
-
-# Run Neodymium
-A precondition to run test cases from within Neodymium is the working setup as descriped above. Then some test cases should be developed and ready to be executed. The question is now: How to run all or certain test cases? How to run all or certain test cases and let's say only a certain dataset? How to run test cases in browsers with a matching resolution or even only in a special browser? The bigger the automated test portfolio grows the more you have the need to run only what is wanted. This meets test development requirements as well as professional inquiries about the quality of a special functional area where you may want to execute selected test cases only in order to get a quick quality statement. With Neodymium you'll be able to find a solution and this section aims to get some light into this topic.
-
-Neodymium uses the JUnit framework. So, the simplest way would be to say: Run a JUnit test. And this is also the reason, why you can run Neodymium tests in all fashions of running JUnit. The following sections are covering those we're using frequently in our test automation customer projects. You may choose one or more approches when working with Neodymium.
-
-## Run as JUnit Test
-As a test developer you're surly working in the IDE of your choise. Here you might launch one test case by selecting the corresponding Java file and go to *Run as JUnit Test*. The respective menu item can be found somewhere in the context. This is possible and if you do so, then the test case will start with bringing up a browser, doing test steps. The result is then visible in the JUnit view in the IDE, that reports the overall results as well as a more or less readable output about the fails, that you might analyse further on.
-
-This is a quick way to run the test case and might also be useable as long as you do not want to run only one or more certain Datasets annotated to this test case. Running as JUnit Test causes also all annotated browsers to run. To limit this you must change the annotated Datasets and browsers in the test ware itself. This means you have to temporary change the code just to execute a test case.
-
-Another point to mention is the test case configuration. Launching a test case via *Run as JUnit* always takes the current configuration specified in the test suite. So it is not easy to pass a certain configuration, e.g. the URL for the *system under test* to run against to the test execution run without changing the configuration before. You'd therefore must change the respective configuration manually before launching the test case.
-
-Running test cases from within the IDE using *Run as JUnit* is more for the test developer who is quite familar with the technical details of the test suite and has access to modify the test ware and its configuration.
-
-## Run Profile Defined Tests
-As Neodymium is running JUnit based test cases with Apache Maven it is possible to configure [[Maven Profiles|https://maven.apache.org/guides/introduction/introduction-to-profiles.html]] in the [[Maven POM|https://maven.apache.org/guides/introduction/introduction-to-the-pom.html]] file `pom.xml`. The test execution can then be started related to the Maven Profile `<id>your-profile-id</id>`, where you can define as much as needed.
-
-A Profile Defined Test can be launched with a command like `mvn clean test -P your-profile-id allure:report`. This way you can control the run execution parameters. Test cases can be included and excluded and one can maintain lists of test cases to be executed following the instructions from the Maven [[Inclusions and Exclusions of Tests|https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html]] section.
-
-However with this calling method it is *not possible* to run a test case with a certain Dataset or Browser because this can not be selected within the Maven Profile. Let's say a test case is written for a localized application. And the localization to be used is defined in the Datasets of this test case. Then this Profile Defined approch can not control to run a set of test cases where Datasets match a certain localization. This may become a disadvantage when you have to report about let's say: Does the system under test still work in German? Now head over to the next section to also get an idea how to manage this with Neodymium.
-
-## Run Parameterized Tests
-The bigger your test portfolio becomes, the longer gets the execution duration and as a consequence the longer you need to get your quality statement. There is a strong need to have the chance to execute exactly *those* test cases *with these* Datasets against *this* browser with *only these* resolutions. With Neodymium you'll be able to manage this in an fairly easy way. Two techniques have their roles doing so. The Maven Surefire and the Multi Dataset and Browser technique implemented in Neodymium.
-
-The Maven Surefire plugin is used in Neodymium and one can pass a run execution parameter that defines a pattern to run the matching test cases (@Test annotated Java classes) and matching Datasets and Browsers (Java class methods). The related Apache Maven documentation can be found in the section [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]].
-
-The second technique you may use to control the test execution is the way Neodymium treats multiple Datasets as well as multiple Browsers. Neodymium checks on startup the annotated Datasets and Browser configurations. Each Dataset can have a `<testId>dataset label</testId>`. It is attached to its test case with `@DataSet(id = "dataset label")`. The dataset label should contain any string that is necessary for the selection. These can be e.g. localization, language or any other key word, that might help to select the test case Dataset. Here is an suggestion about this out of a Webshop test automation project: `DE/de_DE/yellow product with invoice`. Additionally it is a good idea in terms of Browser and resolution selection to define Browser configurations in Neodymium, that contain the Browser name like Chrome, Firefox, Edge as well as the configured resolution like 1920x1080, 1024x768 because this enables the parameterized selection on test execution.
-
-On test execution Neodymium internally extends the test case class method name by the annotated Datasets and Browsers. In the result each test expands to
-```xml
-  <test class>.<test class method> :: <testId dataset label> <dataset number> / <dataset total amount> :: <browser configuration label>
+Assuming this configuration is stored to a file named `node-example.config`, the Selenium Grid Node can then be started with
+```java
+java -jar selenium-server-standalone-3.9.1.jar -role node -nodeConfig node-example.config
 ```
 
-To come back to the example the test is expanded to: **regression.T101SearchOrder.channelDE :: DE/de_DE/yellow product with invoice 1 / 39 :: Browser Chrome_1280x1024**. The expanded name shows simultaneously the selection options. These are the test case class name **regression.T101SearchOrder**, the test case method **channelDE**, the Dataset label **DE/de_DE/yellow product with invoice** as well as the Neodymium browser configuration name **Chrome_1280x1024**. In the test ware it looks like this:
+To control test execution within Selenium Grid, another service must be run: the Selenium Grid Hub.
+This service acts as central point where all your tests are sent and which delegates them to the appropriate node(s).
+In Neodymium, you only need to configure the connection to the Selenium Grid Hub as well as the browsers available on any of the attached nodes.
+
+Please note that the Selenium Grid Hub must be launched before any Selenium Grid Node. This is usually done by issuing a command like
+```java
+java -jar selenium-server-standalone-3.9.1.jar -role hub
+```
+The process started by this command will print some useful information such as node registrations to console.
+
+For further explanation and details, please take a look at [[Selenium grid]] where you'll also find all Neodymium configuration necessary to run tests in browsers remotely using Selenium Grid.
+
+# Run Neodymium
+
+A precondition to run test cases from within Neodymium is a working setup as described above.
+
+Once, some test cases are developed and ready for execution, questions like the following may come up:
+* How to run all or certain test cases?
+* How to run all or certain test cases with a specific dataset? 
+* How to run test cases in browsers with a matching resolution or even only in a specific browser? 
+
+The larger the test portfolio becomes the more grows the need for reducing the overall set of tests to those that should be actually run.
+This meets test development requirements as well as professional inquiries about the quality of a special functional area where you may want to execute test cases selectivly in order to get a quick quality statement.
+With Neodymium you'll be able to find a solution and this section aims to shed some light on this topic.
+
+As you may already know, Neodymium uses the JUnit framework for test execution. So, the simplest way to execute a Neodymium test is: *Run as JUnit test*.
+And this is also the reason why you can run Neodymium tests in all fashions that exist for running JUnit tests.
+
+The following sections cover those most frequently used in our customers' test automation projects. Feel free to choose from these approaches the one(s) that fit your needs.
+
+## Run as JUnit Test
+As test developer, you're working in the IDE of your choice most of the time. Here you might launch one test case by selecting the corresponding Java file and go to *Run as JUnit Test*.
+Usually, such an item is available in the context menu too. Then the test case will start with bringing up a browser doing the test steps.
+Most IDEs also provide a dedicated view for running JUnit tests that reports the overall results as well as a (more or less) readable output about the failures you might analyze further on.
+
+This is an easy and quick way to run some test case and may be feasible as long as you do not want to run a certain subset of the datasets annotated to this test case.
+*Running as JUnit Test* also causes all annotated browsers to run. In case you want to limit the used datasets and/or browsers you'll have to modify the `@Dataset` and `@Browser` statements in the test case itself.
+
+Test case configuration is another topic noteworthy to mention here. Launching a test case via *Run as JUnit* always takes the current configuration specified in the test suite.
+So it is not easy to pass a certain configuration, e.g. the URL for the *system under test*, without making adjustments to the configuration before.
+
+To sum up, running test cases from within the IDE using *Run as JUnit* is more for test developers who are familar with the technical details of the test suite and who have access to modify the test ware and its configuration.
+
+## Run Profile Defined Tests
+As Neodymium is just a library that tightly integrates into the JUnit test framework, it perfectly fits for running JUnit tests using Apache Maven.
+This also enables you to configure [[Maven Profiles|https://maven.apache.org/guides/introduction/introduction-to-profiles.html]] in the project's [[POM|https://maven.apache.org/guides/introduction/introduction-to-the-pom.html]] 
+where you can define as much as needed to execute your tests in context of a certain use case.
+
+Test execution can then be started with a specific profile by passing the profile's ID as value to the `-P` option when invoking Maven, e.g. `mvn clean test -P <ID-of-your-profile>`.
+This way, you can predefine a set of configurations that you or others can choose from in order to control which tests are to be run and in which way (test case configuration).
+
+Inclusion and Exclusion of test cases is quite easy and you can also maintain lists of test cases to be executed following the instructions listed at [[Inclusions and Exclusions of Tests|https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html]].
+
+However, this approach does **not** allow you to run a test case with a certain dataset or browser because this can not be configured using Maven profiles.
+Let's assume a test case is written for a localized application and the locale to use is defined in the datasets of this test case.
+Using the *Profile Defined* approach, you wouldn't be able to define a profile that can be used for running a set of test cases with datasets that match a certain locale.
+This may become a disadvantage, especially when you have to report on a regular basis about something like: Does the system under test still work in German?
+
+Now head over to the next section to get an idea about how to achieve this with Neodymium.
+
+## Run Parameterized Tests
+The larger your test portfolio becomes, the longer it takes to execute the tests and as a consequence the longer you'll have to wait to get your quality statement.
+There is a strong need to have the chance to execute exactly *those* test cases *with these* datasets using *this* browser at *only these* resolutions.
+With Neodymium you'll be able to manage this in a quite easy way.
+
+The Maven Surefire plugin allows you to pass a parameter that defines a pattern used to run only the matching test cases as described in [[Run Profile Defined Tests]].
+For usage examples and further information please take a look at the offical documentation of Apache Maven Surefire plugin about [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]].
+
+Due to the way Neodymium treats multiple datasets and browsers, this approach also allows you to filter by certain datasets and/or browsers. Read on to get the details.
+
+On startup, Neodymium checks the test case classes for `@Dataset` and `@Browser` annotations to compute the overall configurations.
+Each dataset may define a label by using the key `testId` which can then be passed along to the `@Dataset` annotation, e.g. `@Dataset(id = "en_US ReturningCustomer")`.
+This way it's possible to restrict an entire test class or individual test methods to certain datasets. The dataset label should contain any string necessary for grouping and selection, e.g. locale, language, environment or any other key word, that might help to select the test case's dataset.
+A real-world example for such a label is `DE/de_DE/yellow product with invoice`, used in one of our test automation projects for online shops.
+Last but not least, it is always a good idea to put the name of the browser and its resolution into the name of the browser profile. e.g. `firefox_1024x768`, `chrome_1600x1200`. By doing so, it's quite easy to selectively run a test case with a certain browser and/or resolution.
+
+Once Neodymium computed the desired test case configurations for a given test case, it will be multiplied with each of these configurations.
+By doing so, Neodymium appends the appropriate dataset label and browser profile name to the name of the test as follows:
+```
+  <class name>.<method name> :: <dataset label> <dataset index> / <total datasets> :: Browser <browser profile name>
+```
+
+Given the following test class, the name of the test case will be expanded to something like this: **regression.T101SearchOrder.channelDE :: DE/de_DE/yellow product with invoice 1 / 39 :: Browser Chrome_1280x1024**.
 
 ```java
 @Browser("Chrome_1280x1024")
@@ -146,10 +243,39 @@ public class T101SearchOrder extends AbstractTest {
   }
 ```
 
-According to the Maven documentation [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]] the example can be called using the `mvn` command line parameter `'-Dtest=%regex[.*T101.*#.*channelDE.*yellow product with invoice.*Chrome.*]'`. It is now easy to apply either selection this way using the Apache Maven %regex clause and if additionally required also the !%regex clause. One may add `,!%regex[.*attic.*]` as a second restriction to the command line parameter -Dtest if matching test case classes should be excluded.
+As you may notice, the expanded name contains all relevant information:
+* the name of the test class - **regression.T101SearchOrder**,
+* the name of the test method - **channelDE**,
+* the label of the used dataset - **DE/de_DE/yellow product with invoice** and
+* the name of the used browser profile - **Chrome_1280x1024**.
 
-Using the -D command line parameter you may also pass any other required parameter. For example the system under test URL with `-Durl.environment=<some environment name>`. Then the test ware can read the parameter and use it to run the selected tests against this environment. More informations about passing parameters to Neodymium can be read in the separate article [[Neodymium configuration properties]].
+Now that we know how Neodymium names the tests it executes, it is quite easy to build a regular expression matching all tests
+* whose class name contains `T101` and
+* whose method name contains `channelDE` and
+* that use a dataset whose label ends with `yellow product with invoice` and
+* that are run with a Chrome browser at any resolution.
+```
+  .*T101.*#.*channelDE.*yellow product with invoive.*Chrome.*
+```
 
-As you can see, the Run Parameterized Tests approach allows you to run certain test cases, certain Datasets, certain browsers and resolutions also in combination of other useful parameters, like the system under test.
+According to Maven Surefire documentation about [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]], tests can be selected by setting the property `test` to a proper value when invoking Maven:
+```shell
+  mvn clean test -Dtest=pattern1[,pattern2,...]
+```
+As value for this property, pass a comma separated list of patterns that override all include and exclude parameters.
+Surefire translates each of these patterns internally into an include pattern, or into an exclude pattern in case it is prefixed with a `!`.
+Each pattern is expected to be a non-regex pattern but regular expressions can be used as well by putting them into a `%regex` clause: `%regex[.*TFOO.*]`.
 
-A complete test execution run might be launched like this: `mvn clean "-Dtest=%regex[.*T101.*#.*channelDE.*yellow product with invoice.*Chrome.*],!%regex[.*attic.*]" "-Durl.environment=localhost" -DfailIfNoTests=false -Dneodymium.debugUtils.highlight=true test allure:serve`. This is a long and unhandy command. Therefore it is helpful to provide a test automation project related shell script. As an argument to such script one may pass the test case selector `T101#channelDE.*yellow product with invoice.*Chrome` only. Another optional parameter can be the system under test. Even more special script parameters can control how to run the Neodymium test. As this is the scope of the test automation project currently Neodymium comes with basic scripts only, that one might want to extend until it fits the project and Continuous Integration requirements.
+Using the `-D` command line switch you may also pass any other test parameter that can be configured via property.
+For example, assuming that the URL to the system under test can be configured via property `url`, one may reconfigure/override it with `-Durl=https://example.org`. 
+More information about passing parameters to Neodymium can be found in [[Neodymium configuration properties]].
+
+As you can see, the *Run Parameterized Tests* approach allows you to run certain test cases, certain datasets, certain browsers and resolutions, and also in combination with other useful parameters like the URL to the system under test.
+For example, a test execution for such a scenario would then be launched like this:
+```shell
+  mvn clean "-Dtest=%regex[.*T101.*#.*channelDE.*yellow product with invoice.*Chrome.*],!%regex[.*attic.*]" "-Durl.environment=localhost" -DfailIfNoTests=false -Dneodymium.debugUtils.highlight=true test allure:serve
+```
+
+This is a long and unhandy command. Thus, it may be helpful to provide a proper shell script that, for example, expects the test case selector as first parameter.
+Even more parameters may be added to the script that controls test execution with Neodymium.
+As providing proper scripts is in scope of the test automation project, Neodymium comes with basic scripts only that you might want to re-use or adapt to fit your needs.
