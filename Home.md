@@ -8,7 +8,7 @@ We set up some example projects to demonstrate how to structure your test code a
 * [[Page Objects]]
 * [[Allure]]
 
-## Prepare the Test Development Environment
+## Prepare the Test Environment for Development
 The next step would be to setup your test execution environment to develop and launch your Neodymium tests. Most of the things are already shipped within the Neodymium-Library.
 * [[How to set up a WebDriver]]
 * [[Logging]]

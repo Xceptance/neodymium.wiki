@@ -3,36 +3,59 @@
 [[images/allure_demo_report_overview.png|alt=allure_report_example]]
 Check out their [[demo report|https://demo.qameta.io/allure/]]
 
-Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generate the report from test results. Since Allure writes their own test results besides the JUnit results, the tool needs to be integrated into the test cycle. Maven Surefire is a Maven plugin which covers the unit test phase during the build lifecycle. Please get the latest supported configuration from [[https://github.com/Xceptance/neodymium-library/blob/master/pom.xml]] and update your Neodymium project pom.xml on demand.
+Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generate the report from test results. Since Allure writes their own test results besides the JUnit results, the tool needs to be integrated into the test cycle. Maven Surefire is a Maven plugin which covers the unit test phase during the build lifecycle. Please get the latest supported configuration from the [[ pom.xml|https://github.com/Xceptance/neodymium-template/blob/master/pom.xml]] of the template project and update your test project `pom.xml` on demand.
 
-### Structure the Allure Report using Steps
-Defining steps
- 
-Each Allure Step in the test ware creates an expand- and collapsable report item at the execution place. It hides all reported actions within the step by default when it is collapsed and can be expanded to dive deeper into the test execution actions and nested steps. Thus the report can also show sections of the test case execution to get a better overview about how the test case runs along the system under test. It is s good idea to describe each method by a short name to make this later visible in the report for investigation needs. Also specific method parameters can be made visible and thus make the report more readable.
+### Structure the Allure Report using Steps 
+Each Allure step in the test project creates an line item within the report when executed. Such an item can be expand- and collapsable if it contain other steps. It hides all reported sub steps when it's collapsed and can be expanded to deep dive into the test execution actions. Thus the report can show grouped actions as sections of the test case execution to get a better overview about how the test case runs along the system under test. 
+We recommend to annotate each method with the `@Step` annotation and add a short description make it visible in the report in case of needed investigations. You can also use the methods parameters in the description to provide all necessary information on the first look.
+
+
 There are different ways to define the steps of your test case. These will appear in the report later on. The first way is to use the `@Step` annotation on the method that represents a step in your test:  
+
 ```Java
-@Step("FirstStep")
-public void myFirstStep()
+@Step("Simple action")
+public void mySimpleAction()
 {
-	// do stuff
+    // do something that would occur within the step "Simple action" in the report
 }
 ```
 
-The second way is to use a step() method that passes the step description to the annotation:
+```Java
+@Step("Simple action with: '{parameter}'")
+public void mySimpleActionWithParameter(Object parameter)
+{
+    // do something that would occur within the step "Simple action with: 'parameter.toString()'" in the report
+    // the @Step annotation will call the toString method of the passed parameter to add the needed information to the report
+}
+```
+
+The second way is to utilize a method that passes the step information to the annotation. Neodymium provides such methods via the `AllureAddons` class:
 
 ```Java
-public void myTest()
+@Test
+public void myTest1()
 {
-	step("first step");
-	// do stuff in this section
-	
-	step("second step");
-	// do stuff in the next section
-}
+    AllureAddons.addToReport("first part");
+    // do something that would occur after the step "INFO: {first part}" in the report
 
-@Step("step: {stepParameter}")
-public void step(String stepParameter)
+    AllureAddons.addToReport("second part");
+    // do other things that would occur after the step "INFO: {second part}" in the report
+}
+```
+
+If you want to wrap a complete section within a step you could use the following funtionality.
+
+```Java
+@Test
+public void myTest2()
 {
+    AllureAddons.step("first part" () -> {
+        // do something that would occur within the step "first part" in the report
+    });
+
+    AllureAddons.step("second part"() -> {
+        // do other things that would occur within the step second part}" in the report 
+    });
 }
 ```
 
@@ -50,7 +73,7 @@ public class RegisteredOrderTest extends AbstractTest
 }
 ```
 
-Furthermore, you can add general, issue and test management system (TMS) links via annotation that will appear in your test report. Of course this approach would require to maintain the bugs within the test ware itself which could make huge effort and may get quickly outdated.
+Furthermore, you can add general, issue and test management system (TMS) links via annotation that will appear in your test report. Of course this approach would require to maintain the bugs within the test project itself which could be quiet cumbersome and quickly outdated.
 
 ```Java
 @TmsLink("end-of-script-developer-and-now")
