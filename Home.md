@@ -20,8 +20,8 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
 1. Building the Project
    1. IDE
    1. [Maven](Build-with-Maven)
-1. Running Tests
-   1. JUnit
+1. Test execution with
+   1. [[JUnit]]
    1. [[Cucumber]]
 1. Framework Sugar
    1. [[Multi browser support]] (Configuration for browsers)
