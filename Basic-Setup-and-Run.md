@@ -1,90 +1,69 @@
-# About
 This page assembles some basic setup requirements to execute Neodymium tests.
+There are several ways to setup an execution environment for Neodymium tests. The section [[Setup Neodymium|#setup-neodymium]] gives an overview and more details you might have to consider. The following section [[Run Neodymium|#run-neodymium]] is about potential approaches to run test cases in your Neodymium test automation project.
 
-There are several ways to setup an execution evironment for Neodymium tests.
-The section **Setup Neodymium** gives an overview and more details you might have to consider.
+## Setup Neodymium
+You might have read about the [[Neodymium-Template|https://github.com/Xceptance/neodymium-template]] project. This is a good point to start with. But if you just check it out to the preferred location on your machine it may not execute as expected. This is because your machine might lack some [[Basic Setup|#basic-setup]].
 
-The following section **Run Neodymium** is about potential approaches to run test cases in your Neodymium test automation project.
+Once the basic setup is done it is up to your test automation project to specify the browsers you want to run the tests with (see Neodymium's [[Multi-Browser support]]). Furthermore, all necessary browsers must be installed on the machine that executes the tests. 
 
-# Setup Neodymium
-You might have already read about the [[Neodymium-Template|https://github.com/Xceptance/neodymium-template]] project. This is a good point to start with. 
-But even if you put it into your preferred location on your machine it may not execute as expected. This is because your machine might lack some **Basic Setup**.
-
-Once the basic setup is done it is up to your test automation project to specify the browsers you want to run the tests with (see Neodymium's [[Multi-Browser support]]).
-Furthermore, all necessary browsers must be installed on the same machine that executes the tests.
-In case you plan to run tests with browsers not available on the machine that executes the tests, you may consider to run Neodymium with Selenium Grid.
+In case you plan to run tests with browsers that are not available in your standard test execution environment, you may consider to run Neodymium with Selenium Grid.
 Please also take a look at the [[config/browser.properties|https://github.com/Xceptance/neodymium-library/blob/master/config/browser.properties]] configuration file to know how Neodymium manages browser configurations.
 
-Neodymium doesn't communicate with the browser directly but uses Selenium WebDriver to control and interact with it.
-For this reason, you will need to prepare your test execution environment as described in **Project Specific Setup**.
+Neodymium doesn't communicate with the browser directly but uses Selenium WebDriver to control and interact with it. For this reason, you will need to prepare your test execution environment as described in the [[Project Specific Setup|#project-specific-setup]] section.
 
-## Basic Setup
+### Basic Setup
 First of all, Neodymium is a Java based software library. Thus, you'll need to have Java installed and properly configured.
 Moreover, Neodymium needs to be integrated into the build process of your test automation project.
 For this purpose, we recommend [[Apache Maven|https://maven.apache.org/]], the de-facto standard build and dependency management tool for Java based projects, and show how to configure it for a seamless integration of Neodymium.
 
 1. Install Java
-This basic setup step depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. 
-To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. 
-It should output the Java version information and may contain further product information, e.g. `openjdk version "11.0.3"`.
+This depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. It should output the Java version information and may contain further product information, e.g. `openjdk version "11.0.3"`.
 
-**Note** Since v4.0.0, Neodymium requires a Java11 runtime environment as minimum. 
-Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
+**Note** Since v4.0.0, Neodymium requires a Java11 runtime environment as minimum. Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
 In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum.
 
 1. Install Maven
-As already said, we recommend to use Maven as build and dependency management tool.
-Maven requires Java which is assumed to be in place now. The installation of Maven itself depends on machine's operation system.
+As already said, we recommend to use Maven as build and dependency management tool. Maven requires Java which is assumed to be in place now. The installation of Maven itself depends on machine's operation system.
 
-Therefore, check if your operation system already provides an appropriate installation method for Maven.
-In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]].
-To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`.
-It should say something like `Apache Maven 3 .. Maven home .. Java version 11 ..`.
+Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 11 ..`.
 
-### Docker
+#### Docker
 When using [[Docker|https://www.docker.com/]] as build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-11` available at [[Docker Hub|https://hub.docker.com/]].
-However, please notice that you may still need to install additional software as described in [[Project Specific Setup]].
+However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
 
-## Project Specific Setup
+### Project Specific Setup
 The project specific setup of Neodymium starts with some decisions to be made according to the answers of the following questions:
 1. Do you need to execute your tests in browsers on the local (test developer) machine?
-  - Yes: Okay, then go ahead with **Prepare Local Test Execution**.
-  - No: Then you'll see the test results in the output and report, but not the locally driven browser.
-1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service?
-  - Yes: Okay, you may have a look at **Prepare External Test Execution** to known how to manage this with Neodymium.
+  - Yes: Okay, then go ahead with [[Prepare Local Test Execution|#prepare-local-test-execution]].
+  - No: Then you'll see the test results in the output and report, but can't follow the execution of a local driven browser.
+1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or TestingBot?
+  - Yes: Okay, you may have a look at [[Prepare External Test Execution|#prepare-external-test-execution]] to known how to manage this with Neodymium.
   - No: Then Neodymium offers another way.
 1. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
-  - Yes: Okay, please have a look at **Prepare Remote Test Execution**.
+  - Yes: Okay, please have a look at [[Prepare Remote Test Execution|#prepare-remote-test-execution]].
   - No: Let's see what Neodymium offers in the future.
 
-Of course, you may also mix up all these test execution types; there is no programatic limit in Neodymium.
-And, with the help of Neodymium browser profiles, you'll be able to control where your tests should run via command line when starting a test run.
-This is subject of the upcoming section **Run Neodymium**.
+Of course, you may also mix up all these test execution types; Neodymium gives you the possibility to combine it's features to match your needs. And, with the help of Neodymium configuration and browser profiles, you'll be able to control where your tests should run via command line when starting a test run. This is subject of the upcoming section [[Run Neodymium|#run-neodymium]].
 
-### Prepare Local Test Execution
-In most cases, the test developer is one of those people who needs to prepare his machine for test execution with locally installed browsers.
-This allows to watch the browser executing the test steps and eases investigations needed for test development tasks.
-However, browsers can also be configured to run headless (without using a display).
-You might have already encountered this term in `config/browser.properties`.
-When running Neodymium with a browser in headless mode, you won't be able to watch the execution of the test inside the browser.
-But it allows you to continue using your Desktop and to inspect the test result at the end of the run in an automatically opened report.
+#### Prepare Local Test Execution
+In most cases, the test developer is one of those people who needs to prepare his machine for test execution with locally installed browsers. This allows to watch the browser executing the test steps and eases investigations needed for test development tasks. However, browsers can also be configured to run headless (without using a display). You might have already encountered this term in `config/browser.properties`. When running Neodymium with a browser in headless mode, you won't be able to watch the execution of the test. But it allows you to continue using your Desktop and to inspect the test result at the end of the run in an automatically opened report.
 
-For local test execution, the desired browsers as well as the corresponding Webdriver binaries need to be installed on the local machine.
-We strongly recommend to install the appropriate version of the WebDriver binary for the installed browser. For details, see [[How to set up a WebDriver]].
+For local test execution, the desired browsers as well as the corresponding WebDriver binaries need to be installed on the local machine. We strongly recommend to install the appropriate version of the WebDriver binary for the installed browser. For details, see [[How to set up a WebDriver]].
 
 Paths to WebDriver binaries and browsers are configured in `config/neodymium.properties`. Adjust them according to your local installation paths.
 
-You may then start to declare additional browser profiles along with their properties in `config/browser.properties`.
-Once done, a browser profile can be referenced in the `@Browser` annotation(s) of your test class as described in [[Multi browser support]].
+You may then start to declare additional browser profiles along with their properties in `config/browser.properties`. Once done, a browser profile can be referenced in the `@Browser` annotation(s) of your test class as described in [[Multi browser support]].
 
-Finally, try to run a test by issueing the command
+Finally, try to run a test with the command below.
 ```
  mvn clean test allure:serve -Dtest=<NameOfTestClass>
 ```
-where `<NameOfTestClass>` is to be replaced with the name of your test class.
-Now, watch the output and the browser starting up doing test case steps as well as the report shown at the end.
+**Note**: 
+* You have to navigate your console to the folder of your test automation project first.
+* The `<NameOfTestClass>` is to be replaced with the name of your test class.
+* Now, watch the output and the browser starting up doing test case steps as well as the report shown at the end.
 
-### Prepare External Test Execution
+#### Prepare External Test Execution
 The *External Test Execution* approach is often feasible for test automation projects that require tests to be run on devices not always have available (e.g. mobile devices).
 Such projects use an external service (e.g. TestingBot) that provides all these special devices.
 Usually, a visual recording of the test execution is provided along with the results of the run.
@@ -94,7 +73,7 @@ To configure external test execution in Neodymium, please follow the instruction
 There you'll find all needed configurations and preconditions.
 
 
-### Prepare Remote Test Execution
+#### Prepare Remote Test Execution
 At the latest when your local machine does not support all browsers to be tested, you may consider to execute tests remotely on machines that support such browsers.
 This can be achieved using [[Selenium Grid|https://www.selenium.dev/documentation/en/grid/].
 All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
@@ -147,7 +126,7 @@ The process started by this command will print some useful information such as n
 
 For further explanation and details, please take a look at [[Selenium grid]] where you'll also find all Neodymium configuration necessary to run tests in browsers remotely using Selenium Grid.
 
-# Run Neodymium
+## Run Neodymium
 
 A precondition to run test cases from within Neodymium is a working setup as described above.
 
@@ -165,7 +144,7 @@ And this is also the reason why you can run Neodymium tests in all fashions that
 
 The following sections cover those most frequently used in our customers' test automation projects. Feel free to choose from these approaches the one(s) that fit your needs.
 
-## Run as JUnit Test
+### Run as JUnit Test
 As test developer, you're working in the IDE of your choice most of the time. Here you might launch one test case by selecting the corresponding Java file and go to *Run as JUnit Test*.
 Usually, such an item is available in the context menu too. Then the test case will start with bringing up a browser doing the test steps.
 Most IDEs also provide a dedicated view for running JUnit tests that reports the overall results as well as a (more or less) readable output about the failures you might analyze further on.
@@ -178,7 +157,7 @@ So it is not easy to pass a certain configuration, e.g. the URL for the *system 
 
 To sum up, running test cases from within the IDE using *Run as JUnit* is more for test developers who are familar with the technical details of the test suite and who have access to modify the test ware and its configuration.
 
-## Run Profile Defined Tests
+### Run Profile Defined Tests
 As Neodymium is just a library that tightly integrates into the JUnit test framework, it perfectly fits for running JUnit tests using Apache Maven.
 This also enables you to configure [[Maven Profiles|https://maven.apache.org/guides/introduction/introduction-to-profiles.html]] in the project's [[POM|https://maven.apache.org/guides/introduction/introduction-to-the-pom.html]] 
 where you can define as much as needed to execute your tests in context of a certain use case.
@@ -195,7 +174,7 @@ This may become a disadvantage, especially when you have to report on a regular 
 
 Now head over to the next section to get an idea about how to achieve this with Neodymium.
 
-## Run Parameterized Tests
+### Run Parameterized Tests
 The larger your test portfolio becomes, the longer it takes to execute the tests and as a consequence the longer you'll have to wait to get your quality statement.
 There is a strong need to have the chance to execute exactly *those* test cases *with these* datasets using *this* browser at *only these* resolutions.
 With Neodymium you'll be able to manage this in a quite easy way.
