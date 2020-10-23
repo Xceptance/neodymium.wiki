@@ -64,25 +64,17 @@ Finally, try to run a test with the command below.
 * Now, watch the output and the browser starting up doing test case steps as well as the report shown at the end.
 
 #### Prepare External Test Execution
-The *External Test Execution* approach is often feasible for test automation projects that require tests to be run on devices not always have available (e.g. mobile devices).
-Such projects use an external service (e.g. TestingBot) that provides all these special devices.
-Usually, a visual recording of the test execution is provided along with the results of the run.
-Starting with Neodymium v4.0.0, support for SauceLabs and TestingBot is built-in.
+The *External Test Execution* approach is often feasible for test automation projects that require tests to be run on devices which are not available within the (local) test execution environment (e.g. mobile devices). Such projects can use external services (e.g. SauceLabs or TestingBot) providing all these special devices. Usually, those services provide a visual recording of the test execution along with the result of the run. Neodymium provides built-in support for SauceLabs and TestingBot at the moment but we are open for integrating other services if needed. Just let us know.
 
-To configure external test execution in Neodymium, please follow the instructions described in [[Test Environments]].
-There you'll find all needed configurations and preconditions.
-
+To configure external test execution in Neodymium, please follow the instructions described in [[Test Environments]]. There you'll find all needed configurations and preconditions.
 
 #### Prepare Remote Test Execution
-At the latest when your local machine does not support all browsers to be tested, you may consider to execute tests remotely on machines that support such browsers.
-This can be achieved using [[Selenium Grid|https://www.selenium.dev/documentation/en/grid/].
-All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
+Another approach if your local machine does not support all browsers needed for testing would be to execute tests remotely on machines that support such browsers. This can be achieved by setting up a [[Selenium Grid|https://www.selenium.dev/documentation/en/grid/]. All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
 
-For example, let's assume you setup several virtual machines hosting a certain browser along with the respective Webdriver binary of course (see Prepare Local Test Execution section).
-Each virtual machine can then be set up to act as *Selenium Grid Node* supporting various browsers within a Selenium Grid.
+For example, let's assume you set up several virtual machines hosting a certain browser along with the respective WebDriver binary of course (see [[Prepare Local Test Execution|#prepare-local-test-execution]] section).
+Each virtual machine can then be set up to act as a *Selenium Grid Node* supporting various browsers within a Selenium Grid.
 
-Upon startup of a Selenium Grid Node, its capabilities (including the supported browsers) are announced to the *Selenium Grid Hub* when registering to it.
-For this reason, the node's capabilities have to be specified in some configuration file that is passed as start parameter (see below).
+Upon startup of a Selenium Grid Node, its capabilities (including the supported browsers) are announced to the *Selenium Grid Hub* when registering to it. For this reason, the node's capabilities have to be specified in some configuration file that is passed as start parameter (see below).
 
 A configuration for a Selenium Grid Node may like this:
 ```json
@@ -115,8 +107,7 @@ java -jar selenium-server-standalone-3.9.1.jar -role node -nodeConfig node-examp
 ```
 
 To control test execution within Selenium Grid, another service must be run: the Selenium Grid Hub.
-This service acts as central point where all your tests are sent and which delegates them to the appropriate node(s).
-In Neodymium, you only need to configure the connection to the Selenium Grid Hub as well as the browsers available on any of the attached nodes.
+This service acts as central point where your tests register to be executed and which delegates them to the appropriate node(s). In Neodymium, you only need to configure the connection to the Selenium Grid Hub as well as the browsers available on any of the attached nodes.
 
 Please note that the Selenium Grid Hub must be launched before any Selenium Grid Node. This is usually done by issuing a command like
 ```java
@@ -124,7 +115,7 @@ java -jar selenium-server-standalone-3.9.1.jar -role hub
 ```
 The process started by this command will print some useful information such as node registrations to console.
 
-For further explanation and details, please take a look at [[Selenium grid]] where you'll also find all Neodymium configuration necessary to run tests in browsers remotely using Selenium Grid.
+For further explanation and details, please take a look at [[Selenium grid]] where you'll also find all configurations necessary in Neodymium to run tests in browsers remotely using Selenium Grid.
 
 ## Run Neodymium
 
@@ -132,11 +123,11 @@ A precondition to run test cases from within Neodymium is a working setup as des
 
 Once, some test cases are developed and ready for execution, questions like the following may come up:
 * How to run all or certain test cases?
-* How to run all or certain test cases with a specific dataset? 
+* How to run all or certain test cases with a specific dataset?
 * How to run test cases in browsers with a matching resolution or even only in a specific browser? 
 
 The larger the test portfolio becomes the more grows the need for reducing the overall set of tests to those that should be actually run.
-This meets test development requirements as well as professional inquiries about the quality of a special functional area where you may want to execute test cases selectivly in order to get a quick quality statement.
+This meets test development requirements as well as professional inquiries about the quality of a special functional area where you may want to execute test cases selectively in order to get a quick quality statement.
 With Neodymium you'll be able to find a solution and this section aims to shed some light on this topic.
 
 As you may already know, Neodymium uses the JUnit framework for test execution. So, the simplest way to execute a Neodymium test is: *Run as JUnit test*.
