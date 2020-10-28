@@ -69,7 +69,7 @@ The *External Test Execution* approach is often feasible for test automation pro
 To configure external test execution in Neodymium, please follow the instructions described in [[Test Environments]]. There you'll find all needed configurations and preconditions.
 
 #### Prepare Remote Test Execution
-Another approach if your local machine does not support all browsers needed for testing would be to execute tests remotely on machines that support such browsers. This can be achieved by setting up a [[Selenium Grid|https://www.selenium.dev/documentation/en/grid/]. All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
+Another approach if your local machine does not support all browsers needed for testing would be to execute tests remotely on machines that support such browsers. This can be achieved by setting up a [Selenium Grid](https://www.selenium.dev/documentation/en/grid/). All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
 
 For example, let's assume you set up several virtual machines hosting a certain browser along with the respective WebDriver binary of course (see [Prepare Local Test Execution](#prepare-local-test-execution) section).
 Each virtual machine can then be set up to act as a *Selenium Grid Node* supporting various browsers within a Selenium Grid.
