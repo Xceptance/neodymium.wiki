@@ -3,91 +3,59 @@
 [[images/allure_demo_report_overview.png|alt=allure_report_example]]
 Check out their [[demo report|https://demo.qameta.io/allure/]]
 
-Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generate the report from test results. Since Allure writes their own test results besides the JUnit results, the tool needs to be integrated into test cycle. Maven Surefire is a Maven plugin which covers the unit test phase during the build lifecycle. Please add the following configuration to your pom.xml in order to get Allure reports working. 
+Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generate the report from test results. Since Allure writes their own test results besides the JUnit results, the tool needs to be integrated into the test cycle. Maven Surefire is a Maven plugin which covers the unit test phase during the build lifecycle. Please get the latest supported configuration from the [[ pom.xml|https://github.com/Xceptance/neodymium-template/blob/master/pom.xml]] of the template project and update your test project `pom.xml` on demand.
 
-```xml
-<properties>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
-    <aspectj.version>1.8.10</aspectj.version>
-</properties>
+### Structure the Allure Report using Steps 
+Each Allure step in the test project creates an line item within the report when executed. Such an item can be expand- and collapsable if it contain other steps. It hides all reported sub steps when it's collapsed and can be expanded to deep dive into the test execution actions. Thus the report can show grouped actions as sections of the test case execution to get a better overview about how the test case runs along the system under test. 
+We recommend to annotate each method with the `@Step` annotation and add a short description make it visible in the report in case of needed investigations. You can also use the methods parameters in the description to provide all necessary information on the first look.
 
-<build>
-    <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-surefire-plugin</artifactId>
-            <version>2.20.1</version>
-            <configuration>
-                <forkCount>4</forkCount><!-- parallel test execution -->
-                <reuseForks>false</reuseForks>
-                <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
-                <properties>
-                    <property>
-                        <name>listener</name>
-                        <value>io.qameta.allure.junit4.AllureJunit4</value>
-                    </property>
-                </properties>
-                <systemProperties>
-                    <property>
-                        <name>allure.results.directory</name>
-                        <value>${project.build.directory}/allure-results</value>
-                    </property>
-                </systemProperties>
-            </configuration>
-            <dependencies>
-                <dependency>
-                    <groupId>org.aspectj</groupId>
-                    <artifactId>aspectjweaver</artifactId>
-                    <version>${aspectj.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>org.apache.maven.surefire</groupId>
-                    <artifactId>surefire-junit47</artifactId>
-                    <version>2.20.1</version>
-                </dependency>
-            </dependencies>
-        </plugin>
-        <plugin>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-maven</artifactId>
-            <version>2.9</version>
-            <configuration>
-                <reportVersion>2.4.1</reportVersion>
-            </configuration>
-        </plugin>
-    </plugins>
-</build>
-``` 
 
-### Steps
-Defining steps
- 
 There are different ways to define the steps of your test case. These will appear in the report later on. The first way is to use the `@Step` annotation on the method that represents a step in your test:  
+
 ```Java
-@Step("FirstStep")
-public void myFirstStep()
+@Step("Simple action")
+public void mySimpleAction()
 {
-	// do stuff
+    // do something that would occur within the step "Simple action" in the report
 }
 ```
 
-The second way is to use a step() method that passes the step description to the annotation:
+```Java
+@Step("Simple action with: '{parameter}'")
+public void mySimpleActionWithParameter(Object parameter)
+{
+    // do something that would occur within the step "Simple action with: 'parameter.toString()'" in the report
+    // the @Step annotation will call the toString method of the passed parameter to add the needed information to the report
+}
+```
+
+The second way is to utilize a method that passes the step information to the annotation. Neodymium provides such methods via the `AllureAddons` class:
 
 ```Java
-public void myTest()
+@Test
+public void myTest1()
 {
-	step("first step");
-	// do stuff
-	
-	step("second step");
-	// do stuff
-}
+    AllureAddons.addToReport("first part");
+    // do something that would occur after the step "INFO: {first part}" in the report
 
-@Step("\"{stepName}\" step")
-public void step(String stepName)
+    AllureAddons.addToReport("second part");
+    // do other things that would occur after the step "INFO: {second part}" in the report
+}
+```
+
+If you want to wrap a complete section within a step you could use the following funtionality.
+
+```Java
+@Test
+public void myTest2()
 {
+    AllureAddons.step("first part" () -> {
+        // do something that would occur within the step "first part" in the report
+    });
+
+    AllureAddons.step("second part"() -> {
+        // do other things that would occur within the step second part}" in the report 
+    });
 }
 ```
 
@@ -99,12 +67,13 @@ Allure also provides several other annotations that can help you enhance your te
 @Severity(SeverityLevel.BLOCKER)
 @Tag("smoke")
 @Tag("registered")
+@Description("place an order as a registered shop user")
 public class RegisteredOrderTest extends AbstractTest
 {
 }
 ```
 
-Furthermore, you can add general, issue and test management system (TMS) links via annotation that will that will appear in your test report. 
+Furthermore, you can add general, issue and test management system (TMS) links via annotation that will appear in your test report. Of course this approach would require to maintain the bugs within the test project itself which could be quiet cumbersome and quickly outdated.
 
 ```Java
 @TmsLink("end-of-script-developer-and-now")

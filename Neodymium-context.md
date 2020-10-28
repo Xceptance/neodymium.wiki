@@ -95,3 +95,13 @@ Furthermore you have a direct access to different function that help you to dete
 | Dimension getPageSize() | current **page** width and height packaged as Dimension object |
 | Dimension getWindowSize() | current **window** width and height packaged as Dimension object |
 
+### Version
+The Neodymium version can be retrieved using the following function:
+
+```Neodymium.getNeodymiumVersion()```
+
+### Fixed random support
+Neodymium provides access to the current Random instance of Neodymium. This can be used to have a fixed random setup to repeat  runs from CI executions.
+
+```Neodymium.getRandom()```
+
