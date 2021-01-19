@@ -33,7 +33,7 @@ You can control that behaviour with annotations: `@DataSet` and `@SuppressDataSe
 DataSet annotation can be parameterized to reference a specific data set. One could refer them by using an integer (value) or by using a string (id) 
   * value: `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1) 
   * id: `@DataSet(id = "Jebediah's data set")` an string value that refers to an data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
-
+  * randomSets `@DataSet(randomSets = 4)` an integer value meaning the number of randomly selected data sets to run the test with. If the corresponding test data file contains fewer data sets than mentioned you will receive the exception.
 #### Example 1
 
 MyTest.csv
