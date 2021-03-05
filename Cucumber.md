@@ -11,7 +11,7 @@ The user stories are written in a natural language that follows a known structur
 
 Cucumber itself is a popular BDD framework that provides some structural elements to orchestrate the test and uses [[Gherkin|https://docs.cucumber.io/gherkin/reference/]] a defined set of keywords to differentiate and organize the steps. 
 
-Project [[Neodymium Cucumber Example|https://github.com/Xceptance/neodymium-cucumber-example]] can be used to find out how cucumber works. Further information can be obtained from the comments in classe SingleFeatureTest and in the file cucumber.properties.
+We prepared a demo project: [[Neodymium Cucumber Example|https://github.com/Xceptance/neodymium-cucumber-example]] which gives an idea how cucumber could be used in a test automation suite. Further information can be obtained directly from the project.
 
 ### Structural elements:
 * **_Feature_** is equivalent to a JUnit test class 
