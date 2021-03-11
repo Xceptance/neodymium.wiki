@@ -72,40 +72,94 @@ The Allure plugin could be configured in several ways. Please see their [[docume
 </build>
 ```
 
-## How to generate reports
-To create a report run the Maven goal `mvn allure:report`. That command will scan the test execution results and create the HTML report but it doesn't execute the tests. To execute tests and create report you should use
-`mvn clean test allure:report` that will clean the project execute tests and  finally generate the report from test results.
+## Structure the Allure Report using Steps
+Each Allure step in the test project creates an line item within the report when executed. Such an item can be expand- and collapsable if it contain other steps. It hides all reported sub steps when it's collapsed and can be expanded to deep dive into the test execution actions. Thus the report can show grouped actions as sections of the test case execution to get a better overview about how the test case runs along the system under test. 
+We recommend to annotate each method with the `@Step` annotation and add a short description make it visible in the report in case of needed investigations. You can also use the methods parameters in the description to provide all necessary information on the first look.
 
-## Steps
 There are different ways to define steps of your test case that are later on visible in the report. You can give functions static annotation 
 
 ```Java
-@Step("FirstStep")
-public void myFirstStep()
+@Step("Simple action")
+public void mySimpleAction()
 {
-    // do stuff
+    // do something that would occur within the step "Simple action" in the report
 }
 ```
-
-and also let passed variables be displayed in the report
 
 ```Java
-public void myTest()
+@Step("Simple action with: '{parameter}'")
+public void mySimpleActionWithParameter(Object parameter)
 {
-    step("first step");
-    // do stuff
-    
-    step("second step");
-    // do stuff
+    // do something that would occur within the step "Simple action with: 'parameter.toString()'" in the report
+    // the @Step annotation will call the toString method of the passed parameter to add the needed information to the report
 }
+```
 
-@Step("\"{stepName}\" step")
-public void step(String stepName)
+The second way is to utilize a method that passes the step information to the annotation. Neodymium provides such methods via the `AllureAddons` class:
+
+```Java
+@Test
+public void myTest1()
+{
+    AllureAddons.addToReport("first part");
+    // do something that would occur after the step "INFO: {first part}" in the report
+
+    AllureAddons.addToReport("second part");
+    // do other things that would occur after the step "INFO: {second part}" in the report
+}
+```
+
+If you want to wrap a complete section within a step you could use the following funtionality.
+
+```Java
+@Test
+public void myTest2()
+{
+    AllureAddons.step("first part" () -> {
+        // do something that would occur within the step "first part" in the report
+    });
+
+    AllureAddons.step("second part"() -> {
+        // do other things that would occur within the step second part}" in the report 
+    });
+}
+```
+
+## Describing your test cases with annotations
+Allure provides several annotations that help you to enhance your test report. The following annotations need to be applied to your test case. 
+
+```Java
+@Owner("Lisa Smith")
+@Severity(SeverityLevel.BLOCKER)
+@Tag("smoke")
+@Tag("registered")
+public class RegisteredOrderTest extends AbstractTest
 {
 }
 ```
 
-Allure supports steps are used to structure the test case. Steps are basically annotated functions but they appear in the report and their runtime will be measured. So you can see which step took what time to finish. See the following example.
+Furthermore, you can add general, issue and test management system (TMS) links that help you to match other places of information with your test report. 
+```Java
+@TmsLink("end-of-script-developer-and-now")
+@Issue("148")
+@Link(url = "https://ask.xceptance.de/t/end-of-script-developer-and-now/148", type = "custom", name = "DemoLink")
+public class HomePageTest extends AbstractTest
+{
+}
+```
+
+To use the TmsLink and Issue annotations you need to specify the urls of the systems in your `pom.xml` as below.
+```XML
+<systemPropertyVariables>
+    <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+    <allure.link.issue.pattern>https://ask.xceptance.de/t/{}</allure.link.issue.pattern>
+    <allure.link.tms.pattern>https://ask.xceptance.de/t/{}</allure.link.tms.pattern>
+    <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>
+</systemPropertyVariables>
+```
+
+## How to measure timings of certain actions
+Allure support steps are used to structure the test case. Steps are basically annotated functions but they appear in the report and their runtime will be measured. So you can see which step took what time to finish. See the following example.
 
 ```Java
 public class SampleTest
@@ -141,41 +195,15 @@ This code will be displayed in the report as in the following screenshot
 
 More details about steps and other see the official Allure documentation about [[Steps|https://docs.qameta.io/allure#_steps]]
 
-## Describing your test cases with annotations
-Allure provides several annotations that help you to enhance your test report. The following annotations need to be applied to your test case. 
-
-```Java
-@Owner("Lisa Smith")
-@Severity(SeverityLevel.BLOCKER)
-@Tag("smoke")
-@Tag("registered")
-public class RegisteredOrderTest extends AbstractTest
-{
-}
-```
-
-Furthermore, you can add general, issue and test management system links that help you to match other places of information with your test report. 
-```Java
-@TmsLink("end-of-script-developer-and-now")
-@Issue("148")
-@Link(url = "https://ask.xceptance.de/t/end-of-script-developer-and-now/148", type = "custom", name = "DemoLink")
-public class HomePageTest extends AbstractTest
-{
-}
-```
-
-To use the TmsLink and Issue annotations you need to specify the urls of the systems in your `pom.xml` as below.
-```XML
-<systemPropertyVariables>
-    <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
-    <allure.link.issue.pattern>https://ask.xceptance.de/t/{}</allure.link.issue.pattern>
-    <allure.link.tms.pattern>https://ask.xceptance.de/t/{}</allure.link.tms.pattern>
-    <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>
-</systemPropertyVariables>
-```
-
-## History
-Allure reports can have a trend graph that indicates test execution results over the past iterations. 
+## How to generate and display reports
+To create a report run the Maven goal `mvn allure:report` after a test run. That command will create `/target/site/allure-maven-plugin` folder with the index.html file but it doesn't execute the tests. 
+As most browser block the local reloading of javascript by default it is not possible to open this index.html file.
+To execute tests and create a report you should use `mvn clean test allure:report` that will clean the project, execute tests and finally generate the report from test results in the `allure-results` directory.
+If you want to get a history use `mvn test allure:report`. The folders in the `target` directory are not deleted and new test results files are added.
+Now you have to execute `mvn allure:report`. It creates the `/target/allure-results` and the `/target/site/allure-maven-plugin` folder.
+Copy the `history` folder from `/target/site/allure-maven-plugin` directory to `/target/allure-results`.
+Execute `allure serve <path-to>\target\allure-results` or in the project directory/target `allure serve`.
+The history folder has been copied so you can see trend graphs showing the results of the test execution over the past iterations. 
 
 [[images/allure_report_trend.png|alt=Trend example]]
 
