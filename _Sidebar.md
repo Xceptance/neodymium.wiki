@@ -1,38 +1,38 @@
 * [[Home]]
 
-**[[Getting Started]]**
+**[[Getting started]]**
 * [[Basic-Setup-and-Run]]
 * [[Build-with-Maven]]
 * [[How-to-set-up-a-WebDriver]]
 
-**[[Neodymium components]]**
+**[[Neodymium features]]**
 * [[Neodymium-configuration-properties]]
 * [[Neodymium-context]]
-* [[Posters-demo-store]]
-* [[Page-Objects]]
 * [[Utility-classes]]
-* [[Selenide]]
 * [[Test-data-provider]]
 * [[Test-Environments]]
 * [[Multi-browser-support]]
-* [[JUnit]]
-* [[Localization]]
-* [[Cucumber]]
-
-**[[Features]]**
-* [[Allure-reports]]
-* [[Logging]]
 * [[Applitools-Plugin]]
-* [[IFrame-handling]]
+* [[Localization]]
 * [[Highlight-and-Wait]]
 
-**[[Testautomation]]**
-* [[Setup-continuous-tests-with-Jenkins]]
-* [[Selenium-grid]]
+**[[Best practices and used frameworks]]**
+* [[Page-Objects]]
+* [[Selenide]]
+* [[JUnit]]
+* [[Cucumber]]
+* [[Logging]]
+* [[Allure-reports]]
 * [[Running-tests-in-parallel-batches]]
+
+**[[Testautomation]]**
 
 **[[Special]]**
 * [[Shadow-DOM-Testing]]
+* [[IFrame-handling]]
 * [[Resources]]
 * [[Visual-assert]]
 * [[Xcmailr-Plugin]]
+* [[Posters-demo-store]]
+* [[Setup-continuous-tests-with-Jenkins]]
+* [[Selenium-grid]]
