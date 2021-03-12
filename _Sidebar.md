@@ -25,8 +25,6 @@
 * [[Allure-reports]]
 * [[Running-tests-in-parallel-batches]]
 
-**[[Testautomation]]**
-
 **[[Special]]**
 * [[Shadow-DOM-Testing]]
 * [[IFrame-handling]]
