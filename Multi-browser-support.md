@@ -1,6 +1,6 @@
 ## Multi browser support
 
-Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration (see [Browser configuration](#browser-configuration)).
+Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration. (see [Browser profile configuration](#browser-profile-configuration)
 You also can `@SuppressBrowsers` which will disable multi browser for the method or class. Be aware that `@SuppressBrowsers` on a class can be overridden on method scope by annotating a `@Browser` to a method.
 ```java
 @RunWith(NeodymiumRunner.class)
@@ -29,6 +29,8 @@ Neodymium creates the browser instance according to the configuration, injects t
 
 BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 
+In case you don't want to run the test for all available browsers but to randomly select some of them for every test execution, you can use `@RandomBrowser` annotation. This allows you to select a number of randomly selected browsers.
+
 ### Browser profile configuration
 Browser configurations are stored in the file `config/browser.properties`. Since it is a property file a special format is needed to define a configuration.
 
@@ -40,7 +42,7 @@ Format: `browserprofile.<configuration tag>.<property>`
 
 * `browserprofile` is a static prefix that must be used for every configuration.
 * `<configuration tag>` is a user defined string that is later on used to be referred with `@Browser` annotation
-> **NOTE:** This `<configuration tag>` must not contain any white space characters. Also it's treated case sensitive.
+* **NOTE:** This `<configuration tag>` must not contain any white space characters. Also it's treated case sensitive.
 * `<property>` is one of the listed below
 
 | Property | Mandatory | Description |
@@ -70,4 +72,15 @@ browserprofile.Chrome_1600x1200.browserResolution = 1600x1200
 browserprofile.Firefox_1500x1000.name = Firefox 1500x1000
 browserprofile.Firefox_1500x1000.browser = firefox
 browserprofile.Firefox_1500x1000.browserResolution = 1500x1000
+```
+
+### Global browser profile configuration
+The following properties can be configured on a global level. A specific configuration on browser profile level will override the global value.
+Please check the "Browser profile configuration" section above for more details regarding the properties and their usage.
+
+```properties
+browserprofile.global.pageLoadStrategy = normal|eager|none
+browserprofile.global.headless = true|false
+browserprofile.global.acceptInsecureCertificates = true|false
+browserprofile.global.browserResolution = 1200x900
 ```

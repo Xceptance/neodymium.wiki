@@ -7,8 +7,8 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
 
 ### Example 1
 ```java
-  // validate that the placeholder attribute contains non digit characters using a regex
-  $("#search-container .search-field").should(SelenideAddons.matchAttribute("placeholder", "\\D+"));
+  // validate that the value attribute contains non digit characters using a regex
+  $("#search-container .search-field").should(SelenideAddons.matchValue("placeholder", "\\D+"));
 ```
 
 ### Example 2
@@ -23,18 +23,30 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
 ### Example 3
 Drag and drop webpage sliders until a given condition.
 Use the following function to execute linear 2d movements. 
-The code example shows the generell function to execute a sider movement. 
+The code example shows the basic function to execute a sider movement. 
 The amount of retries and the time to wait between the movements can be set by the user.
 ```java
-  SelenideAddons.dragAndDropUntilCondition(SelenideElement elementToMove, SelenideElement elementToCheck, int horizontalMovement, int verticalMovement, int pauseBetweenMovements, int retryMovements, Condition condition));
+  SelenideAddons.dragAndDropUntilCondition((SelenideElement) elementToMove, (SelenideElement) elementToCheck, (int) horizontalMovement, (int) verticalMovement, (int) pauseBetweenMovements, (int) retryMovements, (Condition) condition));
 ```
-If needed the user can add more special functions based on the generell one.
+If needed the user can add more special functions based on the basic function.
 The code example shows a horizontal movement until a given text.
 ```java
-  private void leftHorizontalDragAndDropUntilText(SelenideElement elementToMove, SelenideElement elementToCheck, int horizontalMovement, String sliderValueAttributeName, String moveUntil) 
-	{
-		SelenideAddons.dragAndDropUntilCondition(elementToMove, elementToCheck, horizontalMovement, 0, 3000, 10, Condition.attribute(sliderValueAttributeName, moveUntil));
-	}
+  private void leftHorizontalDragAndDropUntilText((SelenideElement) elementToMove, (SelenideElement) elementToCheck, (int) horizontalMovement, (String) sliderValueAttributeName, (String) moveUntil) 
+  {
+    SelenideAddons.dragAndDropUntilCondition(elementToMove, elementToCheck, horizontalMovement, 0, 3000, 10, Condition.attribute(sliderValueAttributeName, moveUntil));
+  }
+```
+If there is no possible condition to validate the interaction or it is no needed for some reasons you can use the following function. E.g. unlocking something with a simple slide interaction.
+```java
+  SelenideAddons.dragAndDrop((SelenideElement) elementToMove, (int) horizontalMovement, (int) verticalMovement);
+```
+
+
+### Example 4
+Sometimes it comes handy to open a HTML snippet within the current browser and perform interactions or validations upon it e.g. if you validate emails.
+```java
+  String htmlSnippet = "<div dir=\"auto\">Hi<div dir=\"auto\"><br></div><div dir=\"auto\">How are you?)</div><div dir=\"auto\"><br></div><div dir=\"auto\">Bye</div></div>";
+  SelenideAddons.openHtmlContentWithCurrentWebDriver(htmlSnippet);
 ```
 
 ## AllureAddons
@@ -65,7 +77,7 @@ The [[JavaScriptUtils|https://github.com/Xceptance/neodymium-library/blob/master
 ## DataUtils
 The [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java]] class contains methods to handle your test data easily.
 
-We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found.
+We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found. If you need to check if a certain key exists you can use `exists(String key)`.
 
 Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it. Please visit also our [[Test data provider]] wiki page for mor examples on this.
 

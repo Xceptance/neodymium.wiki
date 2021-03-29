@@ -14,7 +14,7 @@ Click then the "Available" tab, search for the "Allure Jenkins Plugin" and insta
 
 After that you need to configure the new installed plugin(s).
 
-**NOTE**: Since Xvfb is system specific we can not provide an installation guide for that. 	 
+**NOTE**: Since Xvfb is system specific we can not provide an installation guide for that.
 
 [[images/jenkins_global_config_allure.png]]
 
@@ -30,11 +30,38 @@ In that case the browser itself runs on a different host and will be remote cont
 
 ### Local web driver
 Web driver based tests can be executed with Jenkins
-Jenkins can execute web driver based tests in its own 
+Jenkins can execute web driver based tests in its own
 A local web driver can used
-First a web driver and  
+First a web driver and
 [[https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver]]
 
 ### Remote web driver
-Selenium doesn't only work with local browsers it also is able to remote control a browser via web driver interface of the wire. In order to get that running read the 
+Selenium doesn't only work with local browsers it also is able to remote control a browser via web driver interface of the wire. In order to get that running read the
 [[Selenium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]]
+
+## Aborted Jenkins Jobs
+When Jenkins Jobs are aborted, it sends a TERM signal so each process.
+Unfortunately, Neodymium cannot properly kill remaining web drivers as well as open browsers.
+This clean up has to be done manually.
+
+If you have no parallel executions, you may use the following code to kill Firefox and Chrome instances as well as their corresponding web drivers:
+
+```console
+#!/bin/bash
+
+function killWebDriversAndBrowser()
+{
+    # Kill Web Drivers
+    ps --ppid=1 | awk '/(gecko|chrome)driver/ { print $1 }' | xargs kill -9
+
+    # Kill Firefox
+    pkill -9 -f -e firefox
+
+    # Kill Chrome
+    pkill -9 -f -e chrome
+}
+
+trap killWebDriversAndBrowser EXIT
+```
+
+Feel free to adapt the script to your web drivers as well as browsers.

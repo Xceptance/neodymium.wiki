@@ -1,5 +1,6 @@
 We enriched the Neodymium library to have an easy way to structure and manage test data in various ways.
 
+
 We support the following file formats:
 * CSV
 * XML
@@ -33,7 +34,9 @@ You can control that behaviour with annotations: `@DataSet` and `@SuppressDataSe
 DataSet annotation can be parameterized to reference a specific data set. One could refer them by using an integer (value) or by using a string (id) 
   * value: `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1) 
   * id: `@DataSet(id = "Jebediah's data set")` an string value that refers to an data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
-
+  * randomSets `@DataSet(randomSets = 4)` an integer value meaning the number of randomly selected data sets to run the test with. If the corresponding test data file contains fewer data sets than mentioned you will receive the exception.
+* **@RandomDataSets**: Can be annotated to a method and/or class. This annotation allows to run test with certain amount of random data sets. The random data sets will be chosen from test data list. In case the annotated test also contains  `@DataSet` annotation, the random sets will be selected among the sets selected by the latter.
+  * value: `@RandomDataSets(2)` an integer referencing a number of randomly selected data sets
 #### Example 1
 
 MyTest.csv
