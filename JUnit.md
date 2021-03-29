@@ -19,6 +19,7 @@ With Neodymium a test case can be executed with different test data sets and thu
 
 #### Multi browser
 * `@Browser`
+* `@RandomBrowser`
 * `@SuppressBrowser`
 
 Please check the [[Multi browser support]] page for detailed information.

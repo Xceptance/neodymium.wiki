@@ -29,6 +29,8 @@ Neodymium creates the browser instance according to the configuration, injects t
 
 BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 
+In case you don't want to run the test for all available browsers but to randomly select some of them for every test execution, you can use `@RandomBrowser` annotation. This allows you to select a number of randomly selected browsers.
+
 ### Browser profile configuration
 Browser configurations are stored in the file `config/browser.properties`. Since it is a property file a special format is needed to define a configuration.
 
