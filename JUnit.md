@@ -31,7 +31,7 @@ Please check the [[Multi browser support]] page for detailed information.
 
 Please check the [[Test data provider]] page for detailed information.
 
-## Test execution order
+## Test execution order for particular test
 In general the test execution order of JUnit > 4.11 applies. More info [here](https://github.com/junit-team/junit4/wiki/Test-execution-order). This means by default there is no fixed order within the methods annotated with `@Test`.
 The test methods are retrieved as unordered list but while computing the test multiplication for test data sets and browsers they are added as complete sets (cross product of method, browsers and test data sets) for each method that is effected by Neodymium's annotations (see above). JUnit's method ordering is applied first. The order of the used browsers is the same as stated within the test. The data sets are executed in the order they are listed within the data file or as specified by using the `@DataSet` annotation. The browsers are applied before the data sets.
 
@@ -96,6 +96,45 @@ testC with browser: 'Firefox_1024x768' and data set: 'dataSet2'.
 testC with browser: 'Firefox_1024x768' and data set: 'dataSet3'.
 ```
 
-## Test suite execution
+## Test execution order for the whole project
 Neodymium and its example projects use Maven as execution environment. For test executions we use the *Apache Maven Surefire* plugin.
 By default there is also no particular order for the execution of the test case classes. But you can specify the order by adding the `runOrder` parameter to the Surefire configuration within the `pom.xml` file. Please check the [official documentation](http://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html#runOrder) for more details.
+
+## Aggregating tests in suites
+Neodymium also offers an option to create so called suites of test. To do so you need to create a separate class for each suite and annotate it like following: 
+
+```Java
+@RunWith(Suite.class)
+@Suite.SuiteClasses(
+    {
+      RegisterFromUserMenuTest.class, RegisterTest.class, LoginTest.class,
+    })
+public class UserTestSuite
+{
+}
+```
+as you can see on the example, the suite class should be annotated with `@RunWith(Suite.class)` and `@Suite.SuiteClasses()`, the latter one should contain the test, which belong to the suite. All the tests in suite should be configured like average Neodymium tests, meaning to contain `@RunWith(NeodymiumRunner.class)` and browser configurations. Please make sure you excluded all in the suite mentioned tests from execution configurations to avoid this tests to run twice.
+
+As there is no parallelization for the tests in suite, you can use this option to avoid some collision in test run. Although this approach might be very handy, be careful with misusing this option, as it can increase the test execution time. This option might also be useful in case some of your tests need the same setup or cleanup. Please pay attention to the fact, that at the time when the methods annotated with `@BeforeClass` or `@AfterClass`, there is no browser and test data configuration available
+
+```Java
+@RunWith(Suite.class)
+@Suite.SuiteClasses(
+    {
+      RegisterFromUserMenuTest.class, RegisterTest.class, LoginTest.class,
+    })
+public class UserTestSuite
+{
+    @BeforeClass
+    public static void before()
+    {
+        System.out.println("before all tests in suite");
+    }
+    
+    @AfterClass
+    public static void after()
+    {
+        System.out.println("after all tests in suite");
+    }
+}
+```
