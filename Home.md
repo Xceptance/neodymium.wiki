@@ -1,4 +1,4 @@
-Welcome to the Neodymium-Library wiki!
+## Welcome to the Neodymium-Library wiki!
 
 With this wiki we want to showcase how to set up a test automation project. 
 
@@ -35,7 +35,6 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. How to use [[Allure]]
    1. How to use [[Allure Reports]]
    1. How to use [[Test Environments]]
-   1. [[How to create you own browser cloud|Selenium-grid]]
    1. Use [[Logging]]
    1. Use [[Selenium grid]]
    1. [[Selenide]]
