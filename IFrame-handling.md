@@ -1,5 +1,3 @@
-## iFrame handling
-
 An iFrame is used to display a webpage within a webpage. Sometimes it is necessary to access the contained elements for test automation. To do so we have to switch frame. For Selenide the syntax looks like this.
 ```Java
 switchTo().frame($("#frame"));
@@ -9,3 +7,7 @@ If you finished your work within the iFrame you need to switch back to the main 
 ```Java
 switchTo().defaultContent();
 ```
+
+#### Example Project
+
+An example of the use of the above can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/slider).

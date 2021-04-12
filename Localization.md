@@ -60,3 +60,7 @@ fr_FR:
         "Yes": Oui
         "911": 112
 ```
+
+#### Example Project
+
+An example test case can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/localization).

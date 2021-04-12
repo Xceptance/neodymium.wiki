@@ -49,6 +49,9 @@ Sometimes it comes handy to open a HTML snippet within the current browser and p
   SelenideAddons.openHtmlContentWithCurrentWebDriver(htmlSnippet);
 ```
 
+#### Example Project
+You can find an example [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/slider) and [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/xcmailr).
+
 ## AllureAddons
 The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
 
@@ -140,6 +143,9 @@ public class SomeTest
     }
 }
 ```
+
+#### Example Project
+Some example test cases can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/data).
 
 ## WebDriverUtils
 The [[WebDriverUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java]] class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [[Cucumber]] documentation.

@@ -52,3 +52,6 @@ Before you can log a message you'll need a proper logger instance. The easiest a
   logger.warn("warn");
   logger.error("error");
 ```
+
+#### Example Project
+Some example test cases can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/logging).

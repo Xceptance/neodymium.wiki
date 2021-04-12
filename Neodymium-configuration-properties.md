@@ -32,12 +32,16 @@ Those properties can be overwritten in the following way/order (The sytem enviro
 | neodymium.locale | en_US | The locale that should be used to lookup translations in localization feature |
 | neodymium.localization.file | config/localization.yaml | Path to the YAML formatted file that contains localized (translated) data for the site |
 
+An example test case can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/localization).
+
 ### Basic authentication properties
 
 | Property | Description |
 | -------- | ----------- |
 | neodymium.basicauth.username | Username that should be used for basic authentification |
 | neodymium.basicauth.password | Password that should be used for basic authentification |
+
+Some authentication tests you can find [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/basicauth).
 
 ### Selenide properties
 

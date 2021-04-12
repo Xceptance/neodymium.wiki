@@ -99,3 +99,7 @@ To view html content in the browser we provide a solution within the Neodymium A
     Mail mail = XcMailrApi.retrieveLastEmailBySubject();
     SelenideAddons.openHtmlContentWithCurrentWebDriver(mail.textContent);
 ```
+
+#### Example Project
+
+An example of the use of the above can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/xcmailr).
