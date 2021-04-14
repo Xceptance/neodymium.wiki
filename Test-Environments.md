@@ -1,5 +1,5 @@
 # Test Environments
-Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environment can be a self hosted Selenium Grid or some test environment service like SauceLabs or TestingBot. These services are cloud based browser provider that you can use to execute browser based tests. They provide real and emulated devices like personal computer, tablets and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
+Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environment can be a self hosted Selenium Grid or some test environment service like SauceLabs, TestingBot or Browserstack. These services are cloud based browser provider that you can use to execute browser based tests. They provide real and emulated devices like personal computer, tablets and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
 With our multi browser support we are able to execute the browser based tests automatically in the cloud.
 
 ## Credentials 
@@ -20,8 +20,13 @@ browserprofile.testEnvironment.saucelabs.password = SAUCELAB_ACCESS_KEY
 browserprofile.testEnvironment.testingbot.url = https://hub.testingbot.com/wd/hub
 browserprofile.testEnvironment.testingbot.username = TESTINGBOT_KEY
 browserprofile.testEnvironment.testingbot.password = TESTINGBOT_SECRET
+
+##Browserstack
+browserprofile.testEnvironment.browserstack.url = https://hub-cloud.browserstack.com/wd/hub
+browserprofile.testEnvironment.browserstack.username = BROWSERSTACK_KEY
+browserprofile.testEnvironment.browserstack.password = BROWSERSTACK_KEY
 ```
-**NOTE**: Please note the property key names contain `saucelabs` or `testingbot` which will be used later on to reference that configuration
+**NOTE**: Please note the property key names contain `saucelabs`, `testingbot` or `browserstack` which will be used later on to reference that configuration
 
 In order to use a test environment based browser you need to configure that specific browser in `browser.properties` by adding the testEnvironment property.
 
@@ -38,10 +43,19 @@ browserprofile.Chrome_TestingBot.name = Chrome 50@testingbot
 browserprofile.Chrome_TestingBot.browser = chrome
 browserprofile.Chrome_TestingBot.version = 50.0
 browserprofile.Chrome_TestingBot.testEnvironment = testingbot
+
+##Browserstack
+browserprofile.Windows10Chrome_latest.name = Windows 10 Chrome latest
+browserprofile.Windows10Chrome_latest.browserName = Chrome
+browserprofile.Windows10Chrome_latest.browserVersion = latest
+browserprofile.Windows10Chrome_latest.platformName = Windows
+browserprofile.Windows10Chrome_latest.osVersion = 10
+browserprofile.Windows10Chrome_latest.seleniumVersion = 3.14.0
+browserprofile.Windows10Chrome_latest.testEnvironment = browserstack
 ```
 
 ## SauceLabs: How to find your credentials
-In your account setting on SauceLabs you can find you personal access key by clicking the show button that allows you to access their service in a programmatic way. Please keep your access key secret.
+In your account setting on SauceLabs you can find your personal access key by clicking the show button that allows you to access their service in a programmatic way. Please keep your access key secret.
 
 ------------------------------------------------------------
 
@@ -53,6 +67,13 @@ In your account on TestingBot you can find you personal access key and secret th
 ------------------------------------------------------------
 
 [[images/testingbot_accesskey.png|alt=Access Key]]
+
+## Browserstack: How to find your credentials
+You can access your account settings on Browserstack via [[this|https://www.browserstack.com/accounts/settings]] link. On the "Automate" card you will see your username and access key.
+
+------------------------------------------------------------
+
+[[images/browserstack_accesskey.png|alt=Access Key]]
 
 ## Proxy setup
 In case you need to access the test environment of your choice via a proxy, you are able to configure the proxy using the following settings.
@@ -71,20 +92,22 @@ Sometimes it is cumbersome to configure a certain browser on a test environment.
 
 Below you can find the test environment configurations we support at the moment. In case of uncertainties you can check out the [[BrowserConfigurationMapper|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/module/statement/browser/multibrowser/configuration/BrowserConfigurationMapper.java]] class.
 
-| Property name | Type | Usage | SauceLabs | TestingBot |
-| ------------- | ---- | ----- | --------- | ---------- |
-| browserName       | String | name of the browser e.g. "safari" | supported | supported |
-| deviceName        | String | (mobile) device used for testing e.g. "iPhone Xs Max" | supported | supported |  
-| deviceOrientation | String | orientation of the device e.g. "landscape" | supported | not supported |  
-| idleTimeout       | int    | time after an idle remote driver is closed in seconds e.g. "60" | supported | renamed: "idletimeout" |
-| maxDuration       | int    | maximum runtime of the remote driver in seconds e.g. "1800" | supported | renamed: "maxduration" |
-| platformName      | String | OS/platform the browser is running on e.g. "iOS" | supported | supported |
-| screenResolution  | String | width and height separated by x  e.g. "1200x900" | supported | renamed: "screen-resolution" |
-| seleniumVersion   | String | version of Selenium used within the environment | supported | renamed: "selenium-version" |
-| version           | String | browser/system version e.g. "12.2"| supported | supported |
+
+| Property name | Type | Usage | SauceLabs | TestingBot | Browserstack |
+| ------------- | ---- | ----- | --------- | ---------- |--------------|
+| browserName       | String | name of the browser e.g. "safari" | supported | supported | supported (alt: browser) |
+| deviceName        | String | (mobile) device used for testing e.g. "iPhone Xs Max" | supported | supported | supported (alt: device) |
+| deviceOrientation | String | orientation of the device e.g. "landscape" | supported | not supported | supported|
+| idleTimeout       | int    | time after an idle remote driver is closed in seconds e.g. "60" | supported | renamed: "idletimeout" |supported (default 900s)|
+| maxDuration       | int    | maximum runtime of the remote driver in seconds e.g. "1800" | supported | renamed: "maxduration" |not supported (fixed on 2h)|
+| platformName      | String | OS/platform the browser is running on e.g. "iOS" | supported | supported |supported (mobile requieres only version)|
+| screenResolution  | String | width and height separated by x  e.g. "1200x900" | supported | renamed: "screen-resolution" |renamed: "resolution"|
+| seleniumVersion   | String | version of Selenium used within the environment | supported | renamed: "selenium-version" |supported|
+| version           | String | browser/system version e.g. "12.2"| supported | supported |supported|
+| acceptInsecureCertificates | Boolean | not suported | not suported | not suported |supported|
 
 **NOTE**: Since TestingBots naming scheme isn't consequent we sticked to the SauceLabs. Please configure the properties as named in the table above and Neodymium takes care of the mapping.
-
+**NOTE**: You can use [[capabilities generator|https://www.browserstack.com/automate/capabilities]] to see required configuration for the desired device
 ### Example configuration
 ```ini
 ##SauceLabs
@@ -105,5 +128,13 @@ browserprofile.iPhone_XS_TestingBot.platformName = iOS
 browserprofile.iPhone_XS_TestingBot.platformVersion = 12.1
 browserprofile.iPhone_XS_TestingBot.deviceName = iPhone XS
 browserprofile.iPhone_XS_TestingBot.testEnvironment = testingbot
+
+##Browserstack
+browserprofile.iPhone12.name = iPhone12
+browserprofile.iPhone12.browserName = iphone12
+browserprofile.iPhone12.platformName = 14
+browserprofile.iPhone12.deviceName = iPhone 12
+browserprofile.iPhone12.deviceOrientation = portrait
+browserprofile.iPhone12.testEnvironment = browserstack
 ```
 
