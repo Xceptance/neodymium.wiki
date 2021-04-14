@@ -41,7 +41,7 @@ An example test case can be found [here](https://github.com/Xceptance/neodymium-
 | neodymium.basicauth.username | Username that should be used for basic authentification |
 | neodymium.basicauth.password | Password that should be used for basic authentification |
 
-Some authentication tests you can find [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/basicauth).
+You can find some authentication tests [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/basicauth).
 
 ### Selenide properties
 

@@ -10,4 +10,4 @@ switchTo().defaultContent();
 
 #### Example Project
 
-An example of the use of the above can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/slider).
+An example of the use of the above can be found [here](https://github.com/Xceptance/neodymium-showcase/tree/master/src/test/java/showcase/neodymium/tests/iframe).
