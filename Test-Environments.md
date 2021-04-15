@@ -47,9 +47,9 @@ browserprofile.Chrome_TestingBot.testEnvironment = testingbot
 ##Browserstack
 browserprofile.Windows10Chrome_latest.name = Windows 10 Chrome latest
 browserprofile.Windows10Chrome_latest.browserName = Chrome
-browserprofile.Windows10Chrome_latest.browserVersion = latest
-browserprofile.Windows10Chrome_latest.platformName = Windows
-browserprofile.Windows10Chrome_latest.osVersion = 10
+browserprofile.Windows10Chrome_latest.version = latest
+browserprofile.Windows10Chrome_latest.platform = Windows
+browserprofile.Windows10Chrome_latest.platformVersion = 10
 browserprofile.Windows10Chrome_latest.seleniumVersion = 3.14.0
 browserprofile.Windows10Chrome_latest.testEnvironment = browserstack
 ```
@@ -100,11 +100,11 @@ Below you can find the test environment configurations we support at the moment.
 | deviceOrientation | String | orientation of the device e.g. "landscape" | supported | not supported | supported|
 | idleTimeout       | int    | time after an idle remote driver is closed in seconds e.g. "60" | supported | renamed: "idletimeout" |supported (default 900s)|
 | maxDuration       | int    | maximum runtime of the remote driver in seconds e.g. "1800" | supported | renamed: "maxduration" |not supported (fixed on 2h)|
-| platformName      | String | OS/platform the browser is running on e.g. "iOS" | supported | supported |supported (mobile requieres only version)|
+| platformName      | String | OS/platform the browser is running on e.g. "iOS" | supported | supported |renamed: "platform", (alt: os)|
 | screenResolution  | String | width and height separated by x  e.g. "1200x900" | supported | renamed: "screen-resolution" |renamed: "resolution"|
 | seleniumVersion   | String | version of Selenium used within the environment | supported | renamed: "selenium-version" |supported|
 | version           | String | browser/system version e.g. "12.2"| supported | supported |supported|
-| acceptInsecureCertificates | Boolean | not suported | not suported | not suported |supported|
+| acceptInsecureCertificates | Boolean | not suported | not suported | not suported |renamed: "acceptSslCerts" |
 
 **NOTE**: Since TestingBots naming scheme isn't consequent we sticked to the SauceLabs. Please configure the properties as named in the table above and Neodymium takes care of the mapping.
 **NOTE**: You can use [[capabilities generator|https://www.browserstack.com/automate/capabilities]] to see required configuration for the desired device
@@ -132,7 +132,7 @@ browserprofile.iPhone_XS_TestingBot.testEnvironment = testingbot
 ##Browserstack
 browserprofile.iPhone12.name = iPhone12
 browserprofile.iPhone12.browserName = iphone12
-browserprofile.iPhone12.platformName = 14
+browserprofile.iPhone12.platformVersion = 14
 browserprofile.iPhone12.deviceName = iPhone 12
 browserprofile.iPhone12.deviceOrientation = portrait
 browserprofile.iPhone12.testEnvironment = browserstack
