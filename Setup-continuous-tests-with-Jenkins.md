@@ -29,8 +29,8 @@ In order to get web driver based tests running with Jenkins, the build system ne
 In that case the browser itself runs on a different host and will be remote controlled with Selenium.
 
 ### Local web driver
-Web driver based tests can be executed with Jenkins
-Jenkins can execute web driver based tests in its own 
+Web driver based tests can be executed with Jenkins.
+Jenkins can execute web driver based tests in its own. 
 A local web driver can used
 First a web driver and  
 [[https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver]]
