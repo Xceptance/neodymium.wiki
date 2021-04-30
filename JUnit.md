@@ -138,3 +138,77 @@ public class UserTestSuite
     }
 }
 ```
+## Aggregating tests in categories
+To group the tests you can also use the `@Category` annotation. This option is more flexible than suite grouping but doesn't allow to execute code before or after the whole test group.
+First you need to create a category, which is represented by a marker interface. So, to create category for slow tests create the following interface:
+```Java
+ public interface SlowTests {
+ }
+```
+Now you can use this interface to group tests in categories. Unlike the test suite grouping, where you had to mention all the suite tests in the `~TestSuite` class, here you just need to annotate the tests from the category with `@Category(SlowTests.class)`.
+High flexibility level of this annotation allows you to mark single test method as a belonging to the category. The annotation is also inheritable, so in case the classes from the same category have mutual super class, you can simply annotate the latter one and avoid redundant code repetition.
+It's also possible to make a test method or class belong to multiple categories with following annotation `@Category({SlowTests.class, FastTests.class})`. In the example below you can see all the possible ways for tests categorization:
+```Java
+ @Category(TestsWithFailures.class)
+ public class A {
+     @Test
+     public void a() {
+         fail();
+     }
+
+     @Category(SlowTests.class)
+     @Test
+     public void b() {
+     }
+
+     @Category({FastTests.class, SmokeTests.class})
+     @Test
+     public void c() {
+     }
+ }
+```
+
+After you categorized the tests, you can operate with category name instead of enumeration of test names. You can operate categories with `maven-surefire-plugin` or `JUnit` depending on what you need.
+For manipulation with maven use  `<groups>` and `<excludedGroups>` tags. With maven you can configure some special execution settings for categories.
+In the example below you can see how to configure `maven-surefire-plugin` to run the tests from some categories in non-parallel mode.
+
+```Xml
+        <executions>
+          <execution>
+            <id>run-tests-parallel</id>
+            <phase>test</phase>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <forkCount>${surefire.forkCount}</forkCount>
+              <excludedGroups>com.xceptance.xtc.uitests.utils.junit.NotParallel</excludedGroups>
+              <skipTests>false</skipTests>
+             </configuration>
+          </execution>
+          <execution>
+            <id>run-tests-serial</id>
+            <phase>test</phase>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <forkCount>1</forkCount>
+              <groups>com.xceptance.xtc.uitests.utils.junit.NotParallel</groups>
+              <skipTests>false</skipTests>
+            </configuration>
+          </execution>
+        </executions>
+```
+For JUnit manipulations you can use `@IncludeCategory` and `@ExcludeCategory` annotations. Using these annotations you can include or exclude categories in test suites like in the example below:
+
+```Java
+ @RunWith(Categories.class)
+ @IncludeCategory({FastTests.class, SmokeTests.class})
+ @SuiteClasses({A.class, B.class})
+ public static class FastOrSmokeTestSuite {
+     // Will run A.c and B.d, but not A.b because it is not any of FastTests or SmokeTests
+ }
+```
+
+
