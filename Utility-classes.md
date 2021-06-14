@@ -49,7 +49,26 @@ Sometimes it comes handy to open a HTML snippet within the current browser and p
   SelenideAddons.openHtmlContentWithCurrentWebDriver(htmlSnippet);
 ```
 
+
+### Example 5
+Sometimes it is necessary to have site and/or language specific conditions. For this neodymium offers the `isSite()` and `isLocale()` function. This will check if currently visited site or used locale is within a given array of sites/locales.
+```java
+String[] exampleArray = 
+{
+	"USA","DE"
+}
+if(Neodymium.isSite(exampleArray)){
+	...
+}
+else {
+	...
+}
+```
+`isLocale` is used in the same way. Instead of site names you have to give locales.
+
+
 ## AllureAddons
+
 The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
 
 ### Example
