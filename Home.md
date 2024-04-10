@@ -49,6 +49,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. Use the [[Utility classes]] (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
    1. Work with [[Shadow DOM|Shadow DOM Testing]]
    1. [[IFrame handling]]
+   1. [[Testcontainer]]
 1. Example Projects
    1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
    1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]
