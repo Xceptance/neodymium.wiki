@@ -7,7 +7,6 @@ You can download the common ones here:
 * [[ChromeDriver|https://sites.google.com/a/chromium.org/chromedriver/downloads]]
 * [[GeckoDriver (Firefox)|https://github.com/mozilla/geckodriver/releases]]
 * [[InternetExplorerDriver|https://www.microsoft.com/en-us/download/details.aspx?id=44069]]
-* [[GhostDriver (PhantomJS)|https://github.com/detro/ghostdriver/releases]]
 
 After downloading you can configure them in the `config/neodymium.properties` file.
 Find the line that matches the WebDriver of your choice
