@@ -45,7 +45,6 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. [[Highlight and Wait]]
    1. [[Setup continuous tests with Jenkins]]
    1. [[Posters demo store]]
-   1. [[Visual assert]] (Currently this feature is in beta status)
    1. Use the [[Utility classes]] (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
    1. Work with [[Shadow DOM|Shadow DOM Testing]]
    1. [[IFrame handling]]
