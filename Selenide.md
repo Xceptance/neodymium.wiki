@@ -7,4 +7,10 @@ If you have ever used jQuery the syntax will look familiar to you. Furthermore y
 
 
 
+Used Version:
+
+* Selenium: 4.0
+* Selenide: 7.0.4
+
+
 
