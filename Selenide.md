@@ -5,12 +5,16 @@ If you have ever used jQuery the syntax will look familiar to you. Furthermore y
 * Handling timeouts
 * Shutting down the browser
 
-
-
-Used Version:
+<u>**Used Versions**</u>:
 
 * Selenium: 4.0
 * Selenide: 7.0.4
+
+All changes and new introduced features are found [[here|https://selenide.org/2023/10/26/selenide-7.0.1/]]
+
+**Remark**:
+
+To use Selenide Network Mock please set SelenideProxy = true in Neodymium properties.
 
 
 
