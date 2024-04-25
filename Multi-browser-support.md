@@ -1,7 +1,8 @@
 ## Multi browser support
 
-Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration. (see [Browser profile configuration](#browser-profile-configuration)
+Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration. (see [Browser profile configuration](#browser-profile-configuration) )
 You also can `@SuppressBrowsers` which will disable multi browser for the method or class. Be aware that `@SuppressBrowsers` on a class can be overridden on method scope by annotating a `@Browser` to a method.
+
 ```java
 @RunWith(NeodymiumRunner.class)
 @Browser("Firefox_large")
@@ -81,4 +82,18 @@ browserprofile.global.pageLoadStrategy = normal|eager|none
 browserprofile.global.headless = true|false
 browserprofile.global.acceptInsecureCertificates = true|false
 browserprofile.global.browserResolution = 1200x900
+```
+
+### Browser preference configuration
+
+For Chrome and Firefox it's possible to configure a list of preferences stored in `config/browser.properties`.
+
+A list of all preferences for Chrome can be found [here](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/common/pref_names.h).
+
+For Firefox check `about:config` in your actual Firefox browser.
+
+#### Example
+```properties
+# Multiple preferences are chained by semicolon (";") e.g.: 
+`homepage=https://www.xceptance.com ; geolocation.enabled=true ; renderer.memory_cache.size=120000`
 ```
