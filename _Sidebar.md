@@ -5,6 +5,9 @@
 * [[Build-with-Maven]]
 * [[How-to-set-up-a-WebDriver]]
 
+**[[Overview]]
+* [[Changelog]]
+
 **[[Neodymium features]]**
 * [[Neodymium-configuration-properties]]
 * [[Neodymium-context]]
@@ -34,3 +37,4 @@
 * [[Posters-demo-store]]
 * [[Setup-continuous-tests-with-Jenkins]]
 * [[Selenium-grid]]
+
