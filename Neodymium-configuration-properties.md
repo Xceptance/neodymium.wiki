@@ -110,6 +110,11 @@ The browser behavior describes how the browser in general conducts during test. 
 |neodymium.webDriver.keepBrowserOpenOnFailure | a `boolean` property indicating whether to keep the browser instance open only if the test fails<br>**NOTE:** The WebDriver process might stay alive even if you close the browser afterwards |
 | neodymium.webDriver.firefox.legacyMode | a `boolean` property indicating whether to run Firefox WebDrivers in "legacy" mode<br>**Note:** The legacy mode does not work with Firefox 48+. Use Firefox 45 ESR |
 
+
+### Testfiltering configuration
+In some projects, it's required to execute only the test, the class name, method name, and dataset id of which match the specific regex. 
+To do so, you have to define **neodymium.testNameFilter** inside of `config/neodymium.properties` .
+
 ## Credentials properties
 
 Since we support plattforms like SauceLabs and BrowserStack there is a need to store credentials to access their service. In order to use these service you need to provide an URL as well as credentials to access. Both platforms use Selenium Grid protocol which is used to remote control a web browser in the cloud. You can also setup your own browser cloud with Selenium Grid.
