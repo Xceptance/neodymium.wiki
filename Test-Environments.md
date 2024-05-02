@@ -1,11 +1,11 @@
 # Test Environments
-Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environment can be a self hosted Selenium Grid or some test environment service like SauceLabs, TestingBot or Browserstack. These services are cloud based browser provider that you can use to execute browser based tests. They provide real and emulated devices like personal computer, tablets and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
+Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environments can be a self hosted Selenium Grid, or some test environment service like SauceLabs, TestingBot or Browserstack. These services are cloud based browser providers that you can use to execute browser based tests. They provide real and emulated devices like personal computers, tablets, and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
 With our multi browser support we are able to execute the browser based tests automatically in the cloud.
 
 ## Credentials 
-To be able to use a test environment service for test execution you need to provide an account in the file `config/credentials.properties`. Instead of entering your password you need to provide some kind of access key. The credentials key can be obtained from the accounts user settings on their website.
+To be able to use a test environment service for test execution, you need to provide an account in the file `config/credentials.properties`. Instead of entering your password, you need to provide some kind of access key. The credentials key can be obtained from the accounts user settings on their website.
 
-In case you need to overwrite those credentials within your development environment you can do it the following way:
+In case you need to overwrite those credentials within your development environment, you can do it in the following way:
  * the standard way via `config/credentials.properties`
  * configure your development environment via `config/dev-credentials.properties` (This file should not be committed)
 
@@ -26,11 +26,11 @@ browserprofile.testEnvironment.browserstack.url = https://hub-cloud.browserstack
 browserprofile.testEnvironment.browserstack.username = BROWSERSTACK_KEY
 browserprofile.testEnvironment.browserstack.password = BROWSERSTACK_KEY
 ```
-**NOTE**: Please note the property key names contain `saucelabs`, `testingbot` or `browserstack` which will be used later on to reference that configuration
+**NOTE**: Please note the property key names contain `saucelabs`, `testingbot`, or `browserstack` which will be used later on to reference that configuration.
 
-In order to use a test environment based browser you need to configure that specific browser in `browser.properties` by adding the testEnvironment property.
+In order to use a test environment based browser, you need to configure that specific browser in `browser.properties` by adding the testEnvironment property.
 
-Example: The following configuration will configure Google Chrome browsers of version 50.0 on SauceLabs and TestingBot. A test case that you annotate with `@Browser("Chrome_SauceLabs")` and/or `@Browser("Chrome_TestingBot")` will executed the the test on SauceLabs and/or TestingBot.
+Example: The following configuration will configure Google Chrome browsers of version 50.0 on SauceLabs and TestingBot. A test case that you annotate with `@Browser("Chrome_SauceLabs")` and/or `@Browser("Chrome_TestingBot")` will execute the test on SauceLabs and/or TestingBot.
 ```ini
 ##SauceLabs
 browserprofile.Chrome_SauceLabs.name = Chrome 50@saucelabs
@@ -55,14 +55,14 @@ browserprofile.Windows10Chrome_latest.testEnvironment = browserstack
 ```
 
 ## SauceLabs: How to find your credentials
-In your account setting on SauceLabs you can find your personal access key by clicking the show button that allows you to access their service in a programmatic way. Please keep your access key secret.
+In your account setting on SauceLabs, you can find your personal access key by clicking the show button that allows you to access their service in a programmatic way. Please keep your access key secret.
 
 ------------------------------------------------------------
 
 [[images/saucelabs_accesskey.png|alt=Access Key]]
 
 ## TestingBot: How to find your credentials
-In your account on TestingBot you can find you personal access key and secret that allows you to access their service in a programmatic way. You need to add them to the configuration above. Please keep your credentials secret. 
+In your account on TestingBot, you can find your personal access key and secret that allows you to access their service in a programmatic way. You need to add them to the configuration above. Please keep your credentials secret. 
 
 ------------------------------------------------------------
 
