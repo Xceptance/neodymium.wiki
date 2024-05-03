@@ -1,4 +1,14 @@
- 
+##Version 5.0
+
+
+- Update: Snakeyaml 2.0 : Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
+- Update: Selenium 4/Selenide 7
+
+- Improvement: @WIP- Annotation: Reverse from @Ignore to run a single test
+
+- Deprecated: Opera and PhantomJS driver no longer supported: removed due to Selenium 4 update, which no longer supports these driver
+
+
 ##Version 4.1.5
 
 As the previous Snakeyaml version (1.31) has some vulnerabilities that were fixed with the 1.33 version, we updated the dependency to make the library more secure.
