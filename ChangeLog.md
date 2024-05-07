@@ -1,6 +1,7 @@
 ##Version 5.0
 
 - Feature: Browser preferences set in global configuration: Chrome & FF
+- Feature: Support jUnit5: ??
 
 - Update: Snakeyaml 2.0 : Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
 - Update: Selenium 4/Selenide 7
