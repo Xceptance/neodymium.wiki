@@ -1,10 +1,15 @@
 ##Version 5.0
 
+- Feature: Browser preferences set in global configuration: Chrome & FF
 
 - Update: Snakeyaml 2.0 : Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
 - Update: Selenium 4/Selenide 7
 
-- Improvement: @WIP- Annotation: Reverse from @Ignore to run a single test
+- Improvement: @WIP- Annotation: Makes it possible to run a single test
+- Improvement: Timing settings in long-format: common standard 
+- improvement: Configure standard download folder
+- Improvement: Filter test Execution: use regex for class name, method name and data set id to filter testcase execution
+- Improvement: Locale Check: checks for given locale matching a given list
 
 - Deprecated: Opera and PhantomJS driver no longer supported: removed due to Selenium 4 update, which no longer supports these driver
 
