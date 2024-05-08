@@ -1,18 +1,44 @@
 ##Version 5.0
 
-- Feature: Browser preferences set in global configuration: Chrome & FF
-- Feature: Support jUnit5: ??
+- Feature: Support JUnit5: 
 
-- Update: Snakeyaml 2.0 : Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
+  - see link *<u>(add link to docu here)</u>* for changes compared to JUnit4
+
+- Feature: Browser preferences set in global configuration: 
+
+  - Only for Chrome & Firefox. You can safe different preferences for different test configurations in your global Neodymium files
+
+  
+
+- Update: Snakeyaml 2.0 : 
+
+  - Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
+
 - Update: Selenium 4/Selenide 7
 
-- Improvement: @WIP- Annotation: Makes it possible to run a single test
-- Improvement: Timing settings in long-format: common standard 
-- improvement: Configure standard download folder
-- Improvement: Filter test Execution: use regex for class name, method name and data set id to filter testcase execution
+  
+
+- Improvement: @WIP- Annotation: 
+
+  - You are able to run a single test, a nice way while implementing new stuff
+
+- Improvement: Timing settings in long-format: 
+
+  - Because it is common standard 
+
+- Improvement: Configure standard download folder
+
+- Improvement: Filter test Execution: 
+
+  - Now it is posssible to use regex for class name, method name and data set id to filter testcase execution
+
 - Improvement: Locale Check: checks for given locale matching a given list
 
-- Deprecated: Opera and PhantomJS driver no longer supported: removed due to Selenium 4 update, which no longer supports these driver
+  
+
+- Deprecated: Opera and PhantomJS driver no longer supported: 
+
+  - removed due to Selenium 4 update, which no longer supports these driver
 
 
 ##Version 4.1.5
@@ -200,21 +226,229 @@ Added some missing features and updated dependencies. :sparkles:
 
 ##Version 3.4.0
 
+Sugar for test environments, WebDriver orchestration and data set usage :icecream:  
+
+# Required Adoption
+* Cucumber deprecated its API and we decided to switch to the new one. So if you use Neodymium with Cucumber you need to perform the switch to the newer version within your `DriverHooks` class since we only accept the new `Scenario` class. Nevertheless, we recommend to perform the other adoptions within the near future to have less work once the old API is dropped.
+* We moved the static function `BrowserStatement.quitCachedBrowser()` to a better internal place, hence we added a better entry point `WebDriverUtils.quitReusableCachedBrowsers()` that should be used.
+
+# Content
+**Features:**
+* Improved test environment support- #95 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-Environments#browser-specific-test-environment-configuration)
+* Added a possibility to define the path of the data set file - #96 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#data-set-file-location)
+* Added a method to prevent the reuse of a WebDriver - #100 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#teardown)
+
+**Improvement:**
+* Added a default message to AssertionErrors without a message in order to prevent being misled by the stacktrace for SelenideAddons.wrapAssertionError() - #99 
+
+**Bugfixes:**
+* Removed misleading timeout in SelenideAddons.wrapAssertionError() - #101 
+
+**Updates:**
+* Apache commons-csv 1.7 - #98 
+* Apache commons-text 1.7 - #98 
+* Apache Log4j 2.12.1 - #98 
+* Cucumber 4.7.2 - #98 
+* Google Guava 28.1-jre - #98 
+* Selenide 5.2.8 - #98 
+* SLF4J API 1.7.28 - #98 
+* SnakeYAML 1.25 - #98 
+
 ##Version 3.3.1
+
+The release fixes a bug introduced in Neodymium v3.3.0. :bug: 
+
+**Bugfixes:**
+* Fixed a bug in DataUtils.get that resulted in a JsonSyntaxException when parsing strings containing spaces - #93 
 
 ##Version 3.3.0
 
+This release (re)adds support for logging, local Safaris and complex test data objects. :sunrise_over_mountains:
+
+Furthermore, we moved the CucumberPico and the Log4j2 dependencies into Neodymium in order to avoid version incompatibilities and make their usage easier. Make sure to remove them from your automation project while updating.
+
+**Features:**
+* Complex object test data mapping  - #83 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#test-data-objects)
+* Move CucumberPico dependency into the library - #91 - Maven dependency should be removed
+* Retrieve current browser type - #87 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#webdriver-and-browser)
+
+**Bugfixes:**
+* Enable local Safari WebDriver support- #86 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#safari-webdriver-setup)
+* Reenable logging in child projects - #80  - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Logging) - Maven dependency should be removed
+
+**Updates:**
+* Selenide 5.2.3 - #88  
+* Allure 2.12.1 - #88 
+* Cucumber 4.3.1 - #88  
+* and some more - #88  
+
 ##Version 3.2.0
+
+This release improves the support for third party SeleniumGrid vendors such as TestingBot and SauceLabs. 🤖 
+
+**Features:**
+* Support for TestingBot - #77 
+* An easier possibility to tear down the current WebDriver - #78 
+
+**Bugfixes:**
+* Prevent infinite authentication loop within environment proxy - #82 
+* Enable Chrome mobile device emulation for third party SeleniumGrid vendors - #77
+  
+
+**Updates:**
+* Selenide 5.2.2 - #81  
+* Cucumber 4.3.0 - #81  
+* and some more - #81  
 
 ##Version 3.1.0
 
+This release contains a lot of updates for the used dependencies. We also updated the dependencies for our example and template projects on GitHub, so please review them to find out what could be updated in your test project in order to use the latest and greatest :wink:
+
+**Features:**
+* Build support in Java 11 environments - #73 
+* Configure Selenide configuration for fastSetValue and clickViaJs in Neodymium's configuration #67 
+* Improve Appium (mobile) support - #71 
+* Retrieve a localization for a given locale - #65 
+* Possibility to reach your test environment (e.g. SauceLabs) via a special Proxy - #70 
+
+**Bugfixes:**
+* Configuration/Overwriting neodymium.properties (reversed override order) - #74 
+* After step visible in Allure report - #17 
+* YAML reserved keyword auto conversion causes an error in localization initialization - #68 
+* `SelenideAddons.wrapAssertionError` did not attach screenshots and page source to the Allure report - #69 
+
+**Updates:**
+* Selenide 5.1.0 - #70 
+* Allure 2.10.0 - #75
+* Cucumber 4.2.3 - #48 
+* and nearly every other - #75 
+
 ##Version 3.0.0
+
+The major train is running again. 🚂woop... Woop... WOOP... 🎉 
+
+We improved and adjusted our ways to configure Neodymium again. Unfortunately those changes could require some changes. Make sure to implement the following:
+* WebDriver configuration: Maybe you configured the path to the WebDriver executable or turned on the "keep browser open on failure" feature. All properties starting with `neodymium.webDriver` must be moved from `browser.properties` into `neodymium.properties`. 
+* ProxyConfiguration: Needs to be moved for `proxy.properties` into `neodymium.properties`
+* Add the line `dev-*.properties` to your `.gitignore` file in order to prevent the development properties files to be committed and pushed by accident
+* The collectionsTimeout configuration was removed since it not supported by Selenide anymore. (BTW: This is now also covered by the standard timeout setting)
+
+**Features:**
+* Configuration/Overwriting neodymium.properties is implemented in the following way:
+  * the standard way via `config/neodymium.properties`
+  * configure your development environment via  `config/dev-neodymium.properties` (This file should not be committed)
+  * a temporary properties file to change the configuration for a single test case during runtime (ConfigFactory.setProperty("neodymium.temporaryConfigFile", "file:PATH/[temporaryFile].properties")
+  * System.getProperties() (passing configuration properties via the `-D` switch on command line)
+  * System.getenv() (set configuration properties via your your system environment e.g. PATH)
+* Configuration/Overwriting browser.properties is implemented in the following way:
+  * the standard way via `config/browser.properties`
+  * configure your development environment via  `config/dev-browser.properties` (This file should not be committed)
+* Configuration/Overwriting credentials.properties is implemented in the following way:
+  * the standard way via `config/credentials.properties`
+  * configure your development environment via  `config/dev-credentials.properties` (This file should not be committed)
+* Some shortcuts to configure Selenide via the Neodymium class (e.g. Turn on SoftAssertion, Turn on web site manipulation via JavaScript)
+* A condition to validate attributes of an element using a regular expression via `SelenideAddons.matchAttribute`
+* A helper method to pass information to the Allure report `AllureAddons.addToReport`
+
+**Bugfixes:**
+* Fixed a bug that prevented the usage of some methods in Neodymium class since the were not implemented as static functions.
+
+**Updates:**
+* Selenide 5.0.0
 
 ##Version 2.1.0
 
+**General**
+* Increased unit test coverage
+* Removed some unnecessary log output
+
+**Features:**
+* A condition to validate value attributes using a regular expression via `SelenideAddons.matchValue`
+* Wrap jUnit assertion errors via `SelenideAddons.wrapAssertionError`
+
+**Bugfixes:**
+* Allure reports generated in Java project will contain screenshots and page sources again 
+
 ##Version 2.0.0
 
+We are pleased to announce that Neodymium has been released in version 2.0.0 🎉
+
+This is a major release since we consolidated our API. Unfortunately with great changes comes breaking the former API.
+
+So make sure to adjust the following items when you upgrade:
+* Renaming of classes in the `neodymium.util` package to achieve a better understanding
+  * e.g. `Driver` to `WebDriverUtils`
+* Refactoring of the `Context.class`
+  * Renamed to Neodymium
+  * Static functions to access all fields and API functions e.g.: 
+    * `Neodymium.configuration()` to access the NeodymiumConfiguration 
+    * `Neodymium.localization("<localizationKey>")` to get the current translation for the `<localizationKey>`
+    * `Neodymium.dataValue("<dataKey>")` to get value for the `<dataKey>` out of the current data set
+* Renaming of our current main properties file from `test.properties` to `neodymium.properties`
+* Scoping and renaming for our property keys. We renamed and scoped them accordingly to their usage within the framework. Please find the correct naming in the [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties) or in our example [neodymium.properties](https://github.com/Xceptance/neodymium-library/blob/master/config/neodymium.properties) file.
+
+**Changes:**
+* Fixed some bugs in the ProxyConfiguration and added support for configuring sockets
+* Removed usage of DesiredCapabilities to get rid of unnecessary console output during test execution
+
+**Bugfixes:**
+* Fixed a NPE when using `JavaScriptUtils.waitForReady()` without configuring a waiting animation selector.
+* Fixed a NPE in NeodymiumLocalization when having an empty String as value
+
+**Updates:**
+* Allure 2.7.0
+* Selenide 4.12.3
+* JavaDoc 3.0.1
+
+**Documentation:**
+We covered some new topics in our [GitHub wiki](https://github.com/Xceptance/neodymium-library/wiki): 
+* [Neodymium Context](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context)
+* [Neodymium Configuration](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties)
+* [Using JUnit Categories for Maven execution](https://github.com/Xceptance/neodymium-library/wiki/Build-with-Maven)
+* [Visual Assert](https://github.com/Xceptance/neodymium-library/wiki/Visual-assert)
+
 ##Version 1.1.0
+
+We are pleased to announce that Neodymium has been released in version 1.1.0 :tada:
+
+## New features
+***Element highlighting***
+You can now watch your test case doing stuff. With the introduction of element highlighting you can now see which elements are currently selected by your test case. Thus you are able to debug your code line by line and see which elements are selected. Element highlighting does only apply for Selenide selectors. Both, element as well as collection highlighting is supported.
+
+To activate element highlighting you need to adjust `config/test.properties` by adding `debug.highlight = true`. Note: activating element highlighting also reduces test execution speed as the highlighting is done in an animated way which needs some time to render.
+
+***Test execution speed***
+Now you can slow down test execution for debugging purpose. By adding `debug.highlight.duration = 500` (or any other reasonable value of course) to `config/test.properties` a waiting time of 500 milliseconds is applied for every Selenide selection. Thus the execution stops for the specified amount of time and continues after this time has expired.
+
+***Insecure certificates***
+Multi-browser support was extended to accept insecure certificates when necessary. The Boolean property must be set explicitly for your browser in order accept insecure certificates.
+
+**Example:** `config/browser.properties`
+```Properties
+# .acceptInsecureCertificates:
+#     A Boolean property that decides whether the web driver accepts insecure certificate or not.
+#     The default behavior is the one of the used web driver.
+#         true:  the browser accepts insecure certificates
+#         false: the browser does not accepts insecure certificates
+browserprofile.<browser tag>.acceptInsecureCertificates = true
+```
+
+***Additional browser options***
+You can now specify additional browser arguments/options to your browser configuration. Note: Firefox uses a single dash `-` for arguments while Chrome uses a double dash `--` (`-headless` vs. `--headless`). Luckily Chrome does also support the single dash notation that's why we suggest to use always a single dash for arguments.
+Furthermore since you can not have multiple arguments attributes you need to put them into a single line. Do so by concatenate them with a semicolon, see the example below.
+```Properties
+# .arguments: Additional command line arguments for the browser to apply.
+#             As you can specify only on 'arguments' property for a browser at a time you need to chain multiple arguments.
+#             Multiple arguments are chained by semicolon (";") e.g.: `-window-position=0,0 ; -window-size=400,300`
+browserprofile.<browser tag>.arguments = -profile-directory=/path/to/profile; -headless;
+```
+
+***Maven central***
+With this release Neodymium is available in [maven central](https://repo1.maven.org/maven2/com/xceptance/neodymium-library/). So you don't need any special repository entry in your projects pom to find Neodymium.
+
+## Updates
+***Updated Selenide***
+Selenide dependency has been updated from 4.10.01 to 4.12.2
 
 ##Version 1.0.0
 
