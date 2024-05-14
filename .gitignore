@@ -1,0 +1,8 @@
+.project
+._*
+.atomignore
+.idea
+.metadata
+.tmp
+.vscode
+.directory
