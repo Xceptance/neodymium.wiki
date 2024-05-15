@@ -50,6 +50,7 @@ Sometimes it comes handy to open a HTML snippet within the current browser and p
 ```
 
 ## AllureAddons
+
 The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
 
 ### Example

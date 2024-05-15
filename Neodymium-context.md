@@ -69,6 +69,25 @@ If the current [[Site|Neodymium-configuration-properties#url-properties]] is UK 
     }
 ```
 
+### Locale
+
+To check the a locale or a list of locale against the currently configured locale, there is a method `isLocale()` in the Neodymium class, which can be used similar as `isSite()`.
+
+```Java
+    // check against one locale
+    if (Neodymium.isLocale("en_US"))
+    {
+      return true;
+    }
+
+    // check against multiple locale
+    if (Neodymium.isLocale("en_US", "de_DE", "jp_JP"))
+    {
+      return true;
+    }
+```
+
+
 ### Web site dimension 
 
 There are convenience functions that help to determine what's the current device is. Since website's are optimized for different devices categories today they might look different dependent on the device. So there is a need to distinguish the current look of the current site in order to use other or special locators for elements. Typically the browser window width will be used to determine how the web site appears.
