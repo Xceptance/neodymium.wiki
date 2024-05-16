@@ -98,7 +98,7 @@ public class MyTest
 Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
 ### Data set file location 
-Data set file should not only have the same name as the corresponding test class. It is also expected that the file is reachable under the same path as the test with only difference that the test is located in the `java` source folder and the data set file in the `resources` folder.
+Data set files should not only have the same name as the corresponding test class. It is also expected that the file is reachable under the same path as the test with only difference that the test is located in the `java` source folder and the data set file in the `resources` folder.
 
 In case it's required to place the data set file in another location, the `@Datafile` annotation can be useful. Neodymium provides the `@Datafile` annotation to override the data sets file location. By using this feature you are able to reuse the same data set for multiple test cases.
 
@@ -386,7 +386,7 @@ public void testGetClass() throws Exception
     Assert.assertEquals(null, testCompound.getNotSet());
     Assert.assertEquals(null, testCompound.getNullValue());
     Assert.assertEquals(new Double(12.34), testCompound.getNumberValue());
-    Assert.assertEquals("containing strange things like spaces and äüø", testCompound.getDescription());
+    Assert.assertEquals("containing strange things like spaces and ������", testCompound.getDescription());
     Assert.assertEquals("4111111111111111", testCompound.getCreditCard().getCardNumber());
     Assert.assertEquals("123", testCompound.getCreditCard().getCcv());
     Assert.assertEquals(10, testCompound.getCreditCard().getMonth());
@@ -412,7 +412,7 @@ public void testGetByPath() throws Exception
     Assert.assertEquals(new Double(12.34), numberValue);
 
     String description = DataUtils.get("$.description", String.class);
-    Assert.assertEquals("containing strange things like spaces and äüø", description);
+    Assert.assertEquals("containing strange things like spaces and ������", description);
 
     TestCreditCard creditCard = DataUtils.get("$.creditCard", TestCreditCard.class);
     Assert.assertEquals("4111111111111111", creditCard.getCardNumber());
