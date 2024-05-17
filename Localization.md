@@ -20,43 +20,43 @@ This would retrieve `Connexion` even if `it_IT` was set as the default locale.
 
 **NOTE**: The special language fallback e.g. `en_US` or `en_GB` to the prefix `en` can be used to prevent duplication
 
-**NOTE**: Using the YAML format helps us structuring the localization file in an easy manner. Nevertheless, some YAML features may introduce pitfalls. The YAML spec defines an auto-conversion for keys and values. We expect the keys to always be of type `String`, so make sure to quote keys that would otherwise be converted to booleans or numbers. Please see the example below for guidance, e.g. the translation of `Yes` or `911`.
+**NOTE**: Using the YAML format helps us structuring the localization file in an easy manner. Nevertheless, some YAML features may introduce pitfalls. The YAML spec defines an auto-conversion for keys and values. We expect the keys to always be of type `String`, so make sure to quote keys that would otherwise be converted to booleans or numbers. Using quotes also allows to use YAML special characters in values name. Please see the example below for guidance:
 
 ```YAML
 default:
     usermenu:
-        login: Login
-        logout: Logout
+        login: "Login"
+        logout: "Logout"
     countryselector:
         text: NONE # This is not on US and that is right now our default
     general:
-        "Yes": "Yes"
-        "911": 911
+        Yes: "Yes"
+        phone911: "911"
 
 # Great Britian
 en_GB:
     countryselector:
-        text: English (United Kingdom)
+        text: "English (United Kingdom)"
 
 # Italy
 it_IT:
     usermenu:
-        login: Accedi
-        logout: Esci
+        login: "Accedi"
+        logout: "Esci"
     countryselector:
-        text: italiano (Italia)
+        text: "italiano (Italia)"
     general:
-        "Yes": sì
-        "911": 112
+        Yes: "sì"
+        phone911: "112"
 
 # France
 fr_FR:
     usermenu:
-        login: Connexion
-        logout: Déconnexion
+        login: "Connexion"
+        logout: "Déconnexion"
     countryselector:
-        text: français (France)
+        text: "français (France)"
     general:
-        "Yes": Oui
-        "911": 112
+        Yes: "Oui"
+        phone911: "112"
 ```
