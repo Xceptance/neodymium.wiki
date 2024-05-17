@@ -7,7 +7,7 @@ We support the following file formats:
 * JSON
 * Properties
 
-> **NOTE**: This is also the order in which data set files and package test data files are searched
+> **NOTE**: This is also the order in which data set files and package test data files are searched. In case you have multiple data set files with the same name but different extensions, only the file which extension has higher priority in the list above will be taken in count. E.g. if you have `FooTest.csv` and `FooTest.json`, the test automation will only read data sets from the `FooTest.csv`.
 
 Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the possibility to override it at the same time. 
 
@@ -98,7 +98,9 @@ public class MyTest
 Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
 ### Data set file location 
-Neodymium provides the `@Datafile` annotation to override the data sets file location. Usually, this file is expected to be named as the test case and to be located in the same package in the resource folder. By using this feature you are able to reuse the same data set for multiple test cases.
+Data set files should not only have the same name as the corresponding test class. It is also expected that the file is reachable under the same path as the test with only difference that the test is located in the `java` source folder and the data set file in the `resources` folder.
+
+In case it's required to place the data set file in another location, the `@Datafile` annotation can be useful. Neodymium provides the `@Datafile` annotation to override the data sets file location. By using this feature you are able to reuse the same data set for multiple test cases.
 
 The file referred to by this annotation needs to reside within the resource path. You need to provide the full path to the file relative to the resource folder, including the file extension.
 
@@ -116,6 +118,8 @@ public class CanReadDataSetJsonAgain
 
 ### Package test data
 Package test data is almost the same as data sets except that it doesn't lead to multiple method execution. It is also a key value store that you can access from all the classes in a package and its sub packages. Package test data are defined in a file named e.g. `package_testdata.csv` (ending depends on chosen content format). One of the goodies of package test data is that the containing data will be inherited. For example: you define package test data in package `com.mycompany` and you can also use them from classes in sub packages like `com.mycompany.tests` and you can override these values by redefine a new value in a sub package test data file. 
+
+It's possible to change the package testdata's zone of validity by moving in deeper in the structure. Moving the file deeper in structure (e.g, from `checkout.guest` to `checkout.guest.shipping`) will decrease the zone of validity. In contrast to this, when the file is moved higher in structure (e.g, from `checkout.guest.shipping` to `checkout.guest`), the validity zone will be increased.
 
 ## How to use test data
 Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from your test case you can use [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java]] class or you can access the underlying hash map directly by using `Neodymium.dataValue("<key>")` from the [[Neodymium|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java]] context class.
@@ -382,7 +386,7 @@ public void testGetClass() throws Exception
     Assert.assertEquals(null, testCompound.getNotSet());
     Assert.assertEquals(null, testCompound.getNullValue());
     Assert.assertEquals(new Double(12.34), testCompound.getNumberValue());
-    Assert.assertEquals("containing strange things like spaces and äüø", testCompound.getDescription());
+    Assert.assertEquals("containing strange things like spaces and ������", testCompound.getDescription());
     Assert.assertEquals("4111111111111111", testCompound.getCreditCard().getCardNumber());
     Assert.assertEquals("123", testCompound.getCreditCard().getCcv());
     Assert.assertEquals(10, testCompound.getCreditCard().getMonth());
@@ -408,7 +412,7 @@ public void testGetByPath() throws Exception
     Assert.assertEquals(new Double(12.34), numberValue);
 
     String description = DataUtils.get("$.description", String.class);
-    Assert.assertEquals("containing strange things like spaces and äüø", description);
+    Assert.assertEquals("containing strange things like spaces and ������", description);
 
     TestCreditCard creditCard = DataUtils.get("$.creditCard", TestCreditCard.class);
     Assert.assertEquals("4111111111111111", creditCard.getCardNumber());
