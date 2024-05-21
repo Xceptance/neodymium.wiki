@@ -4,7 +4,7 @@ We are thrilled to announce the release of Neodymium 5. It's a big milestone tha
 
 ## 1. General changes in POM
 
-If you took our [neodymium-template](https://github.com/Xceptance/neodymium-template) project as basis you need to change your properties to the following:
+If you took our [neodymium-template](https://github.com/Xceptance/neodymium-template) project as basis you need to change the properties in your `pom.xml` to the following:
 
 ```
   <properties>
@@ -21,7 +21,7 @@ If you took our [neodymium-template](https://github.com/Xceptance/neodymium-temp
 In case you have your own project structure, here are some instructions for what you need to do:
 
 1. Update Neodymium dependency version to 5.0.0
-2. Update Maven Compiler version to 17 as Neodymium uses Java 17
+2. Update Maven Compiler version to 17 as Neodymium now requires Java 17
 3. Update Maven Surefire Plugin version above 3.0.0-M5 (recommended 3.2.5 version as the latest version by the time of release)
 4. Update Aspectj Weaver to the verion above 1.9.19 (recommended 1.9.21 version)
 5. Update Allure version to 2.12.0 version 
@@ -41,13 +41,13 @@ In case you have your own project structure, here are some instructions for what
 
 ## 2. Changes in Selenide assertions
 
-In the newest Selenide version there are contained the following changes that may have impact on your project:
+The now used Selenide version contains the following changes that may have impact on your project:
 
 * The `waitUntil` and `waitWhile` methods were replaced with extended `should`/`shouldNot`/`shouldBe`/`shouldHave`/etc. methods, which now accept different implicit waiting time in form of `java.time.Duration` object. This means that e.g. your `waitUntil(visible, 9000)` has to be replaced with `shouldBe(visible, Duration.ofMilis(9000))`
 
 * The `shouldHaveSize` method for collection was removed as it can be replaced with more general `shouldHave` method (`shouldHave(size(n))`)
 
-* The `getSelectedText()` method is renamed to `getSelectedOptionText`
+* The `getSelectedText()` method is renamed to `getSelectedOptionText()`
 
 ## 3. Changes required if you want to stay with JUnit 4 but with Neodymium 5
 
@@ -57,7 +57,7 @@ Nevertheless it's still required to introduce some changes in project even in th
 
 ### 3.1 Changes in POM
 
-Include JUnit4 vintage engine as dependency for Maven Surefire Plugin (if you use neodymium-template as basis, it would be right after the Aspectjs dependency)
+Include JUnit4 vintage engine as dependency for Maven Surefire Plugin into the `pom.xml` (if you use neodymium-template as basis, it would be right after the Aspectjs dependency)
 
 ```
       <plugin>
@@ -118,7 +118,7 @@ Please be aware of these changes and update your imports to make your project co
 
 If you decided to go for JUnit5, you are definitely on the right way to make your tests modern and powerful. The JUnit5 is no more just a framework to execute tests, as with introduced `Extendtion`s it's now much easier to customize the test execution to exact needs of your project. Our aim was also to make your customizations compatible with the Neodymium sugar. Here are things you need to know to be able to use Neodymium with JUnit5 in your project and to customize the execution process if needed:
 
-* JUnit5 went more method-level and introduced a lot of new annotations for the test methods. Apart from `@Test` there are now `@TestTemplate`, `@ParameterizedTest`, `@RepeatedTest`, etc. We followed the trend and introduced the `@NeodymiumTest` annotation for the tests that should be driven by Neodymium. So, in contrast to the Neodymium with JUnit4, where you had to annotate the whole test class with `@RunWith(NeodymiumRunner.class)` to mark that the tests should be executed with Neodymium, it's now enough to simply annotate a single method that is supposed to be a Neodymium test with `@NeodymiumTest` annotation. This makes you more flexible and enables to have both Neodymium and other "plain" JUnit tests in the same class. 
+* JUnit5 went more method-level and introduced a lot of new annotations for the test methods. Apart from `@Test` there are now `@TestTemplate`, `@ParameterizedTest`, `@RepeatedTest`, etc. We followed the trend and introduced the `@NeodymiumTest` annotation for all tests that should be driven by Neodymium. So, in contrast to the Neodymium with JUnit4, where you had to annotate the whole test class with `@RunWith(NeodymiumRunner.class)` to mark that the tests should be executed with Neodymium, it's now enough to simply annotate a single method that is supposed to be a Neodymium test with `@NeodymiumTest` annotation. This makes you more flexible and enables to have both Neodymium and other "plain" JUnit tests in the same class. 
 
 * JUnit5 got rid of all `Rule`s, which are now replaced with `@ExtendWith` and `Extension`. If you want to use one, just annotate the method or class (depending on Extension) and it will be combined with Neodymium sugar as far as possible. For example, if you want your test to use soft assertions, you need to annotate the class where it's located with `@ExtendWith(SoftAssertsExtension.class)` and turn the soft mode on, when it's needed (with `Configuration.assertionMode = AssertionMode.SOFT;`, the same as in JUnit4)
 
