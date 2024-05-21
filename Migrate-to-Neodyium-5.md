@@ -114,6 +114,28 @@ As Neodymium 5 now supports both JUnit4 and JUnit5 but the offered sugar is mutu
 
 Please be aware of these changes and update your imports to make your project compile properly. This step is also required if you want to switch to JUnit 5
 
+### 3.3 Example test with JUnit4
+
+```
+import org.junit.jupiter.api.Test;
+import org.junit.runner.RunWith;
+
+import com.xceptance.neodymium.common.browser.Browser;
+import com.xceptance.neodymium.junit4.NeodymiumRunner;
+
+@RunWith(NeodymiumRunner.class)
+@Browser("Chrome_1400x1000")
+public class HomePageTest
+{
+    @Test
+    public void testWithJunit4AndNeo5()
+    {
+        // put your test code here
+    }
+}
+
+```
+
 ## 4. Steps to update to JUnit5
 
 If you decided to go for JUnit5, you are definitely on the right way to make your tests modern and powerful. The JUnit5 is no more just a framework to execute tests, as with introduced `Extendtion`s it's now much easier to customize the test execution to exact needs of your project. Our aim was also to make your customizations compatible with the Neodymium sugar. Here are things you need to know to be able to use Neodymium with JUnit5 in your project and to customize the execution process if needed:
@@ -128,3 +150,21 @@ If you decided to go for JUnit5, you are definitely on the right way to make you
    * `@BeforeClass` with `@BeforeAll`
    * `@AfterClass` with `@AfterAll`
    * `@Ignore` with `@Disabled` 
+   
+### 4.1 Example test with JUnit5
+
+```
+import com.xceptance.neodymium.common.browser.Browser;
+import com.xceptance.neodymium.junit5.NeodymiumTest;
+
+@Browser("Chrome_1400x1000")
+public class HomePageTest
+{
+    @NeodymiumTest
+    public void testWithJunit5AndNeo5()
+    {
+        // put your test code here
+    }
+}
+
+```
