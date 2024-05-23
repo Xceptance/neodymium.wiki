@@ -4,7 +4,7 @@
 
   - see link *<u>(add link to docu here)</u>* for changes compared to JUnit4
 
-- Feature: Browser preferences set in global configuration: 
+- Feature: Browser preferences set in global configuration: (#192)
 
   - Only for Chrome & Firefox. You can safe different preferences for different test configurations in your global Neodymium files
 
@@ -28,11 +28,13 @@
 
 - Improvement: Configure standard download folder
 
+  - Only for Chrome & Firefox
+  
 - Improvement: Filter test Execution: 
 
   - Now it is posssible to use regex for class name, method name and data set id to filter testcase execution
 
-- Improvement: Locale Check: checks for given locale matching a given list
+- Improvement: Locale Check: checks for given locale matching a given list similar to Neodymium.isSite(String... sites)
 
   
 
