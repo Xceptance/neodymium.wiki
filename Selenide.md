@@ -14,7 +14,7 @@ All changes and new introduced features are found [[here|https://selenide.org/20
 
 **Remark**:
 
-To use Selenide Network Mock please set SelenideProxy = true in Neodymium properties.
+To use the Selenide Network Mock please set `neodymium.selenideProxy = true` in `config/neodymium.properties`.
 
 
 
