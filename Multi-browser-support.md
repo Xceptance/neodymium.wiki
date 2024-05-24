@@ -90,10 +90,15 @@ For Chrome and Firefox it's possible to configure a list of preferences stored i
 
 A list of all preferences for Chrome can be found [here](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/common/pref_names.h).
 
-For Firefox check `about:config` in your actual Firefox browser.
+For Firefox check `about:config` in your actual Firefox browser. Please be aware that different browsers use different preference keys.
 
-#### Example
+Also please keep in mind that the download folder can be set via properties directly, but also via preferences. If both are set, the `browserprofile.<browserprofile>.downloadDirectory` property is used.
+
+#### Examples
 ```properties
-# Multiple preferences are chained by semicolon (";") e.g.: 
-`homepage=https://www.xceptance.com ; geolocation.enabled=true ; renderer.memory_cache.size=120000`
+# Multiple preferences are chained by semicolon (";").
+browserprofile.Chrome.preferences = browser.show_home_button=true ; homepage=https://www.xceptance.com ; homepage_is_newtabpage=false;
+
+browserprofile.Firefox.preferences = browser.startup.homepage=https://www.xceptance.com ; geo.enabled=true
+
 ```
