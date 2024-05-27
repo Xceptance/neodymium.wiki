@@ -1,6 +1,6 @@
 ##Version 5.0
 
-- Feature: Support JUnit5: 
+- Feature: Support JUnit5:
 
   - see link *<u>(add link to docu here)</u>* for changes compared to JUnit4
 
@@ -8,45 +8,45 @@
 
   - Only for Chrome & Firefox. You can safe different preferences for different test configurations in your global Neodymium files
 
-  
 
-- Update: Snakeyaml 2.0 : 
+
+- Update: Snakeyaml 2.0 :
 
   - Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
 
 - Update: Selenium 4/Selenide 7
 
-  
 
-- Improvement: @WIP- Annotation: 
+
+- Improvement: @WIP- Annotation:
 
   - You are able to run a single test, a nice way while implementing new stuff
 
-- Improvement: Timing settings in long-format: 
+- Improvement: Timing settings in long-format:
 
-  - Because it is common standard 
+  - Because it is common standard
 
 - Improvement: Configure standard download folder
 
   - Only for Chrome & Firefox
-  
-- Improvement: Filter test Execution: 
+
+- Improvement: Filter test Execution:
 
   - Now it is posssible to use regex for class name, method name and data set id to filter testcase execution
 
-- Improvement: Locale Check: checks for given locale matching a given list 
+- Improvement: Locale Check: checks for given locale matching a given list
 
   - similar to Neodymium.isSite(String... sites)
-  
-- Improvement: DataSet annotation 
 
-  - 
+- Improvement: DataSet annotation
+
+  -
 
 
 
-  
 
-- Deprecated: Opera and PhantomJS driver no longer supported: 
+
+- Deprecated: Opera and PhantomJS driver no longer supported:
 
   - removed due to Selenium 4 update, which no longer supports these driver
 
@@ -105,7 +105,7 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
   * Option one within the test case:
   ```Java
     @CucumberOptions(
-      features = "src/test/java/template/cucumber/features", glue = “template", 
+      features = "src/test/java/template/cucumber/features", glue = “template",
       plugin = {“io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm”}
     )
     public class RunAllFeaturesTest
@@ -128,22 +128,22 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
 * Add How to Run Neodymium wiki page - #140 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Basic-Setup-and-Run)
 * Consolidate JavaDoc - #107 (ongoing)
 * Document test execution order - #134  [documentation](https://github.com/Xceptance/neodymium-library/wiki/JUnit)
-* Fix displaying of ignore reasons for test methods in allure report - #145 
-* Improve SelenideAddons.wrapAssertionError - #142 
-* Remove support for ftp proxy - #144 
+* Fix displaying of ignore reasons for test methods in allure report - #145
+* Improve SelenideAddons.wrapAssertionError - #142
+* Remove support for ftp proxy - #144
 * Stabilize the SelenideAddonsTest - #143
 
 **Deprecated:**
-* Deprecate SelenideAddons.matchAttribute - #146: 
-  * Please switch to `com.codeborne.selenide.Condition.attributeMatching`. 
+* Deprecate SelenideAddons.matchAttribute - #146:
+  * Please switch to `com.codeborne.selenide.Condition.attributeMatching`.
   * **Note:** You need to adapt your regex. You could add `.*` at the beginning and the end to match the current behavior (contains the given regex) or define it more precisely according to your test case.
 
 **Updates:**
 * Allure Report dependencies 2.13.6 - #138   
 * Cucumber dependencies 6.8.1 - #138  
-* JUnit 4.13.1 - #138 
-* Selenide 5.15.1 - #138 
-* Snake YAML 1.27 - #138 
+* JUnit 4.13.1 - #138
+* Selenide 5.15.1 - #138
+* Snake YAML 1.27 - #138
 
 ##Version 4.0.0
 
@@ -152,7 +152,7 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
 This time we added some new features for test executions, updated our dependencies, fixed some bugs and last but not least raised the JRE to 11.
 
 # Required Adoption
-* Make sure your execution environment provides Java 11 
+* Make sure your execution environment provides Java 11
 * Update the Java version of your test project to 11 instead of 1.8 **edited**
 * Update the aspectjweaver version to 1.9.6 to prevent issues with Java11 **edited**
 * If you manipulated the `WebDriverCache` or accessed the current `WebDriver` you may need to adapt your code to the newest API.
@@ -165,21 +165,21 @@ This time we added some new features for test executions, updated our dependenci
 * Added the possibility to configure the maximal number of reuses for the WebDriver - #124 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#Configuring-the-max-reuse-setting)
 
 **Improvement and Bugfixes:**
-* Improved and fixed tests for Neodymium itself: #121, #125, #128, #132 
-* Removed explicit Google Guava dependency - #131 
+* Improved and fixed tests for Neodymium itself: #121, #125, #128, #132
+* Removed explicit Google Guava dependency - #131
 * Removed a bug that occurred while clearing the WebDriverCache when more than one Browser was used - #124  
 
 **Updates:**
-* JRE to 11 - #135 
+* JRE to 11 - #135
 * Allure Report dependencies 2.13.5 - #119   
-* Apache Commons Lang 3.11 - #119 
-* Apache Commons Text 1.9.0 - #119 
+* Apache Commons Lang 3.11 - #119
+* Apache Commons Text 1.9.0 - #119
 * Apache Log4j dependencies 2.13.3 - #119  
 * BrowserUpProxy Core 2.1.1 - #119  
 * BrowserUpProxy MITM 2.1.1 - #119  
 * Cucumber dependencies 5.7.0 - #119  
-* OWNER 1.0.12 - #119 
-* Selenide 5.14.2 - #119 
+* OWNER 1.0.12 - #119
+* Selenide 5.14.2 - #119
 
 ##Version 3.6.0
 
@@ -198,14 +198,14 @@ Added some missing features and updated dependencies. :sparkles:
 
 **Updates:**
 * Allure Report dependencies 2.13.2 - #114  
-* Apache Maven Javadoc Plugin 3.2.0 - #106 
-* Apache Commons CSV 1.8.0 - #114 
-* Apache Commons Lang 3.10 - #114 
+* Apache Maven Javadoc Plugin 3.2.0 - #106
+* Apache Commons CSV 1.8.0 - #114
+* Apache Commons Lang 3.10 - #114
 * Apache Log4j dependencies 2.13.0 - #114  
-* Cucumber dependencies 5.6.0 - #114 
-* Google Guava 28.2-jre - #114 
-* Selenide 5.10.0 - #114 
-* SnakeYAML 1.26 - #114 
+* Cucumber dependencies 5.6.0 - #114
+* Google Guava 28.2-jre - #114
+* Selenide 5.10.0 - #114
+* SnakeYAML 1.26 - #114
 
 ##Version 3.5.0
 
@@ -218,21 +218,21 @@ Added some missing features and updated dependencies. :sparkles:
 * Added isSite function to Neodymium class - #108 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#site)
 
 **Improvement:**
-* DebugUtilsTest is flaky (fixed issue in Neodymium library test suite) - #102 
+* DebugUtilsTest is flaky (fixed issue in Neodymium library test suite) - #102
 
 **Bugfixes:**
 * Retry a whole chain after a StaleElementReferenceException occurs (fixed and documented the already available variant) - #105
 
 **Updates:**
 * Allure Report dependencies 2.13.1 - #106  
-* Apache Commons Text 1.8.0 - #106 
+* Apache Commons Text 1.8.0 - #106
 * Apache Log4j dependencies 2.13.0 - #106  
-* Apache Maven Compiler Plugin 3.8.1 - #106 
-* Apache Maven Javadoc Plugin 3.1.1 - #106 
+* Apache Maven Compiler Plugin 3.8.1 - #106
+* Apache Maven Javadoc Plugin 3.1.1 - #106
 * Apache Maven Source Plugin 3.2.1 - #106
-* Cucumber dependencies 4.8.0 - #106 
-* Maven Surefire Plugin 22.2.2 - #106 
-* Selenide 5.6.0 - #106 
+* Cucumber dependencies 4.8.0 - #106
+* Maven Surefire Plugin 22.2.2 - #106
+* Selenide 5.6.0 - #106
 
 ##Version 3.4.0
 
@@ -249,27 +249,27 @@ Sugar for test environments, WebDriver orchestration and data set usage :icecrea
 * Added a method to prevent the reuse of a WebDriver - #100 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#teardown)
 
 **Improvement:**
-* Added a default message to AssertionErrors without a message in order to prevent being misled by the stacktrace for SelenideAddons.wrapAssertionError() - #99 
+* Added a default message to AssertionErrors without a message in order to prevent being misled by the stacktrace for SelenideAddons.wrapAssertionError() - #99
 
 **Bugfixes:**
-* Removed misleading timeout in SelenideAddons.wrapAssertionError() - #101 
+* Removed misleading timeout in SelenideAddons.wrapAssertionError() - #101
 
 **Updates:**
-* Apache commons-csv 1.7 - #98 
-* Apache commons-text 1.7 - #98 
-* Apache Log4j 2.12.1 - #98 
-* Cucumber 4.7.2 - #98 
-* Google Guava 28.1-jre - #98 
-* Selenide 5.2.8 - #98 
-* SLF4J API 1.7.28 - #98 
-* SnakeYAML 1.25 - #98 
+* Apache commons-csv 1.7 - #98
+* Apache commons-text 1.7 - #98
+* Apache Log4j 2.12.1 - #98
+* Cucumber 4.7.2 - #98
+* Google Guava 28.1-jre - #98
+* Selenide 5.2.8 - #98
+* SLF4J API 1.7.28 - #98
+* SnakeYAML 1.25 - #98
 
 ##Version 3.3.1
 
-The release fixes a bug introduced in Neodymium v3.3.0. :bug: 
+The release fixes a bug introduced in Neodymium v3.3.0. :bug:
 
 **Bugfixes:**
-* Fixed a bug in DataUtils.get that resulted in a JsonSyntaxException when parsing strings containing spaces - #93 
+* Fixed a bug in DataUtils.get that resulted in a JsonSyntaxException when parsing strings containing spaces - #93
 
 ##Version 3.3.0
 
@@ -288,22 +288,22 @@ Furthermore, we moved the CucumberPico and the Log4j2 dependencies into Neodymiu
 
 **Updates:**
 * Selenide 5.2.3 - #88  
-* Allure 2.12.1 - #88 
+* Allure 2.12.1 - #88
 * Cucumber 4.3.1 - #88  
 * and some more - #88  
 
 ##Version 3.2.0
 
-This release improves the support for third party SeleniumGrid vendors such as TestingBot and SauceLabs. 🤖 
+This release improves the support for third party SeleniumGrid vendors such as TestingBot and SauceLabs. 🤖
 
 **Features:**
-* Support for TestingBot - #77 
-* An easier possibility to tear down the current WebDriver - #78 
+* Support for TestingBot - #77
+* An easier possibility to tear down the current WebDriver - #78
 
 **Bugfixes:**
-* Prevent infinite authentication loop within environment proxy - #82 
+* Prevent infinite authentication loop within environment proxy - #82
 * Enable Chrome mobile device emulation for third party SeleniumGrid vendors - #77
-  
+
 
 **Updates:**
 * Selenide 5.2.2 - #81  
@@ -315,30 +315,30 @@ This release improves the support for third party SeleniumGrid vendors such as T
 This release contains a lot of updates for the used dependencies. We also updated the dependencies for our example and template projects on GitHub, so please review them to find out what could be updated in your test project in order to use the latest and greatest :wink:
 
 **Features:**
-* Build support in Java 11 environments - #73 
-* Configure Selenide configuration for fastSetValue and clickViaJs in Neodymium's configuration #67 
-* Improve Appium (mobile) support - #71 
-* Retrieve a localization for a given locale - #65 
-* Possibility to reach your test environment (e.g. SauceLabs) via a special Proxy - #70 
+* Build support in Java 11 environments - #73
+* Configure Selenide configuration for fastSetValue and clickViaJs in Neodymium's configuration #67
+* Improve Appium (mobile) support - #71
+* Retrieve a localization for a given locale - #65
+* Possibility to reach your test environment (e.g. SauceLabs) via a special Proxy - #70
 
 **Bugfixes:**
-* Configuration/Overwriting neodymium.properties (reversed override order) - #74 
-* After step visible in Allure report - #17 
-* YAML reserved keyword auto conversion causes an error in localization initialization - #68 
-* `SelenideAddons.wrapAssertionError` did not attach screenshots and page source to the Allure report - #69 
+* Configuration/Overwriting neodymium.properties (reversed override order) - #74
+* After step visible in Allure report - #17
+* YAML reserved keyword auto conversion causes an error in localization initialization - #68
+* `SelenideAddons.wrapAssertionError` did not attach screenshots and page source to the Allure report - #69
 
 **Updates:**
-* Selenide 5.1.0 - #70 
+* Selenide 5.1.0 - #70
 * Allure 2.10.0 - #75
-* Cucumber 4.2.3 - #48 
-* and nearly every other - #75 
+* Cucumber 4.2.3 - #48
+* and nearly every other - #75
 
 ##Version 3.0.0
 
-The major train is running again. 🚂woop... Woop... WOOP... 🎉 
+The major train is running again. 🚂woop... Woop... WOOP... 🎉
 
 We improved and adjusted our ways to configure Neodymium again. Unfortunately those changes could require some changes. Make sure to implement the following:
-* WebDriver configuration: Maybe you configured the path to the WebDriver executable or turned on the "keep browser open on failure" feature. All properties starting with `neodymium.webDriver` must be moved from `browser.properties` into `neodymium.properties`. 
+* WebDriver configuration: Maybe you configured the path to the WebDriver executable or turned on the "keep browser open on failure" feature. All properties starting with `neodymium.webDriver` must be moved from `browser.properties` into `neodymium.properties`.
 * ProxyConfiguration: Needs to be moved for `proxy.properties` into `neodymium.properties`
 * Add the line `dev-*.properties` to your `.gitignore` file in order to prevent the development properties files to be committed and pushed by accident
 * The collectionsTimeout configuration was removed since it not supported by Selenide anymore. (BTW: This is now also covered by the standard timeout setting)
@@ -377,7 +377,7 @@ We improved and adjusted our ways to configure Neodymium again. Unfortunately th
 * Wrap jUnit assertion errors via `SelenideAddons.wrapAssertionError`
 
 **Bugfixes:**
-* Allure reports generated in Java project will contain screenshots and page sources again 
+* Allure reports generated in Java project will contain screenshots and page sources again
 
 ##Version 2.0.0
 
@@ -390,8 +390,8 @@ So make sure to adjust the following items when you upgrade:
   * e.g. `Driver` to `WebDriverUtils`
 * Refactoring of the `Context.class`
   * Renamed to Neodymium
-  * Static functions to access all fields and API functions e.g.: 
-    * `Neodymium.configuration()` to access the NeodymiumConfiguration 
+  * Static functions to access all fields and API functions e.g.:
+    * `Neodymium.configuration()` to access the NeodymiumConfiguration
     * `Neodymium.localization("<localizationKey>")` to get the current translation for the `<localizationKey>`
     * `Neodymium.dataValue("<dataKey>")` to get value for the `<dataKey>` out of the current data set
 * Renaming of our current main properties file from `test.properties` to `neodymium.properties`
@@ -411,7 +411,7 @@ So make sure to adjust the following items when you upgrade:
 * JavaDoc 3.0.1
 
 **Documentation:**
-We covered some new topics in our [GitHub wiki](https://github.com/Xceptance/neodymium-library/wiki): 
+We covered some new topics in our [GitHub wiki](https://github.com/Xceptance/neodymium-library/wiki):
 * [Neodymium Context](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context)
 * [Neodymium Configuration](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties)
 * [Using JUnit Categories for Maven execution](https://github.com/Xceptance/neodymium-library/wiki/Build-with-Maven)
