@@ -34,7 +34,15 @@
 
   - Now it is posssible to use regex for class name, method name and data set id to filter testcase execution
 
-- Improvement: Locale Check: checks for given locale matching a given list similar to Neodymium.isSite(String... sites)
+- Improvement: Locale Check: checks for given locale matching a given list 
+
+  - similar to Neodymium.isSite(String... sites)
+  
+- Improvement: DataSet annotation 
+
+  - 
+
+
 
   
 
