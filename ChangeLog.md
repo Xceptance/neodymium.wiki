@@ -7,6 +7,10 @@
 - Feature: Browser preferences set in global configuration: (#192)
 
   - Only for Chrome & Firefox. You can safe different preferences for different test configurations in your global Neodymium files
+  
+- Feature: Testrecording supported
+	
+  - saved as video or gif,   
 
 
 
@@ -30,25 +34,35 @@
 
   - Only for Chrome & Firefox
 
-- Improvement: Filter test Execution:
+- Improvement: Filter test execution:
 
-  - Now it is posssible to use regex for class name, method name and data set id to filter testcase execution
+  - Now it is possible to use regex for class name, method name and data set id to filter testcase execution
 
-- Improvement: Locale Check: checks for given locale matching a given list
+- Improvement: Locale Check 
 
-  - similar to Neodymium.isSite(String... sites)
+  - checks for given locale matching a given list similar to Neodymium.isSite(String... sites)
 
-- Improvement: DataSet annotation
+- Improvement: RandomDataSet annotation
 
-  -
+  - Allows to run tests with certain amount of random data sets, given from defined test data list
+  
+- Improvement: DataItem annotation  
 
+  - Used to instantiate object with values stemming from test data
 
+- Improvement: Waiting functions optionalWaitUntilCondition & optionalWaitWhileCondition
+
+  - Waits until an optional element matches a condition and returns false if the element does not match the given condition or cannot be found in given time.
+  
+- Improvement : Catching StaleElementReferenceException for SelenideAddons.$safe
 
 
 
 - Deprecated: Opera and PhantomJS driver no longer supported:
 
   - removed due to Selenium 4 update, which no longer supports these driver
+  
+- Deprecated: Removed visual assertions
 
 
 ##Version 4.1.5
