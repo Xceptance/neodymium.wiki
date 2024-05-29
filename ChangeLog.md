@@ -4,9 +4,9 @@
 
   - see link *<u>(add link to docu here)</u>* for changes compared to JUnit4
 
-- Feature: Browser preferences set in global configuration: (#192)
+- Feature: Browser preferences can be configured via properties: (#192)
 
-  - Only for Chrome & Firefox. You can safe different preferences for different test configurations in your global Neodymium files
+  - Global browser settings like the home page, alerts permission, default folders, etc. can now be set in the properties files of the Neodymium browser properties using the keyword .preferences (Currently, these preferences are only supported by Chrome and Firefox.)
   
 - Feature: Testrecording supported
 	
