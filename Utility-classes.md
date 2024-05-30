@@ -30,6 +30,7 @@ The amount of retries and the time to wait between the movements can be set by t
 ```
 If needed the user can add more special functions based on the basic function.
 The code example shows a horizontal movement until a given text.
+
 ```java
   private void leftHorizontalDragAndDropUntilText((SelenideElement) elementToMove, (SelenideElement) elementToCheck, (int) horizontalMovement, (String) sliderValueAttributeName, (String) moveUntil) 
   {
@@ -37,6 +38,7 @@ The code example shows a horizontal movement until a given text.
   }
 ```
 If there is no possible condition to validate the interaction or it is no needed for some reasons you can use the following function. E.g. unlocking something with a simple slide interaction.
+
 ```java
   SelenideAddons.dragAndDrop((SelenideElement) elementToMove, (int) horizontalMovement, (int) verticalMovement);
 ```
@@ -44,9 +46,32 @@ If there is no possible condition to validate the interaction or it is no needed
 
 ### Example 4
 Sometimes it comes handy to open a HTML snippet within the current browser and perform interactions or validations upon it e.g. if you validate emails.
+
 ```java
   String htmlSnippet = "<div dir=\"auto\">Hi<div dir=\"auto\"><br></div><div dir=\"auto\">How are you?)</div><div dir=\"auto\"><br></div><div dir=\"auto\">Bye</div></div>";
   SelenideAddons.openHtmlContentWithCurrentWebDriver(htmlSnippet);
+```
+
+### Example 5 - optionalWaitConditions
+Sometimes it is necessary to wait for an optional element matching a condition. 
+These functions will return false if the element does not match the given condition or can not be found in the given time.
+
+#### optionalWaitUntilCondition
+Waits until an optional element matches a condition. 
+
+```
+java
+  // wait until the optional condition matches
+            boolean var = SelenideAddons.optionalWaitUntilCondition($(<sselector>), <condition>, CUSTOM_MAX_WAITING_TIME);
+```
+ 
+#### optionalWaitWhileCondition
+Waits while an optional element matches a condition. 
+
+```
+java
+ // wait until the optional condition does not match 
+            boolean var = SelenideAddons.optionalWaitWhileCondition($(<selector>), <condition>);
 ```
 
 ## AllureAddons
