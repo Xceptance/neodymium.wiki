@@ -49,13 +49,22 @@ The now used Selenide version contains the following changes that may have impac
 
 * The `getSelectedText()` method is renamed to `getSelectedOptionText()`
 
-## 3. Changes required if you want to stay with JUnit 4 but with Neodymium 5
+## 3. Changes that might be required for your CI/CD (esp. Jenkins)
+
+Newer Allure version that is now used in Neodymium is incompatible with Allure Commandline Tools versions below 27th. Therefore, if you use the Allure Commandline tool to generate Allure Report, you will need to update it to be able to generate the report. 
+
+If you use Allure Report plugin in Jenkins to generate and store the report after the test run, please mind that the plugin uses the commandline tool to produce the report. It's not only required to update the plugin version but you also need to increase the commandline version in tools, like on the image below:
+
+![Allure Commandline tools configuration in Jenkins](images/allure-commandline-installations-jenkins.png)
+
+
+## 4. Changes required if you want to stay with JUnit 4 but with Neodymium 5
 
 Although JUnit5 introduced a lot of useful features, we don't want to force you using it in your project. The reasons for staying with JUnit4 may be different, from being compatible with other dependencies to just going old school ;)
 
 Nevertheless it's still required to introduce some changes in project even in this case.
 
-### 3.1 Changes in POM
+### 4.1 Changes in POM
 
 Include JUnit4 vintage engine as dependency for Maven Surefire Plugin into the `pom.xml` (if you use neodymium-template as basis, it would be right after the Aspectjs dependency)
 
@@ -101,7 +110,7 @@ Include JUnit4 vintage engine as dependency for Maven Surefire Plugin into the `
       </plugin>
 ```
 
-### 3.2 Changes in imports
+### 4.2 Changes in imports
 
 As Neodymium 5 now supports both JUnit4 and JUnit5 but the offered sugar is mutual for both implementations, a lot of classes were moved to different packages:
 
@@ -114,7 +123,7 @@ As Neodymium 5 now supports both JUnit4 and JUnit5 but the offered sugar is mutu
 
 Please be aware of these changes and update your imports to make your project compile properly. This step is also required if you want to switch to JUnit 5
 
-### 3.3 Example test with JUnit4
+### 4.3 Example test with JUnit4
 
 ```
 import org.junit.jupiter.api.Test;
@@ -136,7 +145,7 @@ public class HomePageTest
 
 ```
 
-## 4. Steps to update to JUnit5
+## 5. Steps to update to JUnit5
 
 If you decided to go for JUnit5, you are definitely on the right way to make your tests modern and powerful. The JUnit5 is no more just a framework to execute tests, as with introduced `Extendtion`s it's now much easier to customize the test execution to exact needs of your project. Our aim was also to make your customizations compatible with the Neodymium sugar. Here are things you need to know to be able to use Neodymium with JUnit5 in your project and to customize the execution process if needed:
 
@@ -151,7 +160,7 @@ If you decided to go for JUnit5, you are definitely on the right way to make you
    * `@AfterClass` with `@AfterAll`
    * `@Ignore` with `@Disabled` 
    
-### 4.1 Example test with JUnit5
+### 5.1 Example test with JUnit5
 
 ```
 import com.xceptance.neodymium.common.browser.Browser;
