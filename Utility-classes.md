@@ -57,20 +57,20 @@ Sometimes it is necessary to wait for an optional element matching a condition.
 These functions will return false if the element does not match the given condition or can not be found in the given time.
 
 #### optionalWaitUntilCondition
-Waits until an optional element matches a condition. 
+Waits until an optional element matches a condition without throwing an exception if the element does not exist.
 
 ```
 java
   // wait until the optional condition matches
-            boolean var = SelenideAddons.optionalWaitUntilCondition($(<sselector>), <condition>, CUSTOM_MAX_WAITING_TIME);
+            boolean var = SelenideAddons.optionalWaitUntilCondition($(<selector>), <condition>, CUSTOM_MAX_WAITING_TIME);
 ```
  
 #### optionalWaitWhileCondition
-Waits while an optional element matches a condition. 
+Waits while an optional element matches a condition without throwing an exception if the element does not exist.
 
 ```
 java
- // wait until the optional condition does not match 
+ // wait until the optional condition does not match anymore
             boolean var = SelenideAddons.optionalWaitWhileCondition($(<selector>), <condition>);
 ```
 
