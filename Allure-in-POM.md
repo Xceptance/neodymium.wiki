@@ -12,9 +12,9 @@ The Allure plugin could be configured in several ways. Please see their [[docume
         <plugin>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-maven</artifactId>
-            <version>2.9</version>
+            <version>2.12.0</version>
             <configuration>
-                <reportVersion>2.5.0</reportVersion>
+                <reportVersion>2.27.0</reportVersion>
                 <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
             </configuration>
         </plugin>   
@@ -27,9 +27,11 @@ The Allure plugin could be configured in several ways. Please see their [[docume
 ```XML
 <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
-    <aspectj.version>1.8.10</aspectj.version>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <surefire.version>3.2.5</surefire.version>
+    <aspectj.version>1.9.21</aspectj.version>
+    <allure.version>2.12.0</allure.version>
 </properties>
 
 <build>
@@ -37,34 +39,21 @@ The Allure plugin could be configured in several ways. Please see their [[docume
         <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
-            <version>2.20.1</version>
+            <version>${surefire.version}</version>
             <configuration>
                 <forkCount>4</forkCount><!-- parallel test execution -->
-                <reuseForks>false</reuseForks>
+              <testFailureIgnore>true</testFailureIgnore>
                 <argLine>-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
-                <properties>
-                    <property>
-                        <name>listener</name>
-                        <value>io.qameta.allure.junit4.AllureJunit4</value>
-                    </property>
-                </properties>
-                <systemProperties>
-                    <property>
-                        <name>allure.results.directory</name>
-                        <value>${project.build.directory}/allure-results</value>
-                    </property>
-                </systemProperties>
+          <systemPropertyVariables>
+            <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+            <selenide.reports>${project.build.directory}/selenide-results</selenide.reports>
+          </systemPropertyVariables>
             </configuration>
             <dependencies>
                 <dependency>
                     <groupId>org.aspectj</groupId>
                     <artifactId>aspectjweaver</artifactId>
                     <version>${aspectj.version}</version>
-                </dependency>
-                <dependency>
-                    <groupId>org.apache.maven.surefire</groupId>
-                    <artifactId>surefire-junit47</artifactId>
-                    <version>2.20.1</version>
                 </dependency>
             </dependencies>
         </plugin>
@@ -90,6 +79,7 @@ public void myFirstStep()
 and also let passed variables be displayed in the report
 
 ```Java
+@NeodymiumTest
 public void myTest()
 {
     step("first step");
@@ -110,7 +100,7 @@ Allure supports steps are used to structure the test case. Steps are basically a
 ```Java
 public class SampleTest
 {
-    @Test
+    @NeodymiumTest
     public void testMethod()
     {
         step1();

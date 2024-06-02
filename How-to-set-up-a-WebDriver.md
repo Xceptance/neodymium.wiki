@@ -50,7 +50,7 @@ In such cases we provide three ways how such a behaviour can be achieved.
 This function can be used in a `@After` annotated function within a JUnit test case. You can define a specific condition that decides whether a WebDriver should be closed or not. 
 
 ```Java
-  @After
+  @AfterEach
   public void after()
   {
     if (someConditionIsFulfilled)
@@ -65,7 +65,7 @@ This function can be used within a function of a JUnit test case that is annotat
 **Attention:** It is safe to run this function during a sequential test execution. It can however have repercussions (e.g. longer test duration) in a parallel execution environment.
      
 ```Java
-  @AfterClass
+  @AfterAll
   public void afterClass()
   {
     WebDriverUtils.quitReusableCachedBrowsers();

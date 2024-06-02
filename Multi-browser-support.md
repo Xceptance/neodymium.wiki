@@ -2,27 +2,27 @@
 
 Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration. (see [Browser profile configuration](#browser-profile-configuration)
 You also can `@SuppressBrowsers` which will disable multi browser for the method or class. Be aware that `@SuppressBrowsers` on a class can be overridden on method scope by annotating a `@Browser` to a method.
+
 ```java
-@RunWith(NeodymiumRunner.class)
 @Browser("Firefox_large")
 @Browser("Chrome_large")
 @Browser("InternetExplorer_small")
 public class MyTests
 {
-    @Test
+    @NeodymiumTest
     public void testMethod()
     {
         // implementation
     }
     
-    @Test
+    @NeodymiumTest
     @SuppressBrowsers
     public void noBrowserTest()
     {
     }
 }
 ```
-On execution each `@Test` method will be automatically executed with each annotated browser configuration. 
+On execution each `@NeodymiumTest` method will be automatically executed with each annotated browser configuration. 
 Neodymium creates the browser instance according to the configuration, injects the resulting web driver in Selenide framework and clear them up afterwards.
 
 [[images/eclipse_multibrowser_junit_view.png|eclipse_junit]]

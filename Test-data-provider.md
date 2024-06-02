@@ -49,10 +49,9 @@ Jill, Jill's data set
 > **NOTE**: Our CSV implementation treats the first line as variable name definition 
 
 ```Java
-@RunWith(NeodymiumRunner.class)
 public class MyTest 
 {
-    @Test // by default all methods will be executed with all data sets that are defined
+    @NeodymiumTest // by default all methods will be executed with all data sets that are defined
     public void allDataSets()
     {
         // you can access the current value by using DataUtils
@@ -67,24 +66,23 @@ On execution of the code above Eclipse' JUnit view will display the following ou
 #### Example 2
 > **NOTE**: use same CSV file as above
 ```Java
-@RunWith(NeodymiumRunner.class)
 @SuppressDataSets // disables data set support for the whole class
 public class MyTest
 {
-    @Test
+    @NeodymiumTest
     public void noDataSets()
     {
     	// this method will run only once and without any data set because of the SuppressDataSets annotation on the class
     }
     
-    @Test
+    @NeodymiumTest
     @DataSet(3) // overrides the class level @SuppressDataSets to run with the third data set
     public void onlyThirdDataSet()
     {
     	// this method will run only with third data set
     }
     
-    @Test
+    @NeodymiumTest
     @DataSet // overrides the class level @SuppressDataSets to run with all data sets
     public void allDataSets()
     {
@@ -106,7 +104,7 @@ The file referred to by this annotation needs to reside within the resource path
 @DataFile("com/xceptance/neodymium/testclasses/data/set/json/CanReadDataSetJson.json")
 public class CanReadDataSetJsonAgain
 {
-  @Test
+  @NeodymiumTest
   public void test()
   {
     DataUtils.asString(key);
@@ -373,7 +371,7 @@ public class TestPerson
 
 ### Usage
 ```Java
-@Test
+@NeodymiumTest
 @DataSet(id = "asObject")
 public void testGetClass() throws Exception
 {
@@ -400,7 +398,7 @@ public void testGetClass() throws Exception
     Assert.assertEquals("value", testCompound.getKeyValueMap().get("key"));
     Assert.assertEquals(TestCompoundClass.Level.HIGH, testCompound.getLevel());
 }
-@Test
+@NeodymiumTest
 @DataSet(id = "asObject")
 public void testGetByPath() throws Exception
 {

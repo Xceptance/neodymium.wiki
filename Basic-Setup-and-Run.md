@@ -17,26 +17,29 @@ Moreover, Neodymium needs to be integrated into the build process of your test a
 For this purpose, we recommend [[Apache Maven|https://maven.apache.org/]], the de-facto standard build and dependency management tool for Java based projects, and show how to configure it for a seamless integration of Neodymium.
 
 1. Install Java
-This depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. It should output the Java version information and may contain further product information, e.g. `openjdk version "11.0.3"`.
+This depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. It should output the Java version information and may contain further product information, e.g. `openjdk version "17.0.10"`.
 
-**Note** Since v4.0.0, Neodymium requires a Java11 runtime environment as minimum. Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
-In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum.
+**Note** Since v5.0.0, Neodymium requires a Java17 runtime environment as minimum. Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
+In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum or with v4.0.0 which requires Java11.
 
 1. Install Maven
 As already said, we recommend to use Maven as build and dependency management tool. Maven requires Java which is assumed to be in place now. The installation of Maven itself depends on machine's operation system.
 
-Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 11 ..`.
+Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 17 ..`.
 
 #### Docker
-When using [[Docker|https://www.docker.com/]] as build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-11` available at [[Docker Hub|https://hub.docker.com/]].
-However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
+When using [[Docker|https://www.docker.com/]] as build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-17` available at [[Docker Hub|https://hub.docker.com/]]. However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
+
+You may also select `markhobson/maven-chrome:jdk-17` docker image if the tests will only be executed in Chrome browser. In this docker container all requirements for Neodymium tests are fulfilled.
+
+Besides that, Neodymium offers executions of tests in docker containers. If you use this feature you only need to make sure that docker is installed on your computer, the rest (starting docker container, running test, etc.) will be taken over by Neodymium. If you are interested, please read more about this feature [[here|https://github.com/Xceptance/neodymium-library/wiki/Testcontainer]]
 
 ### Project Specific Setup
 The project specific setup of Neodymium starts with some decisions to be made according to the answers of the following questions:
 1. Do you need to execute your tests in browsers on the local (test developer) machine?
   - Yes: Okay, then go ahead with [[Prepare Local Test Execution|#prepare-local-test-execution]].
   - No: Then you'll see the test results in the output and report, but can't follow the execution of a local driven browser.
-1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or TestingBot?
+1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or Browserstack?
   - Yes: Okay, you may have a look at [[Prepare External Test Execution|#prepare-external-test-execution]] to known how to manage this with Neodymium.
   - No: Then Neodymium offers another way.
 1. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
@@ -180,7 +183,7 @@ package regression;
 public class T101SearchOrder extends AbstractTest {
 
   // split for parallel execution per channel
-  @Test
+  @NeodymiumTest
   @Description("search and order a product")
   @DataSet(id = "DE/de_DE/yellow product with invoice")
   // more Datasets
@@ -225,5 +228,7 @@ For example, a test execution for such a scenario would then be launched like th
 ```shell
   mvn clean "-Dtest=%regex[.*T101.*#.*channelDE.*yellow product with invoice.*Chrome.*],!%regex[.*attic.*]" "-Dneodymium.url=https://example.org" test allure:serve
 ```
+
+Please mind that Maven filtering can only be applied for test class and method names but not to the `@Browser` tags or data sets because this data is generated dynamically. If you need to filter tests by these properties, please use the [test filtering configuration in neodymium.properties](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties#testfiltering-configuration)
 
 Since such command can become long and unhandy it may be helpful to provide a proper shell scripts for them. For example, the script could expect the test case selector as first parameter and you can add even more parameters to the script that controls test execution with Neodymium to match your needs. Neodymium comes with basic scripts that you might want to re-use and extend to fit your needs.

@@ -18,6 +18,10 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
   SelenideAddons.$safe(() -> {
       $("selectorOne").find("selectorTwo").shouldBe(visible);
   });
+  // or also with returing value
+  SelenideAddons.$safe(() -> {
+     return $("selectorOne").find("selectorTwo").shouldBe(visible);
+  });
 ```
 
 ### Example 3
@@ -48,6 +52,18 @@ Sometimes it comes handy to open a HTML snippet within the current browser and p
   String htmlSnippet = "<div dir=\"auto\">Hi<div dir=\"auto\"><br></div><div dir=\"auto\">How are you?)</div><div dir=\"auto\"><br></div><div dir=\"auto\">Bye</div></div>";
   SelenideAddons.openHtmlContentWithCurrentWebDriver(htmlSnippet);
 ```
+
+### Example 5
+Sometimes it's needed to wait for an element condition but without throwing an exception if the condition didn't apply during the expected time.
+
+```java
+  // wait for element to become visible during 9000 milliseconds maximum (or less if the element became visible earlier)
+  SelenideAddons.optionalWaitUntilCondition($("selectorOne"), visible, 9000)
+  
+   // wait for element to become not visible during 9000 milliseconds maximum (or less if the element became not visible earlier)
+  SelenideAddons.optionalWaitWhileCondition($("selectorOne"), visible, 9000)
+```
+Please mind that the methods use polling time defined in property `neodymium.selenideAddons.optional.retry.pollingIntervall` in `neodymium.properties`. The default polling time is 3000 milliseconds. If you need to change the polling interval, please use this property.
 
 ## AllureAddons
 The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.

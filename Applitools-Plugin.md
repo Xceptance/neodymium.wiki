@@ -39,7 +39,7 @@ So your setup for test can look like following:
     @Rule
     public TestName name = new TestName();
 
-    @Before
+    @BeforeEach
     public void setup()
     {
         ApplitoolsApi.setupGlobal();
@@ -69,7 +69,7 @@ So if you want to run tests in parallel, please configure it with following inpu
 		        <plugin>
 		            <groupId>org.apache.maven.plugins</groupId>
 		            <artifactId>maven-surefire-plugin</artifactId>
-		            <version>2.22.2</version>
+		            <version>${surefire.version}</version>
 		            <configuration>
 						<parallel>classes</parallel>
 						<threadCount>2</threadCount>
@@ -97,28 +97,22 @@ Another option to accumulate tests is to group them within one batch. For this p
 Regarding this method, after execution of following code before the tests, related to category
 
 ```Java
-    @Rule
-    public TestName name = new TestName();
-
-    @Before
-    public void setupBatch()
+    @BeforeEach
+    public void setupBatch(TestInfo testInfo)
     {
         ApplitoolsApi.setupGlobal();
         ApplitoolsApi.addProperty("purpose", "category");
-        ApplitoolsApi.openEyes(name.getMethodName());
+        ApplitoolsApi.openEyes(testInfo.getDisplayName());
     }
 ``` 
 and the following before the tests, related to home page
 ```Java
-    @Rule
-    public TestName name = new TestName();
-
-    @Before
-    public void setupBatch()
+    @BeforeEach
+    public void setupBatch(TestInfo testInfo)
     {
         ApplitoolsApi.setupGlobal();
         ApplitoolsApi.addProperty("purpose", "homepage");
-        ApplitoolsApi.openEyes(name.getMethodName());
+        ApplitoolsApi.openEyes(testInfo.getDisplayName());
     }
 ```
 it is possible to group them like this
