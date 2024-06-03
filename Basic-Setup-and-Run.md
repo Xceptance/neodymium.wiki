@@ -28,11 +28,9 @@ As already said, we recommend to use Maven as build and dependency management to
 Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 17 ..`.
 
 #### Docker
-When using [[Docker|https://www.docker.com/]] as build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-17` available at [[Docker Hub|https://hub.docker.com/]]. However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
+When using [[Docker|https://www.docker.com/]] as the build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-17` available at [[Docker Hub|https://hub.docker.com/]]. However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
 
 You may also select `markhobson/maven-chrome:jdk-17` docker image if the tests will only be executed in Chrome browser. In this docker container all requirements for Neodymium tests are fulfilled.
-
-Besides that, Neodymium offers executions of tests in docker containers. If you use this feature you only need to make sure that docker is installed on your computer, the rest (starting docker container, running test, etc.) will be taken over by Neodymium. If you are interested, please read more about this feature [[here|https://github.com/Xceptance/neodymium-library/wiki/Testcontainer]]
 
 ### Project Specific Setup
 The project specific setup of Neodymium starts with some decisions to be made according to the answers of the following questions:
