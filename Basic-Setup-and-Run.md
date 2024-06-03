@@ -16,16 +16,19 @@ First of all, Neodymium is a Java based software library. Thus, you'll need to h
 Moreover, Neodymium needs to be integrated into the build process of your test automation project.
 For this purpose, we recommend [[Apache Maven|https://maven.apache.org/]], the de-facto standard build and dependency management tool for Java based projects, and show how to configure it for a seamless integration of Neodymium.
 
-1. Install Java
+1. Install Java: 
 This depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. It should output the Java version information and may contain further product information, e.g. `openjdk version "17.0.10"`.
 
 **Note** Since v5.0.0, Neodymium requires a Java17 runtime environment as minimum. Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
 In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum or with v4.0.0 which requires Java11.
 
-1. Install Maven
+2. Install Maven: 
 As already said, we recommend to use Maven as build and dependency management tool. Maven requires Java which is assumed to be in place now. The installation of Maven itself depends on machine's operation system.
 
 Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 17 ..`.
+
+3. Install ffmpeg (option): 
+If you plan to record videos of the test exceution using videos (instead of gifs) you'll need to install [ffmpeg](https://ffmpeg.org/) as well.
 
 #### Docker
 When using [[Docker|https://www.docker.com/]] as the build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-17` available at [[Docker Hub|https://hub.docker.com/]]. However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
@@ -37,12 +40,13 @@ The project specific setup of Neodymium starts with some decisions to be made ac
 1. Do you need to execute your tests in browsers on the local (test developer) machine?
   - Yes: Okay, then go ahead with [[Prepare Local Test Execution|#prepare-local-test-execution]].
   - No: Then you'll see the test results in the output and report, but can't follow the execution of a local driven browser.
-1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or Browserstack?
+2. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or Browserstack?
   - Yes: Okay, you may have a look at [[Prepare External Test Execution|#prepare-external-test-execution]] to known how to manage this with Neodymium.
   - No: Then Neodymium offers another way.
-1. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
+3. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
   - Yes: Okay, please have a look at [[Prepare Remote Test Execution|#prepare-remote-test-execution]].
   - No: Let's see what Neodymium offers in the future.
+
 
 Of course, you may also mix up all these test execution types; Neodymium gives you the possibility to combine it's features to match your needs. And, with the help of Neodymium configuration and browser profiles, you'll be able to control where your tests should run via command line when starting a test run. This is subject of the upcoming section [[Run Neodymium|#run-neodymium]].
 

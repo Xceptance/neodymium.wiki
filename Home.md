@@ -33,7 +33,6 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. [[Basic Setup and Run]]
    1. [[How to set up a WebDriver]]
    1. How to use [[Allure]]
-   1. How to use [[Allure Reports]]
    1. How to configure [[Allure in POM]]
    1. How to use [[Test Environments]]
    1. Use [[Logging]]

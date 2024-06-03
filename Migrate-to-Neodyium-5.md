@@ -51,9 +51,9 @@ The now used Selenide version contains the following changes that may have impac
 
 ## 3. Changes that might be required for your CI/CD (esp. Jenkins)
 
-Newer Allure version that is now used in Neodymium is incompatible with Allure Commandline Tools versions below 27th. Therefore, if you use the Allure Commandline tool to generate Allure Report, you will need to update it to be able to generate the report. 
+The Allure version that is now used in Neodymium is incompatible with Allure Commandline Tools versions below 27th. Therefore, if you use the Allure Commandline tool to generate Allure Reports, you will need to update it to be able to generate the report. 
 
-If you use Allure Report plugin in Jenkins to generate and store the report after the test run, please mind that the plugin uses the commandline tool to produce the report. It's not only required to update the plugin version but you also need to increase the commandline version in tools, like on the image below:
+If you use the Allure Report plugin in Jenkins to generate and store the report after the test run, please mind that the plugin uses the commandline tool to produce the report. It's not only required to update the plugin version but you also need to increase the commandline version in tools, like the image below shows:
 
 ![Allure Commandline tools configuration in Jenkins](images/allure-commandline-installations-jenkins.png)
 
