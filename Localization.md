@@ -16,7 +16,7 @@ String expected = Neodymium.localizedText("usermenu.login", "fr_FR");
 ```
 This would retrieve `Connexion` even if `it_IT` was set as the default locale.
 
-**NOTE**: The current set locale will be read from file `config/test.properties`. The property is named `neodymium.locale` and defaults to `neodymium.locale=default` if not set.
+**NOTE**: The current set locale will be read from file `config/neodymium.properties`. The property is named `neodymium.locale` and defaults to `neodymium.locale=default` if not set.
 
 **NOTE**: The special language fallback e.g. `en_US` or `en_GB` to the prefix `en` can be used to prevent duplication
 
