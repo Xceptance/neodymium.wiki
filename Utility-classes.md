@@ -18,8 +18,8 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
   SelenideAddons.$safe(() -> {
       $("selectorOne").find("selectorTwo").shouldBe(visible);
   });
-  // or also with returing value
-  SelenideAddons.$safe(() -> {
+  // or also with returning value
+  SelenideElement someElement = SelenideAddons.$safe(() -> {
      return $("selectorOne").find("selectorTwo").shouldBe(visible);
   });
 ```
