@@ -25,12 +25,12 @@ browserprofile.FF_1600x1200.testEnvironment = myGrid
 
 ###### MyTests.java
 The following example class uses the browser that is configured to run in 'myGrid'
+
 ```Java
-@RunWith(NeodymiumRunner.class)
 @Browser("FF_1600x1200")
 public class MyTests
 {
-    @Test
+    @NeodymiumTest
     public void testMethod()
     {
         Selenide.open("www.google.com");

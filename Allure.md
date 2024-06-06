@@ -32,7 +32,7 @@ public void mySimpleActionWithParameter(Object parameter)
 The second way is to utilize a method that passes the step information to the annotation. Neodymium provides such methods via the `AllureAddons` class:
 
 ```Java
-@Test
+@NeodymiumTest
 public void myTest1()
 {
     AllureAddons.addToReport("first part");
@@ -46,7 +46,7 @@ public void myTest1()
 If you want to wrap a complete section within a step you could use the following funtionality.
 
 ```Java
-@Test
+@NeodymiumTest
 public void myTest2()
 {
     AllureAddons.step("first part" () -> {

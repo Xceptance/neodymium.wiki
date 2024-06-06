@@ -18,6 +18,10 @@ The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/
   SelenideAddons.$safe(() -> {
       $("selectorOne").find("selectorTwo").shouldBe(visible);
   });
+  // or also with returning value
+  SelenideElement someElement = SelenideAddons.$safe(() -> {
+     return $("selectorOne").find("selectorTwo").shouldBe(visible);
+  });
 ```
 
 ### Example 3
@@ -53,7 +57,7 @@ Sometimes it comes handy to open a HTML snippet within the current browser and p
 ```
 
 ### Example 5 - optionalWaitConditions
-Sometimes it is necessary to wait for an optional element matching a condition. 
+Sometimes it is necessary to wait for an optional element matching a condition without throwing an exception if the condition didn't apply during the expected time.
 These functions will return false if the element does not match the given condition or can not be found in the given time.
 
 #### optionalWaitUntilCondition

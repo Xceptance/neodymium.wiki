@@ -34,7 +34,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. [[Basic Setup and Run]]
    1. [[How to set up a WebDriver]]
    1. How to use [[Allure]]
-   1. How to use [[Allure Reports]]
+   1. How to configure [[Allure in POM]]
    1. How to use [[Test Environments]]
    1. Use [[Logging]]
    1. Use [[Selenium grid]]
@@ -49,6 +49,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. Work with [[Shadow DOM|Shadow DOM Testing]]
    1. [[IFrame handling]]
    1. [[Test-Recording]]
+   1. [[Migrate to Neodymium 5]]
 1. Example Projects
    1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
    1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]

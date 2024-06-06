@@ -9,6 +9,7 @@ We maintain the Neodymium-Template project to have a common starting point when 
    - [[Multi browser support]]
    - [[Test data provider]]
    - [[Allure reports]]
+   - [[Test Recording|https://github.com/Xceptance/neodymium-library/wiki/TestRecording]]
    - [[Logging]]
 
 If you are in need of more demo code and showcases you can check out our other demos:

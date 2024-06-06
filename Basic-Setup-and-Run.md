@@ -1,49 +1,54 @@
 This page assembles some basic setup requirements to execute Neodymium tests.
-There are several ways to setup an execution environment for Neodymium tests. The section [Setup Neodymium](#setup-neodymium) gives an overview and more details you might have to consider. The following section [Run Neodymium](#run-neodymium) is about potential approaches to run test cases in your Neodymium test automation project.
+There are several ways to setup an execution environment for Neodymium tests. The section [[Setup Neodymium|#setup-neodymium]] gives an overview and more details you might have to consider. The following section [[Run Neodymium|#run-neodymium]] is about potential approaches to run test cases in your Neodymium test automation project.
 
 ## Setup Neodymium
-You might have read about the [[Neodymium-Template|https://github.com/Xceptance/neodymium-template]] project. This is a good point to start with. But if you just check it out to the preferred location on your machine it may not execute as expected. This is because your machine might lack some [Basic Setup](#basic-setup).
+You might have read about the [[Neodymium-Template|https://github.com/Xceptance/neodymium-template]] project. This is a good point to start with. But if you just check it out to the preferred location on your machine it may not execute as expected. This is because your machine might lack some [[Basic Setup|#basic-setup]].
 
 Once the basic setup is done it is up to your test automation project to specify the browsers you want to run the tests with (see Neodymium's [[Multi browser support]]). Furthermore, all necessary browsers must be installed on the machine that executes the tests. 
 
 In case you plan to run tests with browsers that are not available in your standard test execution environment, you may consider to run Neodymium with Selenium Grid.
 Please also take a look at the [[config/browser.properties|https://github.com/Xceptance/neodymium-library/blob/master/config/browser.properties]] configuration file to know how Neodymium manages browser configurations.
 
-Neodymium doesn't communicate with the browser directly but uses Selenium WebDriver to control and interact with it. For this reason, you will need to prepare your test execution environment as described in the [Project Specific Setup](#project-specific-setup) section.
+Neodymium doesn't communicate with the browser directly but uses Selenium WebDriver to control and interact with it. For this reason, you will need to prepare your test execution environment as described in the [[Project Specific Setup|#project-specific-setup]] section.
 
 ### Basic Setup
 First of all, Neodymium is a Java based software library. Thus, you'll need to have Java installed and properly configured.
 Moreover, Neodymium needs to be integrated into the build process of your test automation project.
 For this purpose, we recommend [[Apache Maven|https://maven.apache.org/]], the de-facto standard build and dependency management tool for Java based projects, and show how to configure it for a seamless integration of Neodymium.
 
-1. Install Java
-This depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. It should output the Java version information and may contain further product information, e.g. `openjdk version "11.0.3"`.
+1. Install Java: 
+This depends on the platform you may want to run Neodymium on. So, check if Java can be run on each desired target platform. To determine whether Java is already installed and properly working, just open a terminal and issue the command `java -version`. It should output the Java version information and may contain further product information, e.g. `openjdk version "17.0.10"`.
 
-**Note** Since v4.0.0, Neodymium requires a Java11 runtime environment as minimum. Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
-In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum.
+**Note** Since v5.0.0, Neodymium requires a Java17 runtime environment as minimum. Please also verify that other Java based application dependencies won't become broken by installing Java11 on the target system.
+In worst case, you might have to decide to stick at Neodymium v3.6.0 which requires Java8 as minimum or with v4.0.0 which requires Java11.
 
-1. Install Maven
+2. Install Maven: 
 As already said, we recommend to use Maven as build and dependency management tool. Maven requires Java which is assumed to be in place now. The installation of Maven itself depends on machine's operation system.
 
-Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 11 ..`.
+Therefore, check if your operation system already provides an appropriate installation method for Maven. In case you run a Windows box you'll have to install it manually as described in [[Installing Apache Maven|http://maven.apache.org/install.html]]. To determine whether Maven is already installed and properly configured, open a terminal and issue the command `mvn -version`. It should say something like `Apache Maven 3 .. Maven home .. Java version 17 ..`.
+
+3. Install ffmpeg (option): 
+If you plan to record videos of the test exceution using videos (instead of gifs) you'll need to install [ffmpeg](https://ffmpeg.org/) as well.
 
 #### Docker
-When using [[Docker|https://www.docker.com/]] as build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-11` available at [[Docker Hub|https://hub.docker.com/]].
-However, please notice that you may still need to install additional software as described in [Project Specific Setup](#project-specific-setup).
+When using [[Docker|https://www.docker.com/]] as your build environment, you may consider to use an image that has Java and Maven pre-installed, e.g. `maven:3.6.3-jdk-17` available at [[Docker Hub|https://hub.docker.com/]]. 
+However, please notice that you may still need to install additional software as described in [[Project Specific Setup|#project-specific-setup]].
+
+You may also select `markhobson/maven-chrome:jdk-17` docker image if the tests will only be executed in Chrome browser. In this docker container all requirements for Neodymium tests are fulfilled.
 
 ### Project Specific Setup
 The project specific setup of Neodymium starts with some decisions to be made according to the answers of the following questions:
 1. Do you need to execute your tests in browsers on the local (test developer) machine?
-  - Yes: Okay, then go ahead with [Prepare Local Test Execution](#prepare-local-test-execution).
+  - Yes: Okay, then go ahead with [[Prepare Local Test Execution|#prepare-local-test-execution]].
   - No: Then you'll see the test results in the output and report, but can't follow the execution of a local driven browser.
-1. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or TestingBot?
-  - Yes: Okay, you may have a look at [Prepare External Test Execution](#prepare-external-test-execution) to known how to manage this with Neodymium.
+2. Do you aim to execute your tests in browsers - probably running on certain devices - provided on demand by an external service like SauceLabs or Browserstack?
+  - Yes: Okay, you may have a look at [[Prepare External Test Execution|#prepare-external-test-execution]] to known how to manage this with Neodymium.
   - No: Then Neodymium offers another way.
-1. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
-  - Yes: Okay, please have a look at [Prepare Remote Test Execution](#prepare-remote-test-execution).
+3. Do you like to execute the tests on browsers not installed on the local(test developer) machine?
+  - Yes: Okay, please have a look at [[Prepare Remote Test Execution|#prepare-remote-test-execution]].
   - No: Let's see what Neodymium offers in the future.
 
-Of course, you may also mix up all these test execution types; Neodymium gives you the possibility to combine its features to match your needs. And, with the help of Neodymium configuration and browser profiles, you'll be able to control where your tests should run via command line when starting a test run. This is subject of the upcoming section [Run Neodymium](#run-neodymium).
+Of course, you may also mix up all these test execution types; Neodymium gives you the possibility to combine its features to match your needs. And, with the help of Neodymium configuration and browser profiles, you'll be able to control where your tests should run via command line when starting a test run. This is subject of the upcoming section [[Run Neodymium|#run-neodymium]].
 
 #### Prepare Local Test Execution
 In most cases, the test developer is one of those people who needs to prepare his machine for test execution with locally installed browsers. This allows to watch the browser executing the test steps and eases investigations needed for test development tasks. However, browsers can also be configured to run headless (without using a display). You might have already encountered this term in `config/browser.properties`. When running Neodymium with a browser in headless mode, you won't be able to watch the execution of the test. But it allows you to continue using your Desktop and to inspect the test result at the end of the run in an automatically opened report.
@@ -69,9 +74,9 @@ The *External Test Execution* approach is often feasible for test automation pro
 To configure external test execution in Neodymium, please follow the instructions described in [[Test Environments]]. There you'll find all needed configurations and preconditions.
 
 #### Prepare Remote Test Execution
-Another approach if your local machine does not support all browsers needed for testing would be to execute tests remotely on machines that support such browsers. This can be achieved by setting up a [Selenium Grid](https://www.selenium.dev/documentation/en/grid/). All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]].
+Another approach if your local machine does not support all browsers needed for testing would be to execute tests remotely on machines that support such browsers. This can be achieved by setting up a [[Selenium Grid|https://www.selenium.dev/documentation/en/grid/]. All software necessary to run a Selenium Grid is available [[here|https://selenium-release.storage.googleapis.com/index.html]]. 
 
-For example, let's assume you set up several virtual machines hosting a certain browser along with the respective WebDriver binary of course (see [Prepare Local Test Execution](#prepare-local-test-execution) section).
+For example, let's assume you set up several virtual machines hosting a certain browser along with the respective WebDriver binary of course (see [[Prepare Local Test Execution|#prepare-local-test-execution]] section).
 Each virtual machine can then be set up to act as a *Selenium Grid Node* supporting various browsers within a Selenium Grid.
 
 Upon startup of a Selenium Grid Node, its capabilities (including the supported browsers) are announced to the *Selenium Grid Hub* when registering to it. For this reason, the node's capabilities have to be specified in some configuration file that is passed as start parameter (see below).
@@ -156,7 +161,7 @@ In the next section we want to demonstrate another approach to separate the test
 ### Run Tests Selectively via Maven Surefire
 The larger your test portfolio becomes, the longer it takes to execute the tests and as a consequence the longer you'll have to wait to get your quality statement. There is a strong need to have the chance to execute exactly *those* test cases *with these* datasets using *this* browser at *only these* resolutions. With Neodymium you'll be able to manage this in a quite easy way.
 
-The Maven Surefire plugin allows you to pass a parameter that defines a pattern used to run only the matching test cases as described in [Run Sets of Tests using Maven Profiles](#run-sets-of-tests-using-maven-profiles). For usage examples and further information please take a look at the official documentation of Apache Maven Surefire plugin about [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]]. 
+The Maven Surefire plugin allows you to pass a parameter that defines a pattern used to run only the matching test cases as described in [[Run Sets of Tests using Maven Profiles]]. For usage examples and further information please take a look at the official documentation of Apache Maven Surefire plugin about [[Running a Single Test|https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html]]. 
 
 Due to the way Neodymium treats multiple datasets and browsers, this approach also allows you to filter by certain datasets and/or browsers. Read on to get the details.
 
@@ -179,7 +184,7 @@ package regression;
 public class T101SearchOrder extends AbstractTest {
 
   // split for parallel execution per channel
-  @Test
+  @NeodymiumTest
   @Description("search and order a product")
   @DataSet(id = "DE/de_DE/yellow product with invoice")
   // more Datasets
@@ -224,5 +229,7 @@ For example, a test execution for such a scenario would then be launched like th
 ```shell
   mvn clean "-Dtest=%regex[.*T101.*#.*channelDE.*yellow product with invoice.*Chrome.*],!%regex[.*attic.*]" "-Dneodymium.url=https://example.org" test allure:serve
 ```
+
+Please mind that Maven filtering can only be applied for test class and method names but not to the `@Browser` tags or data sets because this data is generated dynamically. If you need to filter tests by these properties, please use the [test filtering configuration in neodymium.properties](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties#testfiltering-configuration)
 
 Since such command can become long and unhandy it may be helpful to provide a proper shell scripts for them. For example, the script could expect the test case selector as first parameter and you can add even more parameters to the script that controls test execution with Neodymium to match your needs. Neodymium comes with basic scripts that you might want to re-use and extend to fit your needs.
