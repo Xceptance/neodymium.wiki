@@ -1,11 +1,11 @@
 Page objects are a pattern that describes how to wrap the functionality of a web page. Page objects simplify web pages to simple objects and reduce the amount of duplicated code. In order to reuse already written code even more, we introduce the concept of components to implement functionality that is common to different pages in a single place.
 
 ### Table of Content
-* [[Introduction|Page-Objects#Introduction]]
-* [[Components|Page-Objects#components]]
+* [Introduction](Page-Objects#Introduction)
+* [Components](Page-Objects#components)
 
 ## Introduction
-Page objects are described in different places e.g. [[Selenium PageObjects|https://github.com/SeleniumHQ/selenium/wiki/PageObjects]] or [[Martin Fowler PageObject| https://martinfowler.com/bliki/PageObject.html]]. Since we use Selenide for scripting, we also use their way of handling them [[Selenide Page Objects|http://selenide.org/documentation/page-objects.html]].
+Page objects are described in different places e.g. [Selenium PageObjects](https://github.com/SeleniumHQ/selenium/wiki/PageObjects) or [Martin Fowler PageObject]( https://martinfowler.com/bliki/PageObject.html). Since we use Selenide for scripting, we also use their way of handling them [Selenide Page Objects](http://selenide.org/documentation/page-objects.html).
 
 Page Objects objectives:
 * be stateless

@@ -23,7 +23,7 @@ After that you need to configure the new installed plugin(s).
 
 ![](images/jenkins_global_config_allure.png)
 
- by following these [[instructions|https://docs.qameta.io/allure/#_jenkins]].
+ by following these [instructions](https://docs.qameta.io/allure/#_jenkins).
 
 After that you can add a post build action that will create the report. The plugin will access former builds in order to acquire the data that is necessary to create a trending graph like in the screenshot above.
 
@@ -32,7 +32,7 @@ After that you can add a post build action that will create the report. The plug
 There are different options to get web driver based tests running with Jenkins.
 
 
-In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and frame buffer setup in order to render a browser or your browser configuration needs to refer a [[Selenium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]].
+In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and frame buffer setup in order to render a browser or your browser configuration needs to refer a [Selenium grid](https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid).
 In that case the browser itself runs on a different host and will be remote controlled with Selenium.
 
 ### Local web driver
@@ -43,11 +43,11 @@ Web driver and browser can be installed on the Jenkins machine locally just like
 
 ### Remote web driver
 Selenium doesn't only work with local browsers it also is able to remote control a browser via web driver interface of the wire. In order to get that running read the
-[[Selenium grid|https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid]]
+[Selenium grid](https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid)
 
 ### Test containers
 
-If you use the test containers feature you only need to make sure that docker is installed on your Jenkins machine and Jenkins has rights to access it (added in docker user group, etc.). The rest (starting docker container, running test, etc.) will be taken over by Neodymium and no further configurations of Jenkis job are required. If you are interested, please read more about this feature [[here|https://github.com/Xceptance/neodymium-library/wiki/Testcontainer]]
+If you use the test containers feature you only need to make sure that docker is installed on your Jenkins machine and Jenkins has rights to access it (added in docker user group, etc.). The rest (starting docker container, running test, etc.) will be taken over by Neodymium and no further configurations of Jenkis job are required. If you are interested, please read more about this feature [here](https://github.com/Xceptance/neodymium-library/wiki/Testcontainer)
 
 ### Docker image in Jenkins pipeline
 

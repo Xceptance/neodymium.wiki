@@ -39,20 +39,20 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. Use [[Logging]]
    1. Use [[Selenium grid]]
    1. [[Selenide]]
-   1. Structure Code using [[Page Objects]] and [[Components|Page-Objects#components]]
+   1. Structure Code using [[Page Objects]] and [Components](Page-Objects#components)
    1. Use Tags to execute test subsets
    1. [[Running tests in parallel batches]]
    1. [[Highlight and Wait]]
    1. [[Setup continuous tests with Jenkins]]
    1. [[Posters demo store]]
    1. Use the [[Utility classes]] (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
-   1. Work with [[Shadow DOM|Shadow DOM Testing]]
+   1. Work with [Shadow DOM](Shadow DOM Testing)
    1. [[IFrame handling]]
    1. [[Test-Recording]]
    1. [[Migrate to Neodymium 5]]
 1. Example Projects
-   1. [[Neodymium Template|https://github.com/Xceptance/neodymium-template]]
-   1. [[Neodymium Example (JUnit)|https://github.com/Xceptance/neodymium-example]]
-   1. [[Neodymium Cucumber Example|https://github.com/Xceptance/neodymium-cucumber-example]]
-   1. [[Neodymium Showcase|https://github.com/Xceptance/neodymium-showcase]]
+   1. [Neodymium Template](https://github.com/Xceptance/neodymium-template)
+   1. [Neodymium Example (JUnit)](https://github.com/Xceptance/neodymium-example)
+   1. [Neodymium Cucumber Example](https://github.com/Xceptance/neodymium-cucumber-example)
+   1. [Neodymium Showcase](https://github.com/Xceptance/neodymium-showcase)
 1. [[Resources]]
