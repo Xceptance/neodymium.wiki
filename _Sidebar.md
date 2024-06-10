@@ -5,7 +5,7 @@
 * [Build with Maven](Build-with-Maven)
 * [How to set up a WebDriver](How-to-set-up-a-WebDriver)
 
-**Neodymium featuresNeodymium-features**
+**Neodymium features**
 * [Neodymium configuration properties](Neodymium-configuration-properties)
 * [Neodymium context](Neodymium-context)
 * [Utility classes](Utility-classes)
