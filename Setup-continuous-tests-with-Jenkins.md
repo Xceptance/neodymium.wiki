@@ -32,22 +32,18 @@ After that you can add a post build action that will create the report. The plug
 There are different options to get web driver based tests running with Jenkins.
 
 
-In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and frame buffer setup in order to render a browser or your browser configuration needs to refer a [Selenium grid](https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid).
+In order to get web driver based tests running with Jenkins, the build system needs either a (local) web driver and frame buffer setup in order to render a browser or your browser configuration needs to refer a [Selenium grid](Selenium-grid).
 In that case the browser itself runs on a different host and will be remote controlled with Selenium.
 
 ### Local web driver
 
-Web driver and browser can be installed on the Jenkins machine locally just like on any other machine that you use e.g. for tests development. Please read more about it [here](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver).
+Web driver and browser can be installed on the Jenkins machine locally just like on any other machine that you use e.g. for tests development. Please read more about it [here](How-to-set-up-a-WebDriver).
 
 **Note**: if you need your tests to be executed in non-headless mode, you will need the Xvfb plugin mentioned above. In case headless mode is enough for your purposes, this plugin is not required.
 
 ### Remote web driver
 Selenium doesn't only work with local browsers it also is able to remote control a browser via web driver interface of the wire. In order to get that running read the
-[Selenium grid](https://github.com/Xceptance/neodymium-library/wiki/Selenium-grid)
-
-### Test containers
-
-If you use the test containers feature you only need to make sure that docker is installed on your Jenkins machine and Jenkins has rights to access it (added in docker user group, etc.). The rest (starting docker container, running test, etc.) will be taken over by Neodymium and no further configurations of Jenkis job are required. If you are interested, please read more about this feature [here](https://github.com/Xceptance/neodymium-library/wiki/Testcontainer)
+[Selenium grid](Selenium-grid)
 
 ### Docker image in Jenkins pipeline
 
@@ -98,7 +94,7 @@ pipeline {
                 jdk: '',
                 properties: [],
                 reportBuildPolicy: 'ALWAYS',
-                results: [path: 'target/allure-results'](path: 'target/allure-results')
+                results: [[path: 'target/allure-results']]
             ])
             }
         }

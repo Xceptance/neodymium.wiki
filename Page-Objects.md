@@ -1,7 +1,7 @@
 Page objects are a pattern that describes how to wrap the functionality of a web page. Page objects simplify web pages to simple objects and reduce the amount of duplicated code. In order to reuse already written code even more, we introduce the concept of components to implement functionality that is common to different pages in a single place.
 
 ### Table of Content
-* [Introduction](Page-Objects#Introduction)
+* [Introduction](Page-Objects#introduction)
 * [Components](Page-Objects#components)
 
 ## Introduction

@@ -16,7 +16,7 @@ The next step would be to setup your test execution environment to develop and l
 ## Test Development with Neodymium
 We implemented multi-browser support and integrated Selenium as well as Selenide. Please refer to the bullets below to learn more about the specials Neodymium offers.
 1. First Steps using our Neodymium-Template
-   1. [Getting Started](Getting-Started)
+   1. [Getting Started](Getting-started)
 1. Building the Project
    1. IDE
    1. [Maven](Build-with-Maven)
@@ -29,7 +29,6 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. [Neodymium context](Neodymium-context) (Configuration)
    1. [Neodymium configuration properties](Neodymium-configuration-properties) (General Neodymium configuration)
    1. [Localization](Localization)
-   1. [WorkInProgress](WorkInProgress)(Run Single Test Cases via Annotation)
 1. How-tos
    1. [Basic Setup and Run](Basic-Setup-and-Run)
    1. [How to set up a WebDriver](How-to-set-up-a-WebDriver)
@@ -48,6 +47,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. Use the [Utility classes](Utility-classes) (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
    1. Work with [Shadow DOM](Shadow-DOM-Testing)
    1. [IFrame handling](IFrame-handling)
+   1. [Run only specific Tests from a Testclass](WorkInProgress)
    1. [Test-Recording](Test-Recording)
    1. [Migrate to Neodymium 5](Migrate-to-Neodymium-5)
 1. Example Projects
