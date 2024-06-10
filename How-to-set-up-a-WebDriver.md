@@ -1,12 +1,12 @@
 Within the file `config/browser.properties` you can setup the browsers used throughout testing.
 
 ## Set up a specific WebDriver
-For that, you have to download and provide a specific [[Selenium WebDriver|http://www.seleniumhq.org/projects/webdriver/]].
+For that, you have to download and provide a specific [http://www.seleniumhq.org/projects/webdriver/](Selenium WebDriver).
 
 You can download the common ones here:
-* [[ChromeDriver|https://sites.google.com/chromium.org/driver/downloads]]
-* [[GeckoDriver (Firefox)|https://github.com/mozilla/geckodriver/releases]]
-* [[InternetExplorerDriver|https://www.microsoft.com/en-us/download/details.aspx?id=44069]]
+* [https://sites.google.com/chromium.org/driver/downloads](ChromeDriver)
+* [https://github.com/mozilla/geckodriver/releases](GeckoDriver (Firefox))
+* [https://www.microsoft.com/en-us/download/details.aspx?id=44069](InternetExplorerDriver)
 
 After downloading you can configure them in the `config/neodymium.properties` file.
 Find the line that matches the WebDriver of your choice
@@ -20,7 +20,7 @@ e.g. `neodymium.webDriver.firefox.pathToBrowser =  C:/Program Files (x86)/Mozill
 More documentation on the settings within the `config/neodymium.properties` can be found on the [[Neodymium configuration properties]] page.
 
 ## Safari WebDriver setup 
-Please follow the required steps from [[Testing with WebDriver in Safari|https://developer.apple.com/documentation/webkit/testing_with_webdriver_in_safari]] out of the Apple developer documentation to enable Safari on your Mac.
+Please follow the required steps from [https://developer.apple.com/documentation/webkit/testing_with_webdriver_in_safari](Testing with WebDriver in Safari) out of the Apple developer documentation to enable Safari on your Mac.
 
 Once the Safari WebDriver is available you just need to configure a browser profile within the `config\browser.properties` file. This could look like the following profile.
 

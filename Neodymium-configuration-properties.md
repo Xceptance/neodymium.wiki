@@ -2,8 +2,8 @@
 
 Neodymium combines a couple of frameworks that all have their own configuration needs which also effects test execution. Most of these properties can be defined/overwritten with environment variables. However since this is an awkward way of configuration we introduced the file: `config/neodymium.properties`
 The file contains a collection of properties that is used to configure some aspects of the used frameworks. It doesn't cover all of the possible configurations for all the frameworks we've integrated.
-Have a look at this [[file|https://github.com/Xceptance/neodymium-library/blob/master/config/neodymium.properties]] since it lists all supported properties as well as their default values and its purpose. 
-We use [[Owner|http://owner.aeonbits.org/]] a framework to write powerful and flexible properties in order to avoid writing all the boilerplate code. If you are in need of your own set of global properties we encourage you to give Owner a try.
+Have a look at this [https://github.com/Xceptance/neodymium-library/blob/master/config/neodymium.properties](file) since it lists all supported properties as well as their default values and its purpose. 
+We use [http://owner.aeonbits.org/](Owner) a framework to write powerful and flexible properties in order to avoid writing all the boilerplate code. If you are in need of your own set of global properties we encourage you to give Owner a try.
 
 ## Neodymium properties
 The following properties can be configured in the `config/neodymium.properties` file. Those properties can be accessed via `Neodymium.configuration().[propertyGetterMethod]()`.

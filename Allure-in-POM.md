@@ -1,10 +1,10 @@
-[[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report from test execution results. Allure provides a Java API to define steps to structure your report and document the test execution. Additionally, attachments like screenshots and the page source  can be added to the report. See the [[Allure documentation|https://docs.qameta.io/allure]] for more details.
+[https://github.com/allure-framework/allure2](Allure) is a test report tool that creates a nifty HTML report from test execution results. Allure provides a Java API to define steps to structure your report and document the test execution. Additionally, attachments like screenshots and the page source  can be added to the report. See the [https://docs.qameta.io/allure](Allure documentation) for more details.
 
 ![allure_report_example](images/allure_demo_report_overview.png)
-Check out their [[demo report|https://demo.qameta.io/allure/]]
+Check out their [https://demo.qameta.io/allure/](demo report)
 
 ## How to configure Allure
-The Allure plugin could be configured in several ways. Please see their [[documentation|https://docs.qameta.io/allure#_configuration_3]] for more details. In the following example we use Maven to define configuration for version (2.5.0) of the resulting report template as well as the output folder for Allure's result files.
+The Allure plugin could be configured in several ways. Please see their [https://docs.qameta.io/allure#_configuration_3](documentation) for more details. In the following example we use Maven to define configuration for version (2.5.0) of the resulting report template as well as the output folder for Allure's result files.
 
 ```XML
 <build>
@@ -129,7 +129,7 @@ This code will be displayed in the report as in the following screenshot
 
 ![Steps example](images/step_example.png)
 
-More details about steps and other see the official Allure documentation about [[Steps|https://docs.qameta.io/allure#_steps]]
+More details about steps and other see the official Allure documentation about [https://docs.qameta.io/allure#_steps](Steps)
 
 ## Describing your test cases with annotations
 Allure provides several annotations that help you to enhance your test report. The following annotations need to be applied to your test case. 

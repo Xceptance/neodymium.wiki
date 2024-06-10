@@ -25,7 +25,7 @@ public class MyTests
 On execution each `@NeodymiumTest` method will be automatically executed with each annotated browser configuration. 
 Neodymium creates the browser instance according to the configuration, injects the resulting web driver in Selenide framework and clear them up afterwards.
 
-[[images/eclipse_multibrowser_junit_view.png|eclipse_junit]]
+[eclipse_junit](images/eclipse_multibrowser_junit_view.png)
 
 BTW: The `@Browser` annotation can be inherited from a parent class and if needed you can overwrite it in the test class.
 

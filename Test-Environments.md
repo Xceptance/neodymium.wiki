@@ -69,7 +69,7 @@ In your account on TestingBot, you can find your personal access key and secret 
 ![Access Key](images/testingbot_accesskey.png)
 
 ## Browserstack: How to find your credentials
-You can access your account settings on Browserstack via [[this|https://www.browserstack.com/accounts/settings]] link. On the "Automate" card you will see your username and access key.
+You can access your account settings on Browserstack via [https://www.browserstack.com/accounts/settings](this) link. On the "Automate" card you will see your username and access key.
 
 ------------------------------------------------------------
 
@@ -88,9 +88,9 @@ browserprofile.testEnvironment.saucelabs.proxy.password = PROXY_PASSWORD
 **NOTE**: Please note the property key names contain `saucelabs` which will be used later on to reference that configuration
 
 ## Browser specific test environment configuration
-Sometimes it is cumbersome to configure a certain browser on a test environment. Fortunately, you can use the configuration helpers of [[SauceLabs|https://wiki.saucelabs.com/display/DOCS/Platform+Configurator/#/]] and [[TestingBot|https://testingbot.com/support/getting-started/browsers.html]] as a good starting point to create the needed Neodymium browser profiles.
+Sometimes it is cumbersome to configure a certain browser on a test environment. Fortunately, you can use the configuration helpers of [https://wiki.saucelabs.com/display/DOCS/Platform+Configurator/#/](SauceLabs) and [https://testingbot.com/support/getting-started/browsers.html](TestingBot) as a good starting point to create the needed Neodymium browser profiles.
 
-Below you can find the test environment configurations we support at the moment. In case of uncertainties you can check out the [[BrowserConfigurationMapper|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/module/statement/browser/multibrowser/configuration/BrowserConfigurationMapper.java]] class.
+Below you can find the test environment configurations we support at the moment. In case of uncertainties you can check out the [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/module/statement/browser/multibrowser/configuration/BrowserConfigurationMapper.java](BrowserConfigurationMapper) class.
 
 
 | Property name | Type | Usage | SauceLabs | TestingBot | Browserstack |
@@ -107,7 +107,7 @@ Below you can find the test environment configurations we support at the moment.
 | acceptInsecureCertificates | Boolean | not suported | not suported | not suported |renamed: "acceptSslCerts" |
 
 **NOTE**: Since TestingBots naming scheme isn't consequent we sticked to the SauceLabs. Please configure the properties as named in the table above and Neodymium takes care of the mapping.
-**NOTE**: You can use [[capabilities generator|https://www.browserstack.com/automate/capabilities]] to see required configuration for the desired device
+**NOTE**: You can use [https://www.browserstack.com/automate/capabilities](capabilities generator) to see required configuration for the desired device
 ### Example configuration
 ```ini
 ##SauceLabs

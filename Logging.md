@@ -1,13 +1,13 @@
-We added logging support via [[Simple Logging Facade for Java (SLF4J)|https://www.slf4j.org/]]. Doing so everybody is able to configure a logging framework.
+We added logging support via [https://www.slf4j.org/](Simple Logging Facade for Java (SLF4J)). Doing so everybody is able to configure a logging framework.
 
 ## Setup
-With version 3.3.0 of Neodymium we added a basic logging configuration to the framework itself. We decided to use [[Apache Log4j 2|https://logging.apache.org/log4j/2.x/]] as a logging framework.
+With version 3.3.0 of Neodymium we added a basic logging configuration to the framework itself. We decided to use [https://logging.apache.org/log4j/2.x/](Apache Log4j 2) as a logging framework.
 
 Now you should be able to instantiate a logger and find messages of level `warning` and above within the console. Additionally, every logging event of severity `error` or above will be appended to `[PROJECT_PATH]\target\log\neodymium-error.log`.
 
 Unfortunately, Log4j doesn't provide a non-programmatic way of extending an existing configuration. Hence, the easiest way to change our configuration is to overwrite ours with your own.
 
-The following listing shows the Log4j configuration provided by Neodymium. This is a good starting point to write your own. Please check out the official [[Log4j documentation|https://logging.apache.org/log4j/2.x/manual/configuration.html]] for more details.
+The following listing shows the Log4j configuration provided by Neodymium. This is a good starting point to write your own. Please check out the official [https://logging.apache.org/log4j/2.x/manual/configuration.html](Log4j documentation) for more details.
 
 ```properties
   status = warn
