@@ -3,7 +3,7 @@ We won't cover every function at this place but we want to bring the classes to 
 If you encounter other things that should be supported by Neodymium don't hesitate to get in contact with us.
 
 ## SelenideAddons
-The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/SelenideAddons.java](SelenideAddons) class contains several methods that we think are missing in the Selenide API. We provide new Conditions or shortcuts to functions that are hard to use if you don't have deeper knowledge of Selenide. 
+The [[SelenideAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/SelenideAddons.java]] class contains several methods that we think are missing in the Selenide API. We provide new Conditions or shortcuts to functions that are hard to use if you don't have deeper knowledge of Selenide. 
 
 ### Example 1
 ```java
@@ -80,7 +80,7 @@ java
 
 ## AllureAddons
 
-The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java](AllureAddons) class contains methods that help you to pass information of your choice to the report.
+The [[AllureAddons|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/AllureAddons.java]] class contains methods that help you to pass information of your choice to the report.
 
 ### Example
 ```java
@@ -92,7 +92,7 @@ The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/co
 ```
 
 ## JavaScriptUtils
-The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/JavaScriptUtils.java](JavaScriptUtils) class contains methods that help you to validate the state/readiness of a webpage via JavaScript.
+The [[JavaScriptUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/JavaScriptUtils.java]] class contains methods that help you to validate the state/readiness of a webpage via JavaScript.
 
 ### Example
 ```java
@@ -105,7 +105,7 @@ The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/co
 ```
 
 ## DataUtils
-The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java](DataUtils) class contains methods to handle your test data easily.
+The [[DataUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java]] class contains methods to handle your test data easily.
 
 We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found. If you need to check if a certain key exists you can use `exists(String key)`.
 
@@ -172,4 +172,4 @@ public class SomeTest
 ```
 
 ## WebDriverUtils
-The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java](WebDriverUtils) class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [[Cucumber]] documentation.
+The [[WebDriverUtils|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java]] class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [[Cucumber]] documentation.

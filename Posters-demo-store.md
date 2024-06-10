@@ -1,10 +1,10 @@
-Posters is a demo store made by Xceptance. It's a simple fake web shop that is fully functional. The shop is part of Xceptance Load Test ([https://www.xceptance.com/en/xlt/download.html](XLT)) the test automation and load test tool.
+Posters is a demo store made by Xceptance. It's a simple fake web shop that is fully functional. The shop is part of Xceptance Load Test ([[XLT|https://www.xceptance.com/en/xlt/download.html]]) the test automation and load test tool.
 
 In order to run the posters store you need to download and extract an XLT copy.
 
 ### How to start posters
 Navigate on the command line to the extracted XLT folder. Then navigate to ./samples/app-server/bin folder. Now execute either `start.cmd` (Windows) or `start.sh` (Linux, MacOs) and wait for the process to finish loading.
-You can now open the posters store in your browser by navigating to [https://localhost:8443/posters/](https://localhost:8443/posters/)
+You can now open the posters store in your browser by navigating to [[https://localhost:8443/posters/|https://localhost:8443/posters/]]
 
 **NOTE**: on Linux/MacOs you might need to set the executable flag for start.sh before you can run the script
 ### Stopping posters

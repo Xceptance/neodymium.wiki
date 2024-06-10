@@ -1,5 +1,5 @@
-The [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java](Neodymium) context is a helper class that gives you handy access to certain useful methods and properties. In general all tests methods will be executed in a thread which has its own context.
-The context contains all [Test-data-provider](test data) as well as the used web driver, localization data and also an instance of [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java](NeodymiumConfiguration) for this test method. This enables you to access and change settings and test data within a test for exactly that test without interferring other tests.
+The [[Neodymium|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java]] context is a helper class that gives you handy access to certain useful methods and properties. In general all tests methods will be executed in a thread which has its own context.
+The context contains all [[test data|Test-data-provider]] as well as the used web driver, localization data and also an instance of [[NeodymiumConfiguration|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java]] for this test method. This enables you to access and change settings and test data within a test for exactly that test without interferring other tests.
 
 **NOTE**: In case you need to clear current thread context use `Neodymium.clearThreadContext()`.
 
@@ -16,7 +16,7 @@ The Neodymium class offers you access to our [[Localization]] feature by calling
 ```Neodymium.localizedText("<LocalizationKey>")```
 
 ### Configuration
-The Neodymium class offers you access to the instantiated version of our [https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java](NeodymiumConfiguration) class. Now you can access every by setting by calling:
+The Neodymium class offers you access to the instantiated version of our [[NeodymiumConfiguration|https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeodymiumConfiguration.java]] class. Now you can access every by setting by calling:
 
 ```Neodymium.configuration().<settingFunctionName>()```
 
@@ -54,7 +54,7 @@ The Neodymium class offers a function to check if the current `site` matches giv
 
 ```Neodymium.isSite(String... sites)```
 
-If the current [Neodymium-configuration-properties#url-properties](Site) is UK this function returns true.
+If the current [[Site|Neodymium-configuration-properties#url-properties]] is UK this function returns true.
 ```Java
     // check against one site identifier 
     if (Neodymium.isSite("UK"))

@@ -223,7 +223,7 @@ as you can see on the example, the suite class should be annotated with `@RunWit
 
 Although this approach might be handy, be careful with misusing this option, as it can increase the test execution time. This option might also be useful in case some of your tests need the same setup or cleanup. Please pay attention to the fact, that at the time when the methods annotated with `@BeforeClass` or `@AfterClass`, there is no browser and test data configuration available
 
-As there is no parallelization for the tests in suite, you can use this option to avoid some collision in test run. It's also possible to use Maven Surefire Plugin configurations to avoid the collision. The Maven Surefire Plugin approach also works for JUnit5. If you are interested, please read about it in chapter[#Avoiding-collisions-of-test-with-Maven-Surefire](Avoiding collisions of test with Maven Surefire).
+As there is no parallelization for the tests in suite, you can use this option to avoid some collision in test run. It's also possible to use Maven Surefire Plugin configurations to avoid the collision. The Maven Surefire Plugin approach also works for JUnit5. If you are interested, please read about it in chapter[[Avoiding collisions of test with Maven Surefire|#Avoiding-collisions-of-test-with-Maven-Surefire]].
 
 ## Aggregating tests in categories / Tagging tests
 To group the tests you can also use the `@Tag` annotation for JUnit5 and `@Category` annotation for JUnit4. This option is more flexible than suite grouping but doesn't allow to execute code before or after the whole test group.
