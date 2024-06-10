@@ -8,10 +8,10 @@ If you need access to your test data you can use:
 
 ```Neodymium.dataValue("<dataKey>")```
 
-Please see [[Test data provider]] for information and convenience methods for this topic.
+Please see [Test data provider] for information and convenience methods for this topic.
 
 ### Localization
-The Neodymium class offers you access to our [[Localization]] feature by calling: 
+The Neodymium class offers you access to our [Localization] feature by calling: 
 
 ```Neodymium.localizedText("<LocalizationKey>")```
 

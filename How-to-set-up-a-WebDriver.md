@@ -17,7 +17,7 @@ Sometimes the browser of your choice is not configured in your system path and t
 
 e.g. `neodymium.webDriver.firefox.pathToBrowser =  C:/Program Files (x86)/Mozilla Firefox/firefox.exe`
 
-More documentation on the settings within the `config/neodymium.properties` can be found on the [[Neodymium configuration properties]] page.
+More documentation on the settings within the `config/neodymium.properties` can be found on the [Neodymium configuration properties] page.
 
 ## Safari WebDriver setup 
 Please follow the required steps from [Testing with WebDriver in Safari](https://developer.apple.com/documentation/webkit/testing_with_webdriver_in_safari) out of the Apple developer documentation to enable Safari on your Mac.
@@ -34,12 +34,12 @@ Once the Safari WebDriver is available you just need to configure a browser prof
 Normally Neodymium takes care of quitting the WebDriver instances and there is nothing else to do or to worry about. Nevertheless there may be some use and edge cases you need to handle yourself or know what you can do.
 
 ### KeepBrowserOpen and KeepBrowserOpenOnFailure
-Those settings are configured via the [[Neodymium configuration properties]]. We recommend that you only activate these properties for local test development to avoid resource issues within your CI environment.
+Those settings are configured via the [Neodymium configuration properties]. We recommend that you only activate these properties for local test development to avoid resource issues within your CI environment.
 
 If those options are activated, the WebDrivers that opened the browsers can't be terminated since this would also result in closing the browsers that should stay open. Unfortunately, after you inspected the open browsers and closed them, the WebDrivers then stay open. Therefore you need to quit those processes manually via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
 
 ### Reuse of WebDrivers
-Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefore it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [[Neodymium configuration properties]].
+Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefore it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [Neodymium configuration properties].
 
 Nevertheless, you may want to quit specific WebDrivers for some reason. E.g. prevent side effects from some browser state that is not easy to clear or free up resources within the test environment.
 

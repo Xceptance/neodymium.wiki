@@ -109,7 +109,7 @@ The [DataUtils](https://github.com/Xceptance/neodymium-library/blob/master/src/m
 
 We used the basic access method `Neodymium.dataValue(key)` to provide conversions for some basic types (boolean, double, float, int, long, String). We provide two methods for each type. The first one is `asTYPE(String key)` which raises an `IllegalArgumentException` if the data field can't be found. The second method is `asTYPE(String key, TYPE default)` and it returns the given default value if the data field can't be found. If you need to check if a certain key exists you can use `exists(String key)`.
 
-Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it. Please visit also our [[Test data provider]] wiki page for mor examples on this.
+Furthermore, we provide a function that can instantiate POJO models via reflection. Please see the following example to understand how to use it. Please visit also our [Test data provider] wiki page for mor examples on this.
 
 ### Example
 Create a plain old java object (Pojo) that contains all fields you need.
@@ -172,4 +172,4 @@ public class SomeTest
 ```
 
 ## WebDriverUtils
-The [WebDriverUtils](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [[Cucumber]] documentation.
+The [WebDriverUtils](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [Cucumber] documentation.
