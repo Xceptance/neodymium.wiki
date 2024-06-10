@@ -1,6 +1,6 @@
 [[Allure|https://github.com/allure-framework/allure2]] is a test report tool that creates a nifty HTML report from test execution results. Allure provides a Java API to define steps to structure your report and document the test execution. Additionally, attachments like screenshots and the page source  can be added to the report. See the [[Allure documentation|https://docs.qameta.io/allure]] for more details.
 
-[[images/allure_demo_report_overview.png|alt=allure_report_example]]
+![allure_report_example](images/allure_demo_report_overview.png)
 Check out their [[demo report|https://demo.qameta.io/allure/]]
 
 ## How to configure Allure
@@ -127,7 +127,7 @@ public class SampleTest
 ```
 This code will be displayed in the report as in the following screenshot
 
-[[images/step_example.png|alt=Steps example]]
+![Steps example](images/step_example.png)
 
 More details about steps and other see the official Allure documentation about [[Steps|https://docs.qameta.io/allure#_steps]]
 
@@ -167,7 +167,7 @@ To use the TmsLink and Issue annotations you need to specify the urls of the sys
 ## History
 Allure reports can have a trend graph that indicates test execution results over the past iterations. 
 
-[[images/allure_report_trend.png|alt=Trend example]]
+![Trend example](images/allure_report_trend.png)
 
 In order to get the graph created during `allure:report` you need to provide the result (history) files of the previous test executions. To accomplish that in an easy way we provide a script in example and template project that does the necessary file copy actions. For Linux/MacOS you need to run `testAndBuildReport.sh`. For Microsoft Windows os you need to run `testAndBuildReport.bat`.
 These scripts copy the required files to their destination and run maven afterwards (`mvn test allure:report` to be precise)  

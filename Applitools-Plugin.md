@@ -47,7 +47,7 @@ So your setup for test can look like following:
     }
 ```
 The value you passed as parameter to `ApplitoolsApi.openEyes(testName)` will be displayed here
-[[images/applitools_test_manager_test_name.png|alt=applitools_test_manager_test_name]]
+![applitools_test_manager_test_name](images/applitools_test_manager_test_name.png)
 
 Now your test is ready to make visual assertions. There are few options to do this:
 
@@ -56,7 +56,7 @@ Now your test is ready to make visual assertions. There are few options to do th
 * to assert element collection use `ApplitoolsApi.assertElements(condition, description)`, where condition is org.openqa.selenium.By object, which will be used to select the elements and description is the name of the element.
 
  The description parameter, passed to these methods will be displayed here
-[[images/applitools_test_manager_page_description.png|alt=applitools_test_manager_page_description]]
+![applitools_test_manager_page_description](images/applitools_test_manager_page_description.png)
 
 At the end of each test please call `ApplitoolsApi.endAssertions()`.
 ### Batches
@@ -116,5 +116,5 @@ and the following before the tests, related to home page
     }
 ```
 it is possible to group them like this
-[[images/applitools_test_manager_group_by_properites.png|alt=applitools_test_manager_group_by_properites]]
+![applitools_test_manager_group_by_properites](images/applitools_test_manager_group_by_properites.png)
 

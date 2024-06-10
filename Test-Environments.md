@@ -59,21 +59,21 @@ In your account setting on SauceLabs, you can find your personal access key by c
 
 ------------------------------------------------------------
 
-[[images/saucelabs_accesskey.png|alt=Access Key]]
+![Access Key](images/saucelabs_accesskey.png)
 
 ## TestingBot: How to find your credentials
 In your account on TestingBot, you can find your personal access key and secret that allows you to access their service in a programmatic way. You need to add them to the configuration above. Please keep your credentials secret. 
 
 ------------------------------------------------------------
 
-[[images/testingbot_accesskey.png|alt=Access Key]]
+![Access Key](images/testingbot_accesskey.png)
 
 ## Browserstack: How to find your credentials
 You can access your account settings on Browserstack via [[this|https://www.browserstack.com/accounts/settings]] link. On the "Automate" card you will see your username and access key.
 
 ------------------------------------------------------------
 
-[[images/browserstack_accesskey.png|alt=Access Key]]
+![Access Key](images/browserstack_accesskey.png)
 
 ## Proxy setup
 In case you need to access the test environment of your choice via a proxy, you are able to configure the proxy using the following settings.

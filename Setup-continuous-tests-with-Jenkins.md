@@ -3,25 +3,25 @@ Jenkins is a CI (continuous integration) and CD (continuous delivery) software t
 
 ## Allure plugin for Jenkins
 The Allure project has created a plugin for Jenkins that simplifies the report handling and enables the trend history generation for the recent builds.
-[[images/allure_jenkins.png|alt=Allure Jenkins Plugin]]
+![Allure Jenkins Plugin](images/allure_jenkins.png)
 
 In order to use that plugin you need to install it first. Log into Jenkins as an administrator and navigate to the "Manage Plugins" page.
-[[images/jenkins_plugin_management.png]]
+![](images/jenkins_plugin_management.png)
 
 Click then the "Available" tab, search for the "Allure Jenkins Plugin" and install it. Do the same for the "Xvfb plugin" if you want to run browser based tests on the machine that also hosts Jenkins.
 
-[[images/jenkins_available_plugins.png]]
+![](images/jenkins_available_plugins.png)
 
 After that you need to configure the new installed plugin(s).
 
 **Important**: Allure plugin version is not matching the version of Allure Commandline tool that will be used to generate report after test. Beginning from Neodymium v5.0.0 the minimal version of Allure Commandline should be 2.27.0. Please, configure this version in the Manage Jenkins > Tools like on the image below:
 
-[[images/allure-commandline-installations-jenkins.png]]
+![](images/allure-commandline-installations-jenkins.png)
 
 
 **NOTE**: Since Xvfb is system specific we can not provide an installation guide for that.
 
-[[images/jenkins_global_config_allure.png]]
+![](images/jenkins_global_config_allure.png)
 
  by following these [[instructions|https://docs.qameta.io/allure/#_jenkins]].
 
