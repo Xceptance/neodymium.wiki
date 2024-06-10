@@ -20,7 +20,7 @@ Provides data for all test classes that are in the same package and inherits to 
 
 
 
-![Test data](images/eclipse_testdata_example.png)
+![Test data](images/eclipse_testdata_example.png-"Test-data")
 
 ### Data sets
 Data sets are special as each defined set of data automatically causes a separate run of all tests of the class it is defined for. So for example: If you execute a test case and have a data set file with three data sets, it will be automatically executed for each and every defined data set unless told otherwise.
