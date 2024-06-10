@@ -2,7 +2,7 @@ Selenium [Grid](https://github.com/SeleniumHQ/selenium/wiki/Grid2) is a web driv
 
 In order to get that cloud running you need to start a server (called hub in Selenium) on an machine. You also need to have at least one node that is registered to the hub and provides at least one browser configuration.
 
-With our [multi browser support](multi browser support) you annotate the required web browser on your test and Neodymium takes care of the web browser's lifecycle. To get that running in combination with Selenium grid you need to set up the grid by following this [quick start guide](https://github.com/SeleniumHQ/selenium/wiki/Grid2#quick-start). After that you need to create an entry in file `config/credentials.properties` that describes the access to your hub. Finally you need to set the `testEnvironment` property for the browser configuration 
+With our [multi browser support](multi-browser-support) you annotate the required web browser on your test and Neodymium takes care of the web browser's lifecycle. To get that running in combination with Selenium grid you need to set up the grid by following this [quick start guide](https://github.com/SeleniumHQ/selenium/wiki/Grid2#quick-start). After that you need to create an entry in file `config/credentials.properties` that describes the access to your hub. Finally you need to set the `testEnvironment` property for the browser configuration 
 
 ## Example
 ###### `config/credentials.properties`

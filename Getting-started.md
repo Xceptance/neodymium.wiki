@@ -5,10 +5,10 @@ We maintain the Neodymium-Template project to have a common starting point when 
 1. Rename your project by working through the taking ownership section of [Neodymium-Template](https://github.com/Xceptance/neodymium-template#taking-ownership)
 1. Decide whether you want to go the pure java or the cucumber way and remove the unneeded files as described in the [remove unneeded code approach](https://github.com/Xceptance/neodymium-template#remove-unneeded-code-approach) section of Neodymium-Template.
 1. Use all features that you like e.g.:
-   - [Page objects](Page objects)
-   - [Multi browser support](Multi browser support)
-   - [Test data provider](Test data provider)
-   - [Allure reports](Allure reports)
+   - [Page objects](Page-objects)
+   - [Multi browser support](Multi-browser-support)
+   - [Test data provider](Test-data-provider)
+   - [Allure reports](Allure-reports)
    - [Test Recording](https://github.com/Xceptance/neodymium-library/wiki/TestRecording)
    - [Logging](Logging)
 

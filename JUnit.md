@@ -40,14 +40,14 @@ With Neodymium a test case can be executed with different test data sets and thu
 * `@RandomBrowser`
 * `@SuppressBrowser`
 
-Please check the [Multi browser support](Multi browser support) page for detailed information.
+Please check the [Multi browser support](Multi-browser-support) page for detailed information.
 
 #### Test data
 * `@DataSet`
 * `@SuppressDataSet`
 * `@DataFile`
 
-Please check the [Test data provider](Test data provider) page for detailed information.
+Please check the [Test data provider](Test-data-provider) page for detailed information.
 
 ## Test execution order for particular test
 In general the test execution order of JUnit. More info [for JUnit4](https://github.com/junit-team/junit4/wiki/Test-execution-order) and [for JUnit5](https://junit.org/junit5/docs/current/user-guide/#writing-tests-test-execution-order). This means by default there is no fixed order within the methods annotated with `@Test` or `@NeodymiumTest`.

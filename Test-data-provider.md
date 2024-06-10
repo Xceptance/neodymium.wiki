@@ -20,7 +20,7 @@ Provides data for all test classes that are in the same package and inherits to 
 
 
 
-![Test data](images/eclipse_testdata_example.png "Test data")
+![Test data](images/eclipse_testdata_example.png)
 
 ### Data sets
 Data sets are special as each defined set of data automatically causes a separate run of all tests of the class it is defined for. So for example: If you execute a test case and have a data set file with three data sets, it will be automatically executed for each and every defined data set unless told otherwise.
@@ -61,7 +61,7 @@ public class MyTest
 ```
 On execution of the code above Eclipse' JUnit view will display the following output
 
-![](images/eclipse_junit_view_example_1.png "")
+![](images/eclipse_junit_view_example_1.png-"")
 
 #### Example 2
 > **NOTE**: use same CSV file as above
@@ -90,7 +90,7 @@ public class MyTest
     }
 }
 ```
-![](images/eclipse_junit_view_example_2.png "")
+![](images/eclipse_junit_view_example_2.png-"")
 
 #### Example 3
 Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
