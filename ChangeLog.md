@@ -6,9 +6,9 @@
 
 - Feature: Support JUnit5:
 
-  - see link *<u>(add link to docu here)</u>* for changes compared to JUnit4
+  - see [link](JUnit#JUnit5) for changes compared to JUnit4
 
-- Feature: Browser preferences can be configured via properties: (#192)
+- Feature: [Browser preferences](Multi-browser-support#Browser-preference-configuration) can be configured via properties: 
 
   - Global browser settings like the home page, alerts permission, default folders, etc. can now be set in the properties files of the Neodymium browser properties using the keyword .preferences (Currently, these preferences are only supported by Chrome and Firefox.)
 
@@ -22,7 +22,7 @@
 
 
   
-- Improvement: Filter test execution
+- Improvement: [Filter test execution](Neodymium-configuration-properties#Testfiltering-configuration)
 
   - Now it is possible to use regex for class name, method name and data set id to filter testcase execution
 
@@ -30,19 +30,19 @@
 
   - Only for Chrome & Firefox
 
-- Improvement: Locale Check 
+- Improvement: [Locale Check](Neodymium-configuration-properties#Localization) 
 
   - checks for given locale matching a given list similar to Neodymium.isSite(String... sites)
   
-- Improvement: @WIP- Annotation
+- Improvement: [@WIP- Annotation](WorkInProgress)
 
   - You are able to run a single test, a nice way while implementing new stuff  
 
-- Improvement: @RandomDataSet annotation
+- Improvement: [@RandomDataSet annotation](Test-data-provider#Data-sets)
 
   - Allows to run tests with certain amount of random data sets, given from defined test data list
   
-- Improvement: @DataItem annotation  
+- Improvement: [@DataItem annotation](Test-data-provider#Data-item)  
 
   - Used to instantiate object with values stemming from test data
 
