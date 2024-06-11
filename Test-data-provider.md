@@ -898,13 +898,13 @@ In case there are no objects that match the name, the JSON objects or names that
 
 #### Example 
 Instead of
-```
+```Java
 String description = DataUtils.get("$.description", String.class);
 ```
 
 use
 
-```
+```Java
 @DataItem ("$.description")
 public string description 
 ```
