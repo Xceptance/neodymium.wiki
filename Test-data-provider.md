@@ -892,9 +892,9 @@ public void testGetByPath() throws Exception
 ```
 ### Data items 
 
-The annotation `@DataItem` is used for instantiating objects with values originated from your test data.
+The annotation `@DataItem` is used to instantiate objects with values originated from your test data.
 By default, the objects with a name matching the one of the variable will be parsed to the variable. 
-In case there are no objects that match the name found, the JSON objects or names that match the fields of the variable will be used to instantiate the corresponding fields.
+In case there are no objects that match the name, the JSON objects or names that match the fields of the variable will be used to instantiate the corresponding fields.
 
 #### Example 
 Instead of
