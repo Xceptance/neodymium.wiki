@@ -26,11 +26,11 @@
 
   - Now it is possible to use regex for class name, method name and data set id to filter testcase execution
 
-- Improvement: Configure standard download folder
+- Improvement: Configure standard [download folder](Multi-browser-support#Browser-profile-configuration)
 
   - Only for Chrome & Firefox
 
-- Improvement: [Locale Check](Neodymium-configuration-properties#Localization) 
+- Improvement: [Locale Check](Neodymium-context#Locale) 
 
   - checks for given locale matching a given list similar to Neodymium.isSite(String... sites)
   
@@ -46,7 +46,7 @@
 
   - Used to instantiate object with values stemming from test data
 
-- Improvement: Waiting functions optionalWaitUntilCondition & optionalWaitWhileCondition
+- Improvement: [Waiting functions](Utility-classes#Example5-optionalWaitConditions) optionalWaitUntilCondition & optionalWaitWhileCondition
 
   - Waits until an optional element matches a condition and returns false if the element does not match the given condition or cannot be found in given time.
   
