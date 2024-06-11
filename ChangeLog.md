@@ -1,5 +1,9 @@
 ##Version 5.0
 
+- Feature: Testrecording supported
+	
+  - saved as video or gif, for further information check the [documentation](testrecording)  
+
 - Feature: Support JUnit5:
 
   - see link *<u>(add link to docu here)</u>* for changes compared to JUnit4
@@ -7,10 +11,6 @@
 - Feature: Browser preferences can be configured via properties: (#192)
 
   - Global browser settings like the home page, alerts permission, default folders, etc. can now be set in the properties files of the Neodymium browser properties using the keyword .preferences (Currently, these preferences are only supported by Chrome and Firefox.)
-  
-- Feature: Testrecording supported
-	
-  - saved as video or gif,   
 
 
 
@@ -21,26 +21,22 @@
 - Update: Selenium 4/Selenide 7
 
 
+  
+- Improvement: Filter test execution
 
-- Improvement: @WIP- Annotation:
-
-  - You are able to run a single test, a nice way while implementing new stuff
-
-- Improvement: Timing settings in long-format:
-
-  - Because it is common standard
+  - Now it is possible to use regex for class name, method name and data set id to filter testcase execution
 
 - Improvement: Configure standard download folder
 
   - Only for Chrome & Firefox
 
-- Improvement: Filter test execution:
-
-  - Now it is possible to use regex for class name, method name and data set id to filter testcase execution
-
 - Improvement: Locale Check 
 
   - checks for given locale matching a given list similar to Neodymium.isSite(String... sites)
+  
+- Improvement: @WIP- Annotation
+
+  - You are able to run a single test, a nice way while implementing new stuff  
 
 - Improvement: RandomDataSet annotation
 
@@ -56,6 +52,13 @@
   
 - Improvement : Catching StaleElementReferenceException for SelenideAddons.$safe
 
+- Improvement: Logging with Log4j as standard removed
+  
+  - If you want to use Logging, you can now integrate every library you want to use. For further Information look up how to setup [here] (Logging)  
+
+- Improvement: Timing settings in long-format:
+
+  - Because it is common standard
 
 
 - Deprecated: Opera and PhantomJS driver no longer supported:
