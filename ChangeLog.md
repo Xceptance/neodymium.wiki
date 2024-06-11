@@ -38,11 +38,11 @@
 
   - You are able to run a single test, a nice way while implementing new stuff  
 
-- Improvement: RandomDataSet annotation
+- Improvement: @RandomDataSet annotation
 
   - Allows to run tests with certain amount of random data sets, given from defined test data list
   
-- Improvement: DataItem annotation  
+- Improvement: @DataItem annotation  
 
   - Used to instantiate object with values stemming from test data
 
