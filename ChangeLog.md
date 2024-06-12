@@ -2,28 +2,20 @@
 
 ### Content
 
-- Feature: Testrecording supported
-	
-  - saved as video or gif, for further information check the [documentation](testrecording)  
+- Update: Selenium 4/Selenide 7
 
 - Feature: Support JUnit5:
 
   - see [here](JUnit#JUnit5) for changes compared to JUnit4
 
+- Feature: Testrecording supported
+	
+  - saved as video or gif, for further information check the [documentation](testrecording)  
+
 - Feature: [Browser preferences](Multi-browser-support#Browser-preference-configuration) can be configured via properties: 
 
   - Global browser settings like the home page, alerts permission, default folders, etc. can now be set in the properties files of the Neodymium browser properties using the keyword .preferences (Currently, these preferences are only supported by Chrome and Firefox.)
 
-
-
-- Update: Snakeyaml 2.0 :
-
-  - Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
-
-- Update: Selenium 4/Selenide 7
-
-
-  
 - Improvement: [Filter test execution](Neodymium-configuration-properties#Testfiltering-configuration)
 
   - Now it is possible to use regex for class name, method name and data set id to filter testcase execution
@@ -56,18 +48,19 @@
 
 - Improvement: Logging with Log4j as standard removed
   
-  - If you want to use Logging, you can now integrate every library you want to use. For further Information look up how to setup [here] (Logging)  
+  - If you want to use Logging, you can now integrate every library you want to use. For further Information look up how to setup [here](Logging)  
 
 - Improvement: Timing settings in long-format:
 
   - Because it is common standard
-
 
 - Deprecated: Opera and PhantomJS driver no longer supported:
 
   - removed due to Selenium 4 update, which no longer supports these driver
   
 - Deprecated: Removed visual assertions
+
+  - It never was perfect and we closed the beta version, working on a better solution
 
 
 ## Version 4.1.5
