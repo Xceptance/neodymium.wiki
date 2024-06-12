@@ -111,7 +111,7 @@ Updates:
 
 Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a handful documentation :stew:
 
-# Required Adoption
+### Required Adaption
 * Cucumber 6 no longer supports configuration via system property variables as stated in the [allure documentation](https://docs.qameta.io/allure/#_cucumber_jvm) see ([issue](https://github.com/cucumber/cucumber-jvm/pull/1958)). So if you use Neodymium with Cucumber as BDD approach, perform the following tasks to adapt these changes in your test suite:
   * Remove the following part from the `maven-surefire-plugin` plugin:
   ```
@@ -134,7 +134,7 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
     cucumber.plugin=io.qameta.allure.cucumber6jvm.AllureCucumber6Jvm
   ```
 
-# Content
+### Content
 **Features:**
 * Add check for test data key exists - #141 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#datautils)
 * Offer fixed random support - #85 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#fixed-random-support)
@@ -168,13 +168,13 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
 
 This time we added some new features for test executions, updated our dependencies, fixed some bugs and last but not least raised the JRE to 11.
 
-# Required Adoption
+### Required Adaption
 * Make sure your execution environment provides Java 11
 * Update the Java version of your test project to 11 instead of 1.8 **edited**
 * Update the aspectjweaver version to 1.9.6 to prevent issues with Java11 **edited**
 * If you manipulated the `WebDriverCache` or accessed the current `WebDriver` you may need to adapt your code to the newest API.
 
-# Content
+### Content
 **Features:**
 * Added a basic method for drag and drop - #127 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#selenideaddons)
 * Added a method to open a HTML snippet within the current browser #133 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#selenideaddons)
@@ -202,11 +202,11 @@ This time we added some new features for test executions, updated our dependenci
 
 Added some missing features and updated dependencies. :sparkles:
 
-# Required Adoption
+### Required Adaption
 * Cucumber refactored its API once more and we decided to adapt it. So if you use Neodymium with Cucumber, you need to perform the switch to the newer version within your `DriverHooks` class since we only accept the new `Scenario` class. Use the following import: `import io.cucumber.java.Scenario`.
 * Cucumber performed a major release so you also need to adapt you `pom.xml`. Replace the old adapter with the following line `<cucumber.options>--plugin io.qameta.allure.cucumber5jvm.AllureCucumber5Jvm</cucumber.options>`
 
-# Content
+### Content
 **Features:**
 * Add easy support for drag and drop e.g. sliders - #76 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#selenideaddons)
 * Support ShadowDOM (Thanks to https://github.com/selenide/selenide for adding support) - #113 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Shadow-DOM-Testing)
@@ -228,7 +228,7 @@ Added some missing features and updated dependencies. :sparkles:
 
 Added some missing features and updated dependencies. :sparkles:
 
-# Content
+### Content
 **Features:**
 * Parse a specific path/key of the data set as custom object- #104 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#complex-test-data-objects)
 * Retry a whole chain after a StaleElementReferenceException occurs - #105 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#example-2)
@@ -255,11 +255,11 @@ Added some missing features and updated dependencies. :sparkles:
 
 Sugar for test environments, WebDriver orchestration and data set usage :icecream:  
 
-# Required Adoption
-* Cucumber deprecated its API and we decided to switch to the new one. So if you use Neodymium with Cucumber you need to perform the switch to the newer version within your `DriverHooks` class since we only accept the new `Scenario` class. Nevertheless, we recommend to perform the other adoptions within the near future to have less work once the old API is dropped.
+### Required Adaption
+* Cucumber deprecated its API and we decided to switch to the new one. So if you use Neodymium with Cucumber you need to perform the switch to the newer version within your `DriverHooks` class since we only accept the new `Scenario` class. Nevertheless, we recommend to perform the other adaptions within the near future to have less work once the old API is dropped.
 * We moved the static function `BrowserStatement.quitCachedBrowser()` to a better internal place, hence we added a better entry point `WebDriverUtils.quitReusableCachedBrowsers()` that should be used.
 
-# Content
+### Content
 **Features:**
 * Improved test environment support- #95 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-Environments#browser-specific-test-environment-configuration)
 * Added a possibility to define the path of the data set file - #96 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#data-set-file-location)
