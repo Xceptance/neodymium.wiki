@@ -37,6 +37,7 @@ DataSet annotation can be parameterized to reference a specific data set. One co
   * randomSets `@DataSet(randomSets = 4)` an integer value meaning the number of randomly selected data sets to run the test with. If the corresponding test data file contains fewer data sets than mentioned you will receive the exception.
 * **@RandomDataSets**: Can be annotated to a method and/or class. This annotation allows to run test with certain amount of random data sets. The random data sets will be chosen from test data list. In case the annotated test also contains  `@DataSet` annotation, the random sets will be selected among the sets selected by the latter.
   * value: `@RandomDataSets(2)` an integer referencing a number of randomly selected data sets
+  
 #### Example 1
 
 MyTest.csv
@@ -61,7 +62,7 @@ public class MyTest
 ```
 On execution of the code above Eclipse' JUnit view will display the following output
 
-![](images/eclipse_junit_view_example_1.png-"")
+![](images/eclipse_junit_view_example_1.png)
 
 #### Example 2
 > **NOTE**: use same CSV file as above
@@ -90,7 +91,7 @@ public class MyTest
     }
 }
 ```
-![](images/eclipse_junit_view_example_2.png-"")
+![](images/eclipse_junit_view_example_2.png)
 
 #### Example 3
 Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
@@ -438,4 +439,22 @@ public void testGetByPath() throws Exception
     Object notSet = DataUtils.get("$.notSet", Object.class);
     Assert.assertEquals(null, notSet);
 }
+```
+### Data items 
+
+The annotation `@DataItem` is used to instantiate objects with values originated from your test data.
+By default, the objects with a name matching the one of the variable will be parsed to the variable. 
+In case there are no objects that match the name, the JSON objects or names that match the fields of the variable will be used to instantiate the corresponding fields.
+
+#### Example 
+Instead of
+```Java
+String description = DataUtils.get("$.description", String.class);
+```
+
+use
+
+```Java
+@DataItem ("$.description")
+public string description 
 ```
