@@ -473,9 +473,8 @@ browserprofile.<browser tag>.arguments = -profile-directory=/path/to/profile; -h
 ***Maven central***
 With this release Neodymium is available in [maven central](https://repo1.maven.org/maven2/com/xceptance/neodymium-library/). So you don't need any special repository entry in your projects pom to find Neodymium.
 
-## Updates
-***Updated Selenide***
-Selenide dependency has been updated from 4.10.01 to 4.12.2
+** Updates **
+* Selenide to 4.12.2
 
 ## Version 1.0.0
 
@@ -532,8 +531,8 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 
 ## Version 0.0.9 (beta)
 
-First release of Neodymium-Library.
-------------------------
+**First release of Neodymium-Library.**
+
 This software is currently not found in any central maven repository but in Xceptance's Nexus. To use this software add the following to your pom.
 
 ```xml
