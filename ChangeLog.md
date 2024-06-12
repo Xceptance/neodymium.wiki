@@ -1,12 +1,14 @@
 ## Version 5.0
 
+### Content
+
 - Feature: Testrecording supported
 	
   - saved as video or gif, for further information check the [documentation](testrecording)  
 
 - Feature: Support JUnit5:
 
-  - see [link](JUnit#JUnit5) for changes compared to JUnit4
+  - see [here](JUnit#JUnit5) for changes compared to JUnit4
 
 - Feature: [Browser preferences](Multi-browser-support#Browser-preference-configuration) can be configured via properties: 
 
