@@ -54,6 +54,10 @@
 
   - Because it is common standard
 
+- Update: Snakeyaml 2.0 :
+
+  - Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
+
 - Deprecated: Opera and PhantomJS driver no longer supported:
 
   - removed due to Selenium 4 update, which no longer supports these driver
@@ -61,6 +65,9 @@
 - Deprecated: Removed visual assertions
 
   - It never was perfect and we closed the beta version, working on a better solution
+ 
+Updates:
+- TODO 
 
 
 ## Version 4.1.5
