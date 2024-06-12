@@ -67,9 +67,12 @@ TODO: A cool description
 
   - It never was perfect and we closed the beta version, working on a better solution
  
-Updates:
+**Updates:**
 - TODO 
 
+### Required Adaption
+
+Since this a big update with several major changes we created an article about the necessary steps to migrate to Neodymium version 5 [here](Migrate-to-Neodymium-5)
 
 ## Version 4.1.5
 
