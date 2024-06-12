@@ -6,7 +6,7 @@
 * [[How-to-set-up-a-WebDriver]]
 
 **Overview**
-* [Changelog](Changelog)
+* [Changelog](ChangeLog)
 
 **[[Neodymium features]]**
 * [[Neodymium-configuration-properties]]
