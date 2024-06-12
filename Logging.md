@@ -1,7 +1,33 @@
-We added logging support via [Simple Logging Facade for Java (SLF4J)](https://www.slf4j.org/). Doing so everybody is able to configure a logging framework.
+# SLF4J Facade
 
-## Setup
-With version 3.3.0 of Neodymium we added a basic logging configuration to the framework itself. We decided to use [Apache Log4j 2](https://logging.apache.org/log4j/2.x/) as a logging framework.
+We added logging support via [Simple Logging Facade for Java (SLF4J)](https://www.slf4j.org/). Doing so everybody is able to configure own logging framework according to wishes and requirements.
+
+**Important**: From now on it's required to set up some kind of logging in your test project. Otherwise, you will see the following message in the console durign execution of the tests:
+
+```
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[ERROR] SLF4J(W): No SLF4J providers were found.
+[ERROR] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[ERROR] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+```
+
+
+## Setup logging with Log4j
+
+If you are not sure, what framework to take for logging, we recommend [Apache Log4j 2](https://logging.apache.org/log4j/2.x/).
+
+To use it, simply add the dependency to your pom.xml:
+
+```xml
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-slf4j2-impl</artifactId>
+      <version>2.23.1</version>
+      <scope>test</scope>
+    </dependency>
+```
 
 Now you should be able to instantiate a logger and find messages of level `warning` and above within the console. Additionally, every logging event of severity `error` or above will be appended to `[PROJECT_PATH]\target\log\neodymium-error.log`.
 
@@ -36,7 +62,7 @@ The following listing shows the Log4j configuration provided by Neodymium. This 
   rootLogger.appenderRef.console.ref = STDOUT
 ```
 
-## Usage
+### Usage
 Before you can log a message you'll need a proper logger instance. The easiest and recommended way to retrieve a `Logger` instance is to use `LoggerFactory.getLogger()` as follows:
 
 ```java
