@@ -1,4 +1,4 @@
-##Version 5.0
+## Version 5.0
 
 - Feature: Testrecording supported
 	
@@ -68,14 +68,14 @@
 - Deprecated: Removed visual assertions
 
 
-##Version 4.1.5
+## Version 4.1.5
 
 As the previous Snakeyaml version (1.31) has some vulnerabilities that were fixed with the 1.33 version, we updated the dependency to make the library more secure.
 
 Updates:
 - Snakeyaml 1.33
 
-##Version 4.1.4
+## Version 4.1.4
 
 After Apache Common Text released a new version (1.10.0), we decided to update the dependency to prevent any attack scenarios from that side. We also updated some other tools to stay up-to-date.
 
@@ -85,7 +85,7 @@ Updates:
 - Apache Commons Lang 3.12.0
 - Snakeyaml 1.31
 
-##Version 4.1.2
+## Version 4.1.2
 
 After Log4j released a new version (2.16.0), we decided to update the dependency to prevent any attack scenarios from that side. We also updated some other tools to stay up-to-date.
 
@@ -99,7 +99,7 @@ Updates:
 - Slf4j API 1.7.32
 - Snakeyaml 1.29
 
-##Version 4.1.1
+## Version 4.1.1
 
 Security release
 Even though the standard usage of Neodymium itself doesn't provide an easy/useful attack scenario for the log4j issue (https://nvd.nist.gov/vuln/detail/CVE-2021-44228), we would like to encourage all our users to update the Neodymium dependency as soon as possible to avoid any further risks.
@@ -107,7 +107,7 @@ Even though the standard usage of Neodymium itself doesn't provide an easy/usefu
 Updates:
 - Apache Log4j dependencies 2.15.0
 
-##Version 4.1.0
+## Version 4.1.0
 
 Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a handful documentation :stew:
 
@@ -162,7 +162,7 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
 * Selenide 5.15.1 - #138
 * Snake YAML 1.27 - #138
 
-##Version 4.0.0
+## Version 4.0.0
 
 :four_leaf_clover: ping, pinG, piNG, pING, PING - Major Release v4.0.0 :four_leaf_clover:
 
@@ -198,7 +198,7 @@ This time we added some new features for test executions, updated our dependenci
 * OWNER 1.0.12 - #119
 * Selenide 5.14.2 - #119
 
-##Version 3.6.0
+## Version 3.6.0
 
 Added some missing features and updated dependencies. :sparkles:
 
@@ -224,7 +224,7 @@ Added some missing features and updated dependencies. :sparkles:
 * Selenide 5.10.0 - #114
 * SnakeYAML 1.26 - #114
 
-##Version 3.5.0
+## Version 3.5.0
 
 Added some missing features and updated dependencies. :sparkles:
 
@@ -251,7 +251,7 @@ Added some missing features and updated dependencies. :sparkles:
 * Maven Surefire Plugin 22.2.2 - #106
 * Selenide 5.6.0 - #106
 
-##Version 3.4.0
+## Version 3.4.0
 
 Sugar for test environments, WebDriver orchestration and data set usage :icecream:  
 
@@ -281,14 +281,14 @@ Sugar for test environments, WebDriver orchestration and data set usage :icecrea
 * SLF4J API 1.7.28 - #98
 * SnakeYAML 1.25 - #98
 
-##Version 3.3.1
+## Version 3.3.1
 
 The release fixes a bug introduced in Neodymium v3.3.0. :bug:
 
 **Bugfixes:**
 * Fixed a bug in DataUtils.get that resulted in a JsonSyntaxException when parsing strings containing spaces - #93
 
-##Version 3.3.0
+## Version 3.3.0
 
 This release (re)adds support for logging, local Safaris and complex test data objects. :sunrise_over_mountains:
 
@@ -309,7 +309,7 @@ Furthermore, we moved the CucumberPico and the Log4j2 dependencies into Neodymiu
 * Cucumber 4.3.1 - #88  
 * and some more - #88  
 
-##Version 3.2.0
+## Version 3.2.0
 
 This release improves the support for third party SeleniumGrid vendors such as TestingBot and SauceLabs. 🤖
 
@@ -327,7 +327,7 @@ This release improves the support for third party SeleniumGrid vendors such as T
 * Cucumber 4.3.0 - #81  
 * and some more - #81  
 
-##Version 3.1.0
+## Version 3.1.0
 
 This release contains a lot of updates for the used dependencies. We also updated the dependencies for our example and template projects on GitHub, so please review them to find out what could be updated in your test project in order to use the latest and greatest :wink:
 
@@ -350,7 +350,7 @@ This release contains a lot of updates for the used dependencies. We also update
 * Cucumber 4.2.3 - #48
 * and nearly every other - #75
 
-##Version 3.0.0
+## Version 3.0.0
 
 The major train is running again. 🚂woop... Woop... WOOP... 🎉
 
@@ -383,7 +383,7 @@ We improved and adjusted our ways to configure Neodymium again. Unfortunately th
 **Updates:**
 * Selenide 5.0.0
 
-##Version 2.1.0
+## Version 2.1.0
 
 **General**
 * Increased unit test coverage
@@ -396,7 +396,7 @@ We improved and adjusted our ways to configure Neodymium again. Unfortunately th
 **Bugfixes:**
 * Allure reports generated in Java project will contain screenshots and page sources again
 
-##Version 2.0.0
+## Version 2.0.0
 
 We are pleased to announce that Neodymium has been released in version 2.0.0 🎉
 
@@ -434,7 +434,7 @@ We covered some new topics in our [GitHub wiki](https://github.com/Xceptance/neo
 * [Using JUnit Categories for Maven execution](https://github.com/Xceptance/neodymium-library/wiki/Build-with-Maven)
 * [Visual Assert](https://github.com/Xceptance/neodymium-library/wiki/Visual-assert)
 
-##Version 1.1.0
+## Version 1.1.0
 
 We are pleased to announce that Neodymium has been released in version 1.1.0 :tada:
 
@@ -477,7 +477,7 @@ With this release Neodymium is available in [maven central](https://repo1.maven.
 ***Updated Selenide***
 Selenide dependency has been updated from 4.10.01 to 4.12.2
 
-##Version 1.0.0
+## Version 1.0.0
 
 Welcome to the v1.0.0 release of Neodymium-Library
 
@@ -502,7 +502,7 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 **Updates:**
 * no dependencies were updated
 
-##Version 0.2.1
+## Version 0.2.1
 
 **General**
 * Added support for Java10 build environments
@@ -515,7 +515,7 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 **Updates:**
 * Using Cucumber 2.4.0
 
-##Version 0.1.0
+## Version 0.1.0
 
 **Features:**
 * Added function parentsBySubElement to SelenidePlus
@@ -530,7 +530,7 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 **Updates:**
 * Using Allure 2.6.0
 
-##Version 0.0.9 (beta)
+## Version 0.0.9 (beta)
 
 First release of Neodymium-Library.
 ------------------------
@@ -550,5 +550,3 @@ This software is currently not found in any central maven repository but in Xcep
     <version>0.0.9</version>
 </dependency>
 ```
-
-##TODO copy all past release notes!
