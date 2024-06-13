@@ -68,7 +68,8 @@ TODO: A cool description
   - It never was perfect and we closed the beta version, working on a better solution
  
 **Updates:**
-- TODO 
+- Snakeyaml 2.0
+- 
 
 ### Required Adaption
 
