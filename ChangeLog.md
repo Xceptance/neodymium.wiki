@@ -55,10 +55,6 @@ TODO: A cool description
 
   - Because it is common standard
 
-- Update: Snakeyaml 2.0 :
-
-  - Unsafe deserialization vulnerability in SnakeYaml (CVE-2022-1471)
-
 - Deprecated: Opera and PhantomJS driver no longer supported:
 
   - removed due to Selenium 4 update, which no longer supports these driver
@@ -68,8 +64,20 @@ TODO: A cool description
   - It never was perfect and we closed the beta version, working on a better solution
  
 **Updates:**
-- Snakeyaml 2.0
-- 
+
+- Allure 2.26.0
+- Apache commons-csv 1.10.0
+- Apache commons-lang3 3.14.0
+- Apache commons-text 1.11.0
+- Cucumber 6.9.0
+- JUnit 4.13.1
+- JUnit 5.8.0
+- log4j 2.23.1
+- Maven Compiler 17
+- Selenide 7.2.0
+- slf4j-api 2.0.12
+- Snakeyaml 2.2
+- Surefire 3.0.0.
 
 ### Required Adaption
 
