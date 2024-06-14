@@ -1,5 +1,7 @@
 ## Version 5.0
-TODO: A cool description
+The wait is over!. Today we finally get back on the major release train and present you the new Neo 5.0.0. Back to state of the art technologies with Selenium 7 and jUnit 5 we bring a bunch of new functionalities, improvements and new features. 
+Did you ever want to follow the whole journey of your automated user through the site? Well we now have a video recording of your testcases added. We improved the selection of tests to run as well as the way we can configure the browser and a lot of other smaller or bigger things to help you with your automation journey.
+Please see below for what you can find inside the big box of updated code.
 
 ### Content
 
