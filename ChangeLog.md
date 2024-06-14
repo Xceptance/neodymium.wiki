@@ -1,5 +1,5 @@
 ## Version 5.0.0
-The wait is over!. Today we finally get back on the major release train and present you the new Neo 5.0.0. Back to state of the art technologies with Selenium 7 and jUnit 5 we bring a bunch of new functionalities, improvements and new features. 
+The wait is over! Today we finally get back on the major release train and present you the new Neo 5.0.0. Back to state of the art technologies with Selenium 7 and jUnit 5 we bring a bunch of new functionalities, improvements and new features. 
 
 Did you ever want to follow the whole journey of your automated user through the site? Well we now have a video recording of your testcases added. We improved the selection of tests to run as well as the way we can configure the browser and a lot of other smaller or bigger things to help you with your automation journey.
 
@@ -9,7 +9,7 @@ Please see below for what you can find inside the big box of updated code.
 
 - Update: Selenium 4/Selenide 7
 
-- Feature: Support JUnit5:
+- Feature: Support JUnit5
 
   - see [here](JUnit#JUnit5) for changes compared to JUnit4
 
@@ -17,7 +17,7 @@ Please see below for what you can find inside the big box of updated code.
 	
   - saved as video or gif, for further information check the [documentation](testrecording)  
 
-- Feature: [Browser preferences](Multi-browser-support#Browser-preference-configuration) can be configured via properties: 
+- Feature: [Browser preferences](Multi-browser-support#Browser-preference-configuration) can be configured via properties
 
   - Global browser settings like the home page, alerts permission, default folders, etc. can now be set in the properties files of the Neodymium browser properties using the keyword .preferences (Currently, these preferences are only supported by Chrome and Firefox.)
 
@@ -55,11 +55,11 @@ Please see below for what you can find inside the big box of updated code.
   
   - If you want to use Logging, you can now integrate every library you want to use. For further Information look up how to setup [here](Logging)  
 
-- Improvement: Timing settings in long-format:
+- Improvement: Timing settings in long-format
 
   - Because it is common standard
 
-- Deprecated: Opera and PhantomJS driver no longer supported:
+- Deprecated: Opera and PhantomJS driver no longer supported
 
   - removed due to Selenium 4 update, which no longer supports these driver
   
