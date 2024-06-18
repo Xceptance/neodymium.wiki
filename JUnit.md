@@ -56,7 +56,7 @@ The test methods are retrieved as unordered list but while computing the test mu
 
 As stated above, JUnit does not execute the computed test methods in any particular order. For cases where a fix and predictable execution order is desired/required, JUnit4's `FixMethodOrder` annotation and JUnit5's `TestMethodOrder` annotation can be used for Neodymium tests as well (see example below).
 
-###Example JUnit5
+### Example JUnit5
 Given the following test class and let's assume we execute it with a data file containing 3 data sets:
 
 ```Java
@@ -119,7 +119,7 @@ testB with browser: 'FF_1024x768' and data set: 'dataSet1'.
  
  ```
 
-###Example JUnit4
+### Example JUnit4
 Given the following test class and let's assume we execute it with a data file containing 3 data sets:
 
 ```Java
