@@ -5,6 +5,9 @@
 * [Build with Maven](Build-with-Maven)
 * [How to set up a WebDriver](How-to-set-up-a-WebDriver)
 
+**Overview**
+* [Changelog](ChangeLog)
+
 **Neodymium features**
 * [Neodymium configuration properties](Neodymium-configuration-properties)
 * [Neodymium context](Neodymium-context)
