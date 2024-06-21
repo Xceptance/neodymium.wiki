@@ -2,7 +2,12 @@
 
 We are thrilled to announce the release of Neodymium 5. It's a big milestone that brings support for JUnit 5 and Selenium 4 / Selenide 6 or above. Due to these major changes there is some additional effort required to migrate your project to Neodymium 5.
 
-## 1. General changes in POM
+## 1. Requirements
+
+Please note that Neodymium 5 needs a higher JDK version. Please update your system to JDK 17. 
+
+
+## 2. General changes in POM
 
 If you took our [neodymium-template](https://github.com/Xceptance/neodymium-template) project as basis you need to change the properties in your `pom.xml` to the following:
 
@@ -39,7 +44,7 @@ In case you have your own project structure, here are some instructions for what
       </plugin>
 ```
 
-## 2. Changes in Selenide assertions
+## 3. Changes in Selenide assertions
 
 The now used Selenide version contains the following changes that may have impact on your project:
 
@@ -49,7 +54,7 @@ The now used Selenide version contains the following changes that may have impac
 
 * The `getSelectedText()` method is renamed to `getSelectedOptionText()`
 
-## 3. Changes that might be required for your CI/CD (esp. Jenkins)
+## 4. Changes that might be required for your CI/CD (esp. Jenkins)
 
 The Allure version that is now used in Neodymium is incompatible with Allure Commandline Tools versions below 27th. Therefore, if you use the Allure Commandline tool to generate Allure Reports, you will need to update it to be able to generate the report. 
 
@@ -58,13 +63,13 @@ If you use the Allure Report plugin in Jenkins to generate and store the report 
 ![Allure Commandline tools configuration in Jenkins](images/allure-commandline-installations-jenkins.png)
 
 
-## 4. Changes required if you want to stay with JUnit 4 but with Neodymium 5
+## 5. Changes required if you want to stay with JUnit 4 but with Neodymium 5
 
 Although JUnit5 introduced a lot of useful features, we don't want to force you using it in your project. The reasons for staying with JUnit4 may be different, from being compatible with other dependencies to just going old school ;)
 
 Nevertheless it's still required to introduce some changes in project even in this case.
 
-### 4.1 Changes in POM
+### 5.1 Changes in POM
 
 Include JUnit4 vintage engine as dependency for Maven Surefire Plugin into the `pom.xml` (if you use neodymium-template as basis, it would be right after the Aspectjs dependency)
 
@@ -110,7 +115,7 @@ Include JUnit4 vintage engine as dependency for Maven Surefire Plugin into the `
       </plugin>
 ```
 
-### 4.2 Changes in imports
+### 5.2 Changes in imports
 
 As Neodymium 5 now supports both JUnit4 and JUnit5 but the offered sugar is mutual for both implementations, a lot of classes were moved to different packages:
 
@@ -123,7 +128,7 @@ As Neodymium 5 now supports both JUnit4 and JUnit5 but the offered sugar is mutu
 
 Please be aware of these changes and update your imports to make your project compile properly. This step is also required if you want to switch to JUnit 5
 
-### 4.3 Example test with JUnit4
+### 5.3 Example test with JUnit4
 
 ```
 import org.junit.jupiter.api.Test;
@@ -145,7 +150,7 @@ public class HomePageTest
 
 ```
 
-## 5. Steps to update to JUnit5
+## 6. Steps to update to JUnit5
 
 If you decided to go for JUnit5, you are definitely on the right way to make your tests modern and powerful. The JUnit5 is no more just a framework to execute tests, as with introduced `Extendtion`s it's now much easier to customize the test execution to exact needs of your project. Our aim was also to make your customizations compatible with the Neodymium sugar. Here are things you need to know to be able to use Neodymium with JUnit5 in your project and to customize the execution process if needed:
 
@@ -160,7 +165,7 @@ If you decided to go for JUnit5, you are definitely on the right way to make you
    * `@AfterClass` with `@AfterAll`
    * `@Ignore` with `@Disabled` 
    
-### 5.1 Example test with JUnit5
+### 6.1 Example test with JUnit5
 
 ```
 import com.xceptance.neodymium.common.browser.Browser;
