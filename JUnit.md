@@ -66,6 +66,19 @@ Given the following test class and let's assume we execute it with a data file c
 public class HomePageTest
 {
 
+    @BeforeAll
+    public void systemSetUp()
+    {
+        // Anything that should be happening, before the test class is initiated
+    }
+
+    @BeforeEach
+    public void setUp()
+    {
+        // Anything that should be happening, before each test method is starting
+    }
+
+
     @Order(1)
     @NeodymiumTest
     public void a()
@@ -90,6 +103,18 @@ public class HomePageTest
     public void c()
     {
         System.out.println("testB with browser: '" + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
+    }
+    
+    @AfterEach
+    public void tearDown()
+    {
+        // Anything that should be happening, after each single test method
+    }
+    
+    @AfterAll
+    public void systemTearDown()
+    {
+        // Anything that should be happening, once all test of this class have finished
     }
 }
 ```
@@ -129,6 +154,19 @@ Given the following test class and let's assume we execute it with a data file c
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class OrderDemoTest
 {
+
+    @BeforeClass
+    public void systemSetUp()
+    {
+        // Anything that should be happening, before the test class is initiated
+    }
+    
+    @Before
+    public void setUp()
+    {
+        //Anything that should be happening, before each test method is starting
+    }
+    
     @Test
     public void testC()
     {
@@ -153,6 +191,18 @@ public class OrderDemoTest
     {
         System.out.println("testA with browser: '" + Neodymium.getBrowserProfileName() + "' and data set: '" + Neodymium.dataValue("testId") + "'.");
     }
+    
+    @After
+    public void tearDown()
+    {
+        //Anything that should be happening, after each single test method 
+    }
+
+    @AfterClass
+    public void systemTearDown()
+    {
+        // Anything that should be happening, once all test of this class have finished
+    }    
 }
 ```
 
