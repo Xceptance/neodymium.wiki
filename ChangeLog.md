@@ -10,6 +10,7 @@ With our latest release we also introduced some minor bugs. Since one of those b
 - fixed bug #266 - no more test data mixup between test cases
 - fixed bug #263 - too much log data for catched StaleElementReferenceExceptions
 - fixed bug #262 - slight unwanted change in browser config on inherited annotations
+- fixed bug #182 - while removing old code we left some (now) unused config files, which might be confusing
 - probably added some nice additional bugs to have more fun with the next release
 
 
