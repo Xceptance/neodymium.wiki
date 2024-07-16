@@ -1,3 +1,18 @@
+## Version 5.0.1 - Bugfix
+
+_Any man can make mistakes, but only an idiot persists in his error._
+"Marcus Tullius Cicero"
+
+With our latest release we also introduced some minor bugs. Since one of those bugs allowed - in rare cases - test data to bleed over to another test case, we decided to release an bugfix release addressing our issues.
+
+### Content
+
+- fixed bug #266 - no more test data mixup between test cases
+- fixed bug #263 - too much log data for catched StaleElementReferenceExceptions
+- fixed bug #262 - slight unwanted change in browser config on inherited annotations
+- probably added some nice additional bugs to have more fun with the next release
+
+
 ## Version 5.0.0
 The wait is over! Today we finally get back on the major release train and present you the new Neodymium 5.0.0. Back to state of the art technologies with Selenium 7 and JUnit 5 we bring a bunch of new functionalities, improvements and new features. 
 
