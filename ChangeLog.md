@@ -1,7 +1,7 @@
 ## Version 5.0.1 - Bugfix
 
-_Any man can make mistakes, but only an idiot persists in his error._
-"Marcus Tullius Cicero"
+"Any man can make mistakes, but only an idiot persists in his error."
+_Marcus Tullius Cicero_
 
 With our latest release we also introduced some minor bugs. Since one of those bugs allowed - in rare cases - test data to bleed over to another test case, we decided to release an bugfix release addressing our issues.
 
