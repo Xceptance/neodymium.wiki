@@ -260,7 +260,7 @@ public class UserTestSuite
 }
 ```
 
-as you can see in the example, the suite class should be annotated with `@RunWith(Suite.class)` and `@Suite.SuiteClasses()`, the latter one should contain the test classes, which belong to the suite. All the test calsses in the suite can be configured like a normal Neodymium test, meaning that they should contain `@RunWith(NeodymiumRunner.class)` and browser configurations. If you use suites to run tests, you may want to exclude these same test from other test execution configurations since they would then be run twice unnecessarily. 
+As you can see in the example, the suite class should be annotated with `@RunWith(Suite.class)` and `@Suite.SuiteClasses()`, the latter one should contain the test classes, which belong to the suite. All the test classes in the suite can be configured like a normal Neodymium test, meaning that they should contain `@RunWith(NeodymiumRunner.class)` and browser configurations. If you use suites to run tests, you may want to exclude these same test from other test execution configurations since they would then be run twice unnecessarily. 
 
 Although this approach might be handy, be careful not to misuse this option, as it can increase the test execution time. This option might also be useful in case some of your tests need the same setup or cleanup. Please be aware that at the time when the methods annotated with `@BeforeClass` or `@AfterClass` are called, there is no browser and test data configuration available.
 
