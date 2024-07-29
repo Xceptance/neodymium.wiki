@@ -5,7 +5,7 @@ _John F. Kennedy_
 
 Due to some changes in Chrome 127, some features of the libraries we use no longer work in the versions we had, so we had to jump on the update train and catch up to the latest version numbers.
 
-** Updates **
+**Updates**
 * Selenide to 7.4.0
 * BrowserUp Proxy to 2.2.17 (also changed dependency: now com.github.valfirst.browserup-proxy instead of com.browserup)
 * Littleproxy to 2.0.22 
