@@ -1,7 +1,7 @@
 We enriched the Neodymium library to have an easy way to structure and manage test data in various ways.
 
 
-We support the following file formats:
+In general, we support the following file formats:
 * CSV
 * XML
 * JSON
@@ -9,10 +9,14 @@ We support the following file formats:
 
 > **NOTE**: This is also the order in which data set files and package test data files are searched. In case you have multiple data set files with the same name but different extensions, only the file which extension has higher priority in the list above will be taken in count. E.g. if you have `FooTest.csv` and `FooTest.json`, the test automation will only read data sets from the `FooTest.csv`.
 
-Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data which will be stored in a map that you can access later. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the possibility to override it at the same time. 
+Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the possibility to override it at the same time. 
+
 
 * **Data sets**:
 Contains multiple sets of data for a particular test class. A data set file must have the same name as the test class it is providing data for. For example: A data set file for a class named `foo.java` could be for example `foo.csv` or `foo.json`
+
+> Please note that in order to use complex data with nested objects currently **only JSON is supported**. Simple, key/value like data sets can be used with CSV, XML or JSON.
+
 * **Package test data**:
 Provides data for all test classes that are in the same package and inherits to classes all sub packages. Package test data is defined in a file named `package_testdata` which must contain data in one of the supported file formats and so it needs an proper file ending e.g.: `package_testdata.properties`
 
