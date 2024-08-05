@@ -3,8 +3,8 @@ We enriched the Neodymium library to have an easy way to structure and manage te
 
 In general, we support the following file formats:
 * CSV
-* XML
 * JSON
+* XML
 * Properties
 
 > **NOTE**: This is also the order in which data set files and package test data files are searched. In case you have multiple data set files with the same name but different extensions, only the file which extension has higher priority in the list above will be taken in count. E.g. if you have `FooTest.csv` and `FooTest.json`, the test automation will only read data sets from the `FooTest.csv`.
