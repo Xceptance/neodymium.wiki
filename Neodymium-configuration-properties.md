@@ -14,6 +14,15 @@ Those properties can be overwritten in the following way/order (The sytem enviro
  * a temporary properties file to change the configuration for a single test case during runtime (ConfigFactory.setProperty("neodymium.temporaryConfigFile", "file:PATH/[temporaryFile].properties")
  * System.getProperties() (passing configuration properties via the `-D` switch on command line)
  * System.getenv() (set configuration properties via your your system environment e.g. PATH) 
+ 
+ The Order in which the properties are loaded is as follows:
+ 1. System environemnt variables
+ 2. System properties
+ 3. temporary config file
+ 4. `config/dev-neodymium.properties`
+ 5. `config/neodymium.properties`
+ 
+ If one property exists in multiple of those places. The value of the higher ranking file is taken.
 
 ### Url properties
 
