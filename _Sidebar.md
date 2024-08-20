@@ -25,7 +25,7 @@
 * [JUnit](JUnit)
 * [Cucumber](Cucumber)
 * [Logging](Logging)
-* [Allure Reports](Allure-reports)
+* [Allure Reports](Allure)
 * [Running Tests In Parallel](Running-tests-in-parallel-batches)
 
 **Special**
