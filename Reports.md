@@ -17,3 +17,8 @@ This is activated by default but can be deactivated if the `neodymium.report.ena
 While activated, this feature adds the test data as an attachment with the name always starting with "Testdata" to the Allure report. It is important to mention, that it only applies to test data that is initialized with `DataUtils`  or  `DataItem`, both belonging to Neodymium.
 ![](images/allure_report_testdata_display.png)
 If the test data changes during the test run, it is also possible to add the changes as an additional attachment to the Allure report. To accomplish that, we implemented a helper function `addDataAsJsonToReport(String name, Object data)` in `AllureAddons`, belonging to Neodymium. The parameter `name` is the name of the attachment and the parameter `data` is the changed testdata.
+
+### Add Json Compare to report
+
+If you compare different json data and the comparison fails, you either get a huge and confusing error message or a short meaningless one, where you don't see what exactly went wrong. In order to prevent wasting time on looking through those kind of error messages, we have implemented the class `JsonAssert`, for what we utilized the already existing [JSONAssert](https://github.com/skyscreamer/JSONassert).
+If `assertEquals` fails, an attachment named "Json Compare" containing the differences of the json data is added to the Allure report. If `assertNotEquals` fails, an attachment named "Json View" containing the json data once is added to the Allure report.
