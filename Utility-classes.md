@@ -68,7 +68,7 @@ java
   // wait until the optional condition matches
             boolean var = SelenideAddons.optionalWaitUntilCondition($(<selector>), <condition>, CUSTOM_MAX_WAITING_TIME);
 ```
- 
+
 #### optionalWaitWhileCondition
 Waits while an optional element matches a condition without throwing an exception if the element does not exist.
 
@@ -173,3 +173,18 @@ public class SomeTest
 
 ## WebDriverUtils
 The [WebDriverUtils](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) class contains functions that need to/can be referenced within project if you want to use Cucumber with Neodymium. Please find more on this topic and how to use it in our [Cucumber](Cucumber) documentation.
+
+## NeoWaitTime
+The [NeoWaitTime](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/NeoWaitTime.java) contains wait functions for different standardized wait functions. These wait times can be changed via the Neodymium configuration. Here is a table to give an overview of what is used(Value is given in ms):
+
+|Name|Default value|calling function|property|
+| -------- | ------- | -------- | ------- |
+|Short|50|waitShortWaitTime()|neodymium.waitTime.short|
+|Standard|100|waitStandardWaitTime()|neodymium.waitTime.standard|
+|Double|200|waitDoubleWaitTime()|neodymium.waitTime.double|
+|Long|500|waitLongWaitTime()|neodymium.waitTime.long|
+
+There is the possibility of adding more custom wait times if necessary. This is done via the `neodymium.waitTime.customWaitTimes` property. Add your wait time as a key-value pair seperated by a `:` and seperate multiple pairs by a `,`. Your custom wait time can be called like this:
+```
+NeoWaitTime.waitCustomWaitTime(yourCustomKey)
+```
