@@ -184,7 +184,11 @@ The [NeoWaitTime](https://github.com/Xceptance/neodymium-library/blob/master/src
 |Double|200|waitDoubleWaitTime()|neodymium.waitTime.double|
 |Long|500|waitLongWaitTime()|neodymium.waitTime.long|
 
-There is the possibility of adding more custom wait times if necessary. This is done via the `neodymium.waitTime.customWaitTimes` property. Add your wait time as a key-value pair seperated by a `:` and seperate multiple pairs by a `,`. Your custom wait time can be called like this:
+There is the possibility of adding more custom wait times if necessary. This is done via the `neodymium.waitTime.custom` property. Add your wait time simply as a new key and value pair like other properties. For example like this:
+```
+neodymium.waitTime.custom.yourCustomKey = 1337
+```
+And call your custom wait time like this in your code:
 ```
 NeoWaitTime.waitCustomWaitTime(yourCustomKey)
 ```
