@@ -22,3 +22,43 @@ If the test data changes during the test run, it is also possible to add the cha
 
 If you compare different json data and the comparison fails, you either get a huge and confusing error message or a short meaningless one, where you don't see what exactly went wrong. In order to prevent wasting time on looking through those kind of error messages, we have implemented the class `JsonAssert`, for what we utilized the already existing [JSONAssert](https://github.com/skyscreamer/JSONassert).
 If `assertEquals` fails, an attachment named "Json Compare" containing the differences of the json data is added to the Allure report. If `assertNotEquals` fails, an attachment named "Json View" containing the json data once is added to the Allure report.
+
+### Lighthouse CLI
+
+Accessibility reports are crucial when testing web pages because they help to ensure that a site is usable for people of all abilities. That is why we introduced Google [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview?hl=de) to Neodymium, an open-source tool to improve the quality of web pages.
+
+#### Install Lighthouse CLI
+
+First of all we recommend installing a package manager like [npm](https://www.npmjs.com/), which we are also going to use in order to install [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) CLI. After you went through the installation process of npm, open a terminal and enter the command below.
+
+	npm install -g lighthouse
+
+
+To make sure the Lighthouse installation was successful, you can run the following command.
+
+	lighthouse --version
+
+#### Use Lighthouse CLI inside Neodymium
+
+With the objective of creating Lighthouse reports inside Neodymium we implemented the class ``LighthouseUtils``, containing the function ``createLightHouseReport(WebDriver driver, String URL, String reportName)``. By calling this function and adding the required parameters, a Lighthouse report of the current web page is generated and automatically added to the Allure report with the name specified in the ``reportName`` parameter. Keep in mind that creating a Lighthouse report only works while using Chrome or Chromium-based browsers.
+
+#### Lighthouse CLI Report
+
+A Lighthouse report consists of the following four categories.
+1. Performance
+2. Accessibility
+3. Best Practices
+4. Search Engine Optimisation (SEO)
+
+Each of those categories get a score between 1 and 100, which reveals how well the web page performed in every category. Therefor Google defines the following ranges.
+-   0 to 49: Poor
+-   50 to 89: Needs Improvement
+-   90 to 100: Good
+
+To enable validating the scores of all four categories, we implemented the following score thresholds in the ``neodymium.properties`` file.
+- ``neodymium.lighthouse.performance``
+- ``neodymium.lighthouse.accessiblity``
+- ``neodymium.lighthouse.bestPractices``
+- ``neodymium.lighthouse.seo``
+
+All of those configuration properties are set to 0.5 per default, which sets the score threshold of all categories to 50. That means each and every category needs to match or exceed a score of 50 for the test not to fail. All of the score thresholds can be changed depending on the user's wishes. 
