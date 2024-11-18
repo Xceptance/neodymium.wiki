@@ -49,12 +49,12 @@ All properties start with `video.` or `gif.` prefix depending on the format you 
 
 ## Manual Recordings
 
-If not configured otherwise the filming is starting automatically as soon as the browser opens and finishes once the test is done. If however only a specific part of each test should be filmed. For example if there are some warm up actions, which should be excluded, you can set `video.filmAutomatically = false` and or `gif.filmAutomatically = false`. In that case the filming needs to be started and finished manually in the test code using the following methods:
+If not configured otherwise the recording is starting automatically as soon as the browser opens and finishes once the test is done. If however only a specific part of each test should be filmed. For example if there are some warm up actions, which should be excluded, you can set `video.filmAutomatically = false` and or `gif.filmAutomatically = false`. In that case the recording needs to be started and finished manually in the test code using the following methods:
 
 ```java 
 FilmTestExecution.startVideoRecording(String <fileName>); 
 // some 
-FilmTestExecution.finishVideoRecording(String <fileName>, boolean <testFailed>); 
+FilmTestExecution.finishVideoFilming(String <fileName>, boolean <testFailed>); 
 ```
 
 If `testFailed` is `true`, the recording will be added to the allure report. For `false`, the recording will only be added to the allure report, if the recording property `appendAllRecordingsToAllureReport` is set to `true`. |
