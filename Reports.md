@@ -6,7 +6,7 @@ We have a short guide on how to set up [Allure](Allure-in-POM).
 
 To get even more insights into your test results we enriched the reports by additional data. This article is about the additional features we have added and how to use them.
 
-### Add links to report
+### Add Links To Report
 
 Sometimes it is necessary to know the exact link a step in the automation opened and sometimes it's just convenient to jump into a flow at a certain point. For this we have created a function which adds the currently displayed link as a step to the Allure report.
 
@@ -14,7 +14,7 @@ As soon as it is activated, every time a new page is called, a link to exactly t
 
 This is activated per default but can be deactivated via the `neodymium.report.enableStepLinks` property in the [Neodymium configuration](Neodymium-configuration-properties).
 
-### Add test data to report
+### Add Test Data To Report
 
 When looking into a failed testcase, it is necessary to get the corresponding test data to be able to replicate the issue. To not be forced to look through a bunch of code just to find the used test data, we have implemented the display of test data in JSON format for each test in the Allure report.
 
@@ -26,13 +26,13 @@ While activated, this feature adds the test data as an attachment with the name 
 
 If the test data changes during the test run, it is also possible to add the changes as an additional attachment to the Allure report. To accomplish that, we implemented a helper function `addDataAsJsonToReport(String name, Object data)` in `AllureAddons`, belonging to Neodymium. The parameter `name` is the name of the attachment and the parameter `data` is the changed testdata.
 
-### Add Json Compare to report
+### Add Json Compare To Report
 
 If you compare different json data and the comparison fails, you either get a huge and confusing error message or a short meaningless one, where you don't see what exactly went wrong. In order to prevent wasting time on looking through those kind of error messages, we have implemented the class `JsonAssert`, for what we utilized the already existing [JSONAssert](https://github.com/skyscreamer/JSONassert).
 
 If `assertEquals` fails, an attachment named "Json Compare" containing the differences of the json data is added to the Allure report. If `assertNotEquals` fails, an attachment named "Json View" containing the json data once is added to the Allure report.
 
-### Lighthouse CLI
+### Lighthouse
 
 Accessibility reports are crucial when testing web pages because they help to ensure that a site is usable for people of all abilities. That is why we introduced Google [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview?hl=de) to Neodymium, an open-source tool to improve the quality of web pages.
 
@@ -46,11 +46,15 @@ To make sure the Lighthouse installation was successful, you can run the followi
 
 	lighthouse --version
 
-#### Use Lighthouse CLI inside Neodymium
+#### Use Lighthouse Inside Neodymium
 
 With the objective of creating Lighthouse reports inside Neodymium we implemented the class ``LighthouseUtils``, containing the function ``createLightHouseReport(String reportName)``. By calling this function, a Lighthouse report of the current web page is generated and automatically added to the Allure report with the name specified in the ``reportName`` parameter. Keep in mind that creating a Lighthouse report only works while using Chrome or Chromium-based browsers.
 
-#### Lighthouse CLI Report  
+#### Lighthouse Report  
+
+The generated Lighthouse reports can be found in the `target` directory of the user's repository and in the Allure report as an Attachment, visualized in the following image.
+
+![](images/allure_report_lighthouse_report_attachment.png)
 
 A Lighthouse report consists of the following four categories.
 
@@ -65,6 +69,9 @@ Each of those categories get a score between 1 and 100, which reveals how well t
 - 50 to 89: Needs Improvement
 - 90 to 100: Good
 
+#### Lighthouse Report Validation
+##### Lighthouse Category Score Validation
+
 To enable validating the scores of all four categories, we implemented the following score thresholds in the ``neodymium.properties`` file.
 
 - ``neodymium.lighthouse.assert.thresholdScore.performance``
@@ -74,7 +81,9 @@ To enable validating the scores of all four categories, we implemented the follo
 
 All of those configuration properties are set to 0.5 per default, which sets the score threshold of all categories to 50. That means each and every category needs to match or exceed a score of 50 for the test not to fail. All of the score thresholds can be changed depending on the user's wishes.
 
-We also implemented the property ``neodymium.lighthouse.assert.audits`` in the ``neodymium.properties`` file. This property makes it possible to validate Lighthouse audits. In order to do that the user has to specify the `id` of all audits that should be validated as the property itself. So for example: ``neodymium.lighthouse.assert.audits = aria-roles aria-text`` validates that no error occurs in the Lighthouse audits ``aria-roles`` and ``aria-text``. All existing audit ID's and their correponsing titles are visualized in the table below.
+##### Lighthouse Audit Validation
+
+We also implemented the property ``neodymium.lighthouse.assert.audits`` in the ``neodymium.properties`` file. This property makes it possible to validate Lighthouse audits. In order to do that the user has to specify the `id` of all audits that should be validated as the property itself. So for example: ``neodymium.lighthouse.assert.audits = aria-roles aria-text`` validates that no error occurs in the Lighthouse audits `aria-roles` and `aria-text`. All existing audit ID's and their correponsing titles are visualized in the table below.
 
 |id|title|
 |:-|:-|
