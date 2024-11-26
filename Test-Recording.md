@@ -42,8 +42,9 @@ All properties start with `video.` or `gif.` prefix depending on the format you 
 | imageQuality | gif & video | double | Defines the value of the desired image quality percentage (value range: 0 $\le$ `imageQuality` $\le$ 1.0) |
 | imageScaleFactor | gif & video | doublr | defines the scale factor of the image (value range: 0 $\lt$ `imageScaleFactor` $\le$ 1.0)|
 | format | gif & video | String | defines the recording format: `mp4` or `gif` |
-| video.ffmpegBinaryPath | video | string | defines the path to the `ffmpeg` program |
-| video.ffmpegLogFile` | video | string | defines the path where the logfile is saved |
+| logInformationAboutRecording | gif & video | boolean | adds additional debug data about the video processing to the allure report |
+| video.ffmpegBinaryPath | video | String | defines the path to the `ffmpeg` program |
+| video.ffmpegLogFile` | video | String | defines the path where the logfile is saved |
 | gif.loop | gif | bool | Defines to repeat recording by themselves after finish |
 
 
