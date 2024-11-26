@@ -24,6 +24,8 @@ Those properties can be overwritten in the following way/order (The sytem enviro
 | neodymium.url.host | &lt;none&gt; | The host encoded in the URL |
 | neodymium.url.path | / | The path on the site that is used as test entry point |
 | neodymium.url.site | &lt;none&gt; | The site/channel part of the url |
+| neodymium.url.includeList | &lt;none&gt; | A list of URLs that the test is allowed to visit. Seperated by whitespaces |
+| neodymium.url.excludeList | &lt;none&gt; | A list of URLs that the test is forbidden to visit. Seperated by whitespaces |
 
 ### Localization
 
