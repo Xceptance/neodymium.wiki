@@ -21,3 +21,23 @@ While activated, this feature adds the test data as an attachment with the name 
 ![](images/allure_report_testdata_display.png)
 
 If the test data changes during the test run, it is also possible to add the changes as an additional attachment to the Allure report. To accomplish that, we implemented a helper function `addDataAsJsonToReport(String name, Object data)` in `AllureAddons`, belonging to Neodymium. The parameter `name` is the name of the attachment and the parameter `data` is the changed testdata.
+
+### Add custom data to Environment Section of the Report
+
+The Allure report offers a "Environment" section to store information about the testenvironment. This is especially helpful for keeping track of all the changes made to the testenvironment and their impact on the testreults. If you want to store your own information in this section, Neodymium provides a quick and easy way to do so.
+To activate the usage of custom data, you have to activate the `neodymium.report.environment.enableCustomData` property in the Neodymium configuration.
+
+Now to add a line to the environment section of the report simply add a line to a property file starting with `neodymium.report.environment.custom.` and a custom key value pair. This key value pair will than be added to your report. An example could look like this:
+```
+neodymium.report.environment.custom.yourKey = yourValue
+```
+The following spaces are eligible for storing such custom data pairs:
+1. `config/dev-neodymium.propeties` in the neodymium testsuite
+2. System environment variables
+3. System properties
+4. `config/credentials.properties` in the neodymium testsuite
+5. `config/neodymium.properties` in the neodymium testsuite
+
+This is also the order in which the custom data is read.
+
+Note: If there are duplicate keys, the value of the higher ranked file is taken.
