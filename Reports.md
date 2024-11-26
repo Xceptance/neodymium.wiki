@@ -41,3 +41,7 @@ The following spaces are eligible for storing such custom data pairs:
 This is also the order in which the custom data is read.
 
 Note: If there are duplicate keys, the value of the higher ranked file is taken.
+
+### Add used Browser Configurations to report
+
+Neodymium provides the ability to define different Browser configurations for tests. It also displays all actually used configurations displayed in the enrionment section of the Allure report. This can be turned of by setting the `neodymium.report.environment.enableBrowserData` to `false` in the Neodymium configuration.
