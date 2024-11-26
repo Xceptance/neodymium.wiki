@@ -18,6 +18,8 @@
 * [Applitools Plugin](Applitools-Plugin)
 * [Localization](Localization)
 * [Highlight and Wait](Highlight-and-Wait)
+* [Advanced Screenshots](Advanced Screenshots)
+
 
 **Best practices and used frameworks**
 * [Page Objects](Page-Objects)
