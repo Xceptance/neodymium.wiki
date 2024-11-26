@@ -14,6 +14,7 @@ This is activated per default but can be deactivated via the `neodymium.report.e
 
 The Allure report offers a "Environment" section to store information about the testenvironment. This is especially helpful for keeping track of all the changes made to the testenvironment and their impact on the testreults. If you want to store your own information in this section, Neodymium provides a quick and easy way to do so.
 To activate the usage of custom data, you have to activate the `neodymium.report.environment.enableCustomData` property in the Neodymium configuration.
+
 Now to add a line to the environment section of the report simply add a line to a property file starting with `neodymium.report.environment.custom.` and a custom key value pair. This key value pair will than be added to your report. An example could look like this:
 ```
 neodymium.report.environment.custom.yourKey = yourValue
