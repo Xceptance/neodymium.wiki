@@ -52,4 +52,12 @@ Note: If there are duplicate keys, the value of the higher ranked file is taken.
 
 Neodymium provides the ability to define different Browser configurations for tests. It also displays all actually used configurations displayed in the enrionment section of the Allure report. This can be turned of by setting the `neodymium.report.environment.enableBrowserData` to `false` in the Neodymium configuration.
 
+### Selenide Error Details Configuration
 
+Selenide prints a lot of information to their error messages by default. Also Allure categorizes errors in each run by simmilar error messages. Unfortunately, this does not work together well. Due to specific information like the path to the Selenide screenshot, each Selenide error message is unique.
+
+To make sure both features can be used as indet we introduced a toggle to reduce the information of each Selenide error message, to enable Allures category feature. 
+
+This can be configured using the `neodymium.report.showSelenideErrorDetails` property in `neodymium.properties` file.
+
+If you run you run tests locally without Allure you might want to set this value to true in the `dev-neodymium.properties` file to see the screenshot path and other information.
