@@ -1,4 +1,4 @@
-## Welcome to the Neodymium-Library wiki!
+## Welcome to the Neodymium wiki!
 
 With this wiki we want to showcase how to set up a test automation project. 
 
