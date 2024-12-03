@@ -37,14 +37,17 @@ Also since accessibilty and WCAG is a huge toppic due to upcoming changes in int
 
 #### Other Changes
 
+- Improvement: In-Page PopupBlocker
+  - TODO
 - Improvement: Neodymium properties can now be overwritten by system properties and envrionmental variables.
   - This allows pipeline runs to be configured independently from the state of the repository
 - Improvement: URL Validation
   - To prevent a change of system due to misconfigured links on a test system, we can now add a validation on the main URL. If the test tries to open a link, which is not allowed, the test will fail instatly to prevent any harm which could be done by accessing the wrong system (e.g. placing orders or deleting data on a live website).
   - There is an exclude list and an inlcude list. If the include list is set only links which matches the given patterns will be allowed. If there's no inlcude list set, any URL matching the patterns from the excude list will result in a failed test.
-#198 Support Passing Command Line Arguments To Driver 
+- Improvement: Support Passing Command Line Arguments To Driver
+  - We now allow to commandline arguments (like reduce/increase webdriver logs, redirect them to separate file, change port etc.) to be passed via our configuration.
 #231 browser before after - wip
-
+#popoup blocker
 
 - fixed bug #305 - we imporoved the used mp4 codec of our recordings to cover more systems and more video players by default
 - fixed bug #303 - video recording duration and frame rate is now closer to the expectations
