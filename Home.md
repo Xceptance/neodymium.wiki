@@ -52,6 +52,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. [Run only specific Tests from a Testclass](WorkInProgress)
    1. [Test-Recording](Test-Recording)
    1. [Migrate to Neodymium 5](Migrate-to-Neodymium-5)
+   1. Use the [PopUp Blocker](Popup-Blocker)
 1. Example Projects
    1. [Neodymium Template](https://github.com/Xceptance/neodymium-template)
    1. [Neodymium Example (JUnit)](https://github.com/Xceptance/neodymium-example)
