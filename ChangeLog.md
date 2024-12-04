@@ -18,13 +18,13 @@ Also since accessibilty and WCAG is a huge toppic due to upcoming changes in int
 
 #### Reporting improvements 
 
-- Feature: Improved Screenshots
+- Feature: [Improved Screenshots](Advanced%20Screenshots)
   - To better see what went wrong in a test cases we now use full page screenshots. Also A highliting of the viewport and the last used element can be enabled in the configuration.
-- Feature: Test Data Overview on each Test Case
+- Feature: [Test Data Overview](Reports#add-test-data-to-report) on each Test Case
   - To have a better overview on which data was used we now add an overview in a JSON format to each test case
-- Feature: JSON Assertions
+- Feature: [JSON Assertions](Reports#add-json-compare-to-report)
   - In cases where big chunks of JSON needs to validated giving a meaningful error message can be difficult, to takle this, we added a simple way to add a JSON compare view between an expected and actual JSON to our reports 
-- Improvement: Enhanced Environment Info. Allure offers an environment overview, which needs to be handled by altering a file. To utilize this feature better, Neodymium now offers two new features
+- Improvement: Enhanced [Environment Info](Reports#add-custom-data-to-environment-section-of-the-report). Allure offers an environment overview, which needs to be handled by altering a file. To utilize this feature better, Neodymium now offers two new features
   - Custom Values in envoronment info:
     - By setting properties custom values can be added directly into the environment section of a report. In this way, reports with different test profiles or target systems can be easily differentiated.
     - The browsers used in a test run are now collected and also displayed in the environment section for a better overview
@@ -38,30 +38,37 @@ Also since accessibilty and WCAG is a huge toppic due to upcoming changes in int
 #### Other Changes
 
 - Improvement: In-Page PopupBlocker
-  - TODO
-- Improvement: Neodymium properties can now be overwritten by system properties and envrionmental variables.
+  - In cases where you face undeterministic PopUps which affects your tests run, we added an automatic [PopUpBlocker](Popup-Blocker).
+- Improvement: Neodymium [properties](Neodymium-configuration-properties) can now be overwritten by system properties and envrionmental variables.
   - This allows pipeline runs to be configured independently from the state of the repository
-- Improvement: URL Validation
+- Improvement: [URL Validation](Neodymium-configuration-properties#url-properties)
   - To prevent a change of system due to misconfigured links on a test system, we can now add a validation on the main URL. If the test tries to open a link, which is not allowed, the test will fail instatly to prevent any harm which could be done by accessing the wrong system (e.g. placing orders or deleting data on a live website).
   - There is an exclude list and an inlcude list. If the include list is set only links which matches the given patterns will be allowed. If there's no inlcude list set, any URL matching the patterns from the excude list will result in a failed test.
-- Improvement: Support Passing Command Line Arguments To Driver
+- Improvement: [Support Passing Command Line Arguments](Multi-browser-support#browser-profile-configuration) To Driver
   - We now allow to commandline arguments (like reduce/increase webdriver logs, redirect them to separate file, change port etc.) to be passed via our configuration.
 #231 browser before after - wip
-#popoup blocker
 
 - fixed bug #305 - we imporoved the used mp4 codec of our recordings to cover more systems and more video players by default
 - fixed bug #303 - video recording duration and frame rate is now closer to the expectations
 - fixed bug #292 - selenium manager will only be downloaded if needed
 - fixed bug #275 - fixed bug for concurrent file access when several JVMs access the environmental information file from allure
 
-
-
-
 **Updates**
-TODO
-* Selenide to 7.4.0
-* BrowserUp Proxy to 2.2.17 (also changed dependency: now com.github.valfirst.browserup-proxy instead of com.browserup)
-* Littleproxy to 2.0.22 
+
+* Selenide to 7.6.0
+* Surfire to 3.5.2
+* Allure to 2.29.0
+* Cucumber to 7.20.1
+* log4j to 2.24.2
+* JUnit to 4.13.2
+* JUnit Jupiter to 5.11.3
+* SnakeYaml to 2.3
+* apache.commons-csv to 1.12.0
+* apache.commons-text to 1.12.0
+* apache.commons-lang3 to 1.12.0
+* slf4j-api to 2.0.16
+* commons-io to 2.18.0
+* gson to 2.11.0
 
 
 ## Version 5.0.2 - Hotfix
