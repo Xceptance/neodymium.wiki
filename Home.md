@@ -34,6 +34,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
 1. How-tos
    1. [Basic Setup and Run](Basic-Setup-and-Run)
    1. [How to set up a WebDriver](How-to-set-up-a-WebDriver)
+   1. [Seperate Browser Sessions for Setup and Cleanup](Seperate-Browser-Sessions)
    1. How to use [Allure](Allure)
    1. How to configure [Allure in POM](Allure-in-POM)
    1. How to use [Test Environments](Test-Environments)

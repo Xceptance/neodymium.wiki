@@ -39,6 +39,8 @@ Also since accessibilty and WCAG is a huge toppic due to upcoming changes in int
 
 - Improvement: In-Page PopupBlocker
   - In cases where you face undeterministic PopUps which affects your tests run, we added an automatic [PopUpBlocker](Popup-Blocker).
+- Feature: [Seperate Sessions for Setup and Cleanup](Seperate-Browser-Sessions)
+  - It is now possible to run the `@BeforeEach` and `@AfterEach` in seperate, clean browser sessions.
 - Improvement: Neodymium [properties](Neodymium-configuration-properties) can now be overwritten by system properties and envrionmental variables.
   - This allows pipeline runs to be configured independently from the state of the repository
 - Improvement: [URL Validation](Neodymium-configuration-properties#url-properties)
