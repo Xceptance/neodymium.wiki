@@ -48,7 +48,6 @@ Also since accessibilty and WCAG is a huge toppic due to upcoming changes in int
   - There is an exclude list and an inlcude list. If the include list is set only links which matches the given patterns will be allowed. If there's no inlcude list set, any URL matching the patterns from the excude list will result in a failed test.
 - Improvement: [Support Passing Command Line Arguments](Multi-browser-support#browser-profile-configuration) To Driver
   - We now allow to commandline arguments (like reduce/increase webdriver logs, redirect them to separate file, change port etc.) to be passed via our configuration.
-#231 browser before after - wip
 
 - fixed bug #305 - we imporoved the used mp4 codec of our recordings to cover more systems and more video players by default
 - fixed bug #303 - video recording duration and frame rate is now closer to the expectations
