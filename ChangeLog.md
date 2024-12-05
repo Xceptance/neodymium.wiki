@@ -11,7 +11,7 @@ Also since accessibilty and WCAG is a huge toppic due to upcoming changes in int
 
 #### WCAG Automation
 
-- Feature: Google Lighthouse Reports from test automation runs
+- Feature: Create [Google Lighthouse Reports](Reports#lighthouse) directly from test automation runs
 
   - include Lighthouse Reporting as part of the normal user journey with a single method call
   - validate on lighthouse scores and specific audits
