@@ -50,6 +50,35 @@ To make sure the Lighthouse installation was successful, you can run the followi
 
 With the objective of creating Lighthouse reports inside Neodymium we implemented the class ``LighthouseUtils``, containing the function ``createLightHouseReport(String reportName)``. By calling this function, a Lighthouse report of the current web page is generated and automatically added to the Allure report with the name specified in the ``reportName`` parameter. Keep in mind that creating a Lighthouse report only works while using Chrome or Chromium-based browsers.
 
+This method call can be added at every point of your test and will create a report of the currently opened page. This also works for pages, which rely on session data like a login state or products that should have been added to a shopping cart. 
+
+
+Example:
+
+```
+    @NeodymiumTest
+    public void testLoginAsRegisteredUser() throws Exception
+    {
+        // go to homepage
+        var homePage = OpenHomePageFlow.flow();
+        LighthouseUtils.createLightHouseReport("Homepage");
+
+        // go to register page
+        var registerPage = homePage.header.userMenu.openRegisterPage();
+
+        // send register form
+        var loginPage = registerPage.sendRegisterForm(registeredOrderTestData.getUser());
+
+        // send login form
+        var accountOverviewPage = loginPage.sendLoginForm(registeredOrderTestData.getUser());
+        accountOverviewPage.validateSuccessfulLogin(registeredOrderTestData.getUser().getFirstName());
+
+        LighthouseUtils.createLightHouseReport("Account Overview Page");
+    }
+```
+Please note that this example uses page object model classes which are not shipped with neodymium.
+
+
 #### Lighthouse Report  
 
 The generated Lighthouse reports can be found in the `target` directory of the user's repository and in the Allure report as an Attachment, visualized in the following image.
@@ -81,9 +110,13 @@ To enable validating the scores of all four categories, we implemented the follo
 
 All of those configuration properties are set to 0.5 per default, which sets the score threshold of all categories to 50. That means each and every category needs to match or exceed a score of 50 for the test not to fail. All of the score thresholds can be changed depending on the user's wishes.
 
+Please be aware that the Lighthouse performance score is not the most stable value and is affected by many factors like networkload on th the test mashine. This can lead to random outliers in the measurement making your tests flaky. 
+A check against the 75th percentile is recomended to give the test some stability (see for example [here](https://web.dev/articles/defining-core-web-vitals-thresholds#choice-of-percentile)).
+Therefore Lighthouse reports during test automation are not recommended to be used for performance testing, but can be a helpful tool to do add a lower border for your performance to get an alert if something is wrong.
+
 ##### Lighthouse Audit Validation
 
-We also implemented the property ``neodymium.lighthouse.assert.audits`` in the ``neodymium.properties`` file. This property makes it possible to validate Lighthouse audits. In order to do that the user has to specify the `id` of all audits that should be validated as the property itself. So for example: ``neodymium.lighthouse.assert.audits = aria-roles aria-text`` validates that no error occurs in the Lighthouse audits `aria-roles` and `aria-text`. All existing audit ID's and their correponsing titles are visualized in the table below.
+We also implemented the property ``neodymium.lighthouse.assert.audits`` in the ``neodymium.properties`` file. This property makes it possible to validate Lighthouse audits. In order to do that the user has to specify the `id` of all audits that should be validated as the property itself. For example: ``neodymium.lighthouse.assert.audits = aria-roles aria-text`` validates that no error occurs in the Lighthouse audits `aria-roles` and `aria-text`. All existing audit ID's and their correponsing titles are visualized in the table below.
 
 |id|title|
 |:-|:-|
