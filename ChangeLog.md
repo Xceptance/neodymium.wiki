@@ -1,3 +1,14 @@
+## Version 5.1.1 - Hotfix
+"“If you make a mistake and do not correct it, this is called a mistake."
+Confucius
+
+With our latest update a bug was introduced, which suppressed the browser in the after method in some cases. This is fixed with version 5.1.1
+
+### Content
+- fixed bug in browser handling
+- introduced new bugs to fix in future versions
+
+
 ## Version 5.1.0
 
 "Life is short and information endless: nobody has time for everything."
