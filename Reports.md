@@ -93,7 +93,7 @@ To make sure the Lighthouse installation was successful, you can run the followi
 
 With the objective of creating Lighthouse reports inside Neodymium we implemented the class ``LighthouseUtils``, containing the function ``createLightHouseReport(String reportName)``. By calling this function, a Lighthouse report of the current web page is generated and automatically added to the Allure report with the name specified in the ``reportName`` parameter. Keep in mind that creating a Lighthouse report only works while using Chrome or Chromium-based browsers.
 
-This method call can be added at every point of your test and will create a report of the currently opened page. This also works for pages, which rely on session data like a login state or products that should have been added to a shopping cart. 
+This method call can be added at every point of your test and will create a report of the currently opened page. This also works for pages, which rely on session data like a login state or products that should have been added to a shopping cart. Keep in mind that it may not work on certain pages that, if refreshed, load a different page, like checkout pages for example.
 
 
 Example:
