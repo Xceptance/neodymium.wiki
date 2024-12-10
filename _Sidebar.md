@@ -18,7 +18,7 @@
 * [Applitools Plugin](Applitools-Plugin)
 * [Localization](Localization)
 * [Highlight and Wait](Highlight-and-Wait)
-* [Advanced Screenshots](Advanced Screenshots)
+* [Advanced Screenshots](Advanced-Screenshots)
 * [Seperate Browser Sessions for Setup and Cleanup](Seperate-Browser-Sessions)
 
 
