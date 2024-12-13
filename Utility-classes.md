@@ -1,5 +1,5 @@
 We added several utility classes in order to address problems that most test automation project face. 
-We won't cover every function at this place but we want to bring the classes to your awareness in order to have a look if the needed functionality is already implemented.
+We won't cover every function at this place, but we want to bring the classes to your awareness in order to have a look if the needed functionality is already implemented.
 If you encounter other things that should be supported by Neodymium don't hesitate to get in contact with us.
 
 ## SelenideAddons
@@ -27,7 +27,7 @@ The [SelenideAddons](https://github.com/Xceptance/neodymium-library/blob/master/
 ### Example 3
 Drag and drop webpage sliders until a given condition.
 Use the following function to execute linear 2d movements. 
-The code example shows the basic function to execute a sider movement. 
+The code example shows the basic function to execute a slider movement. 
 The amount of retries and the time to wait between the movements can be set by the user.
 ```java
   SelenideAddons.dragAndDropUntilCondition((SelenideElement) elementToMove, (SelenideElement) elementToCheck, (int) horizontalMovement, (int) verticalMovement, (int) pauseBetweenMovements, (int) retryMovements, (Condition) condition));
@@ -41,7 +41,7 @@ The code example shows a horizontal movement until a given text.
     SelenideAddons.dragAndDropUntilCondition(elementToMove, elementToCheck, horizontalMovement, 0, 3000, 10, Condition.attribute(sliderValueAttributeName, moveUntil));
   }
 ```
-If there is no possible condition to validate the interaction or it is no needed for some reasons you can use the following function. E.g. unlocking something with a simple slide interaction.
+If there is no possible condition to validate the interaction, or it is not needed for some reason you can use the following function. E.g. unlocking something with a simple slide interaction.
 
 ```java
   SelenideAddons.dragAndDrop((SelenideElement) elementToMove, (int) horizontalMovement, (int) verticalMovement);
@@ -49,7 +49,7 @@ If there is no possible condition to validate the interaction or it is no needed
 
 
 ### Example 4
-Sometimes it comes handy to open a HTML snippet within the current browser and perform interactions or validations upon it e.g. if you validate emails.
+Sometimes it comes handy to open an HTML snippet within the current browser and perform interactions or validations upon it e.g. if you validate emails.
 
 ```java
   String htmlSnippet = "<div dir=\"auto\">Hi<div dir=\"auto\"><br></div><div dir=\"auto\">How are you?)</div><div dir=\"auto\"><br></div><div dir=\"auto\">Bye</div></div>";
@@ -96,7 +96,7 @@ The [JavaScriptUtils](https://github.com/Xceptance/neodymium-library/blob/master
 
 ### Example
 ```java
-  // This methods waits for three events when configured (jQuery is active, DOM is loaded, the loading animation is gone)
+  // This method waits for three events when configured (jQuery is active, DOM is loaded, the loading animation is gone)
   // Especially waiting that the loading animation is gone prevent you from using timeout mechanisms and slowing down your test automation
   JavaScriptUtils.waitForReady();
   
@@ -143,7 +143,7 @@ public class TestPojo
 }
 ```
 
-Setup your test data so that you have all values that you gonna need. BTW: If you don't need a field for a certain test case leave it out it will result in a `null` for this field.
+Set up your test data so that you have all values that you're going to need. BTW: If you don't need a field for a certain test case leave it out it will result in a `null` for this field.
 ```json
 [
   {

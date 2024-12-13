@@ -28,10 +28,10 @@ In case you have your own project structure, here are some instructions for what
 1. Update Neodymium dependency version to 5.0.0
 2. Update Maven Compiler version to 17 as Neodymium now requires Java 17
 3. Update Maven Surefire Plugin version above 3.0.0-M5 (recommended 3.2.5 version as the latest version by the time of release)
-4. Update Aspectj Weaver to the verion above 1.9.19 (recommended 1.9.21 version)
+4. Update Aspectj Weaver to the version above 1.9.19 (recommended 1.9.21 version)
 5. Update Allure version to 2.12.0 version 
 
-**Important: allure version and allure report version don't have to match! You can use the latest (2.27.0 for now) report version to have good looking reports** To use different allure report version adjust allure plugin to:
+**Important: allure version and allure report version don't have to match! You can use the latest (2.27.0 for now) report version to have good-looking reports** To use different allure report version adjust allure plugin to:
 
 ```
       <plugin>
@@ -58,7 +58,7 @@ The now used Selenide version contains the following changes that may have impac
 
 The Allure version that is now used in Neodymium is incompatible with Allure Commandline Tools versions below 27th. Therefore, if you use the Allure Commandline tool to generate Allure Reports, you will need to update it to be able to generate the report. 
 
-If you use the Allure Report plugin in Jenkins to generate and store the report after the test run, please mind that the plugin uses the commandline tool to produce the report. It's not only required to update the plugin version but you also need to increase the commandline version in tools, like the image below shows:
+If you use the Allure Report plugin in Jenkins to generate and store the report after the test run, please mind that the plugin uses the commandline tool to produce the report. It's not only required to update the plugin version, but you also need to increase the commandline version in tools, like the image below shows:
 
 ![Allure Commandline tools configuration in Jenkins](images/allure-commandline-installations-jenkins.png)
 
@@ -67,7 +67,7 @@ If you use the Allure Report plugin in Jenkins to generate and store the report 
 
 Although JUnit5 introduced a lot of useful features, we don't want to force you using it in your project. The reasons for staying with JUnit4 may be different, from being compatible with other dependencies to just going old school ;)
 
-Nevertheless it's still required to introduce some changes in project even in this case.
+Nevertheless, it's still required to introduce some changes in project even in this case.
 
 ### 5.1 Changes in POM
 

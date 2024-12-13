@@ -1,5 +1,5 @@
 # Test Environments
-Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environments can be a self hosted Selenium Grid, or some test environment service like SauceLabs, TestingBot or Browserstack. These services are cloud based browser providers that you can use to execute browser based tests. They provide real and emulated devices like personal computers, tablets, and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
+Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environments can be a self-hosted Selenium Grid, or some test environment service like SauceLabs, TestingBot or Browserstack. These services are cloud based browser providers that you can use to execute browser based tests. They provide real and emulated devices like personal computers, tablets, and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
 With our multi browser support we are able to execute the browser based tests automatically in the cloud.
 
 ## Credentials 
@@ -88,9 +88,9 @@ browserprofile.testEnvironment.saucelabs.proxy.password = PROXY_PASSWORD
 **NOTE**: Please note the property key names contain `saucelabs` which will be used later on to reference that configuration
 
 ## Browser specific test environment configuration
-Sometimes it is cumbersome to configure a certain browser on a test environment. Fortunately, you can use the configuration helpers of [SauceLabs](https://wiki.saucelabs.com/display/DOCS/Platform+Configurator/#/) and [TestingBot](https://testingbot.com/support/getting-started/browsers.html) as a good starting point to create the needed Neodymium browser profiles.
+Sometimes it is cumbersome to configure a certain browser on a test environment. Fortunately, you can use the configuration helpers of [SauceLabs](https://docs.saucelabs.com/basics/platform-configurator/) and [TestingBot](https://testingbot.com/support/getting-started/browsers.html) as a good starting point to create the needed Neodymium browser profiles.
 
-Below you can find the test environment configurations we support at the moment. In case of uncertainties you can check out the [BrowserConfigurationMapper](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/module/statement/browser/multibrowser/configuration/BrowserConfigurationMapper.java) class.
+Below you can find the test environment configurations we support at the moment. In case of uncertainties you can check out the [BrowserConfigurationMapper](https://github.com/Xceptance/neodymium/blob/master/src/main/java/com/xceptance/neodymium/common/browser/configuration/BrowserConfigurationMapper.java) class.
 
 
 | Property name | Type | Usage | SauceLabs | TestingBot | Browserstack |
@@ -106,7 +106,7 @@ Below you can find the test environment configurations we support at the moment.
 | version           | String | browser/system version e.g. "12.2"| supported | supported |supported|
 | acceptInsecureCertificates | Boolean | not suported | not suported | not suported |renamed: "acceptSslCerts" |
 
-**NOTE**: Since TestingBots naming scheme isn't consequent we sticked to the SauceLabs. Please configure the properties as named in the table above and Neodymium takes care of the mapping.
+**NOTE**: Since TestingBots naming scheme isn't consequent we stuck to the SauceLabs. Please configure the properties as named in the table above and Neodymium takes care of the mapping.
 **NOTE**: You can use [capabilities generator](https://www.browserstack.com/automate/capabilities) to see required configuration for the desired device
 ### Example configuration
 ```ini
@@ -137,4 +137,3 @@ browserprofile.iPhone12.deviceName = iPhone 12
 browserprofile.iPhone12.deviceOrientation = portrait
 browserprofile.iPhone12.testEnvironment = browserstack
 ```
-

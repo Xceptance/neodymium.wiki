@@ -42,7 +42,7 @@ Format: `browserprofile.<configuration tag>.<property>`
 
 * `browserprofile` is a static prefix that must be used for every configuration.
 * `<configuration tag>` is a user defined string that is later on used to be referred with `@Browser` annotation
-* **NOTE:** This `<configuration tag>` must not contain any white space characters. Also it's treated case sensitive.
+* **NOTE:** This `<configuration tag>` must not contain any white space characters. Also, it's treated case-sensitive.
 * `<property>` is one of the listed below
 
 | Property | Mandatory | Description |
@@ -96,7 +96,7 @@ A list of all preferences for Chrome can be found [here](https://chromium.google
 
 For Firefox check `about:config` in your actual Firefox browser. Please be aware that different browsers use different preference keys.
 
-Also please keep in mind that the download folder can be set via properties directly, but also via preferences. If both are set, the `browserprofile.<browserprofile>.downloadDirectory` property is used.
+Also, please keep in mind that the download folder can be set via properties directly, but also via preferences. If both are set, the `browserprofile.<browserprofile>.downloadDirectory` property is used.
 
 #### Examples
 ```properties
@@ -106,4 +106,3 @@ browserprofile.Chrome.preferences = browser.show_home_button=true ; homepage=htt
 browserprofile.Firefox.preferences = browser.startup.homepage=https://www.xceptance.com ; geo.enabled=true
 
 ```
-

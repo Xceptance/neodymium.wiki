@@ -2,7 +2,7 @@
 Temporary mail is one of the most needed external services in UI test automation. Exactly for these purposes [XcMailr](https://xcmailr.xceptance.de/?lang=de) was created. To make communication with the temporary mail server easier XcMailr provides the [XcMailr Client](https://github.com/Xceptance/XCMailr/tree/develop/xcmailr-client) which encapsulates the provided REST API. 
 For Neodymium users we wanted to improve the usability even more and provide an API that feels similar to the Neodymium experience. So we added an automatic setup via configuration files, polling mechanics and some handy shortcuts for often used requests.
 
-Nevertheless the project can be used within every Maven project and doesn't requiere a Neodymium project.
+Nevertheless, the project can be used within every Maven project and doesn't require a Neodymium project.
 
 ## Requirements
 * Java 11
@@ -18,7 +18,7 @@ First of all, you will need to add this plugin as a dependency in your maven pro
 </dependency>
 ```
 After including the dependency, it's time to populate the configuration file: `config/xcmailr.properties`. Analog to [`neodymium.properties`](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties), the configuration file `config/xcmailr.properties` can be overwritten for test purposes by providing a `config/dev-xcmailr.properties` file.
-By the way, the plugin can also be configured by providing the settinga as Java properties to the test execution process.
+By the way, the plugin can also be configured by providing the settings as Java properties to the test execution process.
 
 ## Setup
 ### API Token

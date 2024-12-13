@@ -1,4 +1,4 @@
-[Cucumber](https://github.com/cucumber/cucumber) is a Behavior-Driven Development (BDD) framework. Currently Neodymium only supports Cucumber framework in combination with JUnit4. Please follow these instructions [Cucumber](Migrate-to-Neodymium-5) to migrate or set up your Cucumber project with Neodymium 5
+[Cucumber](https://github.com/cucumber/cucumber) is a Behavior-Driven Development (BDD) framework. Currently, Neodymium only supports Cucumber framework in combination with JUnit4. Please follow these instructions [Cucumber](Migrate-to-Neodymium-5) to migrate or set up your Cucumber project with Neodymium 5
 
 ### Table of Contents
 * [Introduction](Cucumber#introduction)
@@ -21,7 +21,7 @@ We prepared a demo project: [Neodymium Cucumber Example](https://github.com/Xcep
 * **_Examples_** is used to set up test data for a Scenario
 
 ### Keywords:
-It is good to know that the keywords are just used to build up a more natural language but the implementation it self doesn't differentiate between. This means you could use the And keyword all the time and it wouldn't make a difference for the execution of the script.
+It is good to know that the keywords are just used to build up a more natural language but the implementation itself doesn't differentiate between. This means you could use the And keyword all the time, and it wouldn't make a difference for the execution of the script.
 * `Given`: mostly the start of a scenario, but can be used for prerequisites
 * `When`: a start to describe the interaction with the page
 * `Then`: the keyword to bring up validation phrases
@@ -50,12 +50,12 @@ Scenario Outline: Browsing the catalog
     | Chrome_1024x768 | Dining          | Sweets          | Colored Sprinkles |
 ```
 ## Browser setup in Cucumber
-Neodymium provides an utility class that can be called statically from you Cucumber support (hook) classes.
-It's called [Driver](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) and provides the functionality to setup and tear down WebDrivers. 
-You can choose between the following two ways to setup a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands on example here: [DriverHooks.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java).
+Neodymium provides a utility class that can be called statically from your Cucumber support (hook) classes.
+It's called [Driver](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) and provides the functionality to set up and tear down WebDrivers. 
+You can choose between the following two ways to set up a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands-on example here: [DriverHooks.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java).
 
 ### Setup via the test data
-By calling a Cucumber `Given` step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `WebDriverUtils` class to setup the browser.
+By calling a Cucumber `Given` step and passing the browser profile name via the standard test data mechanism you can call the Neodymium `WebDriverUtils` class to set up the browser.
 
 ```java
 @Given("^\"([^\"]*)\" is open$")
@@ -123,7 +123,7 @@ Feature: Searching for products
 
 ```
 
-Please see the following example for more hands on experience: [Search.feature](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature)
+Please see the following example for more hands-on experience: [Search.feature](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Search.feature)
 
 *Note*: Since we demonstrate both ways of setting up the WebDriver in the same demo project we had to add a special tag to the hook and the test case to avoid interferences. Probably you won't need this in your project.
 
@@ -139,16 +139,16 @@ public void tearDown(Scenario scenario)
 ```
 
 ## Clean up steps in Cucumber
-Sometimes test cases need a special setup on execution. In a perfect test world you could just start your test with a new prepared environment but since this can't be realized in every case you need to clean up after the test execution. Cucumber supports hooks to add an `After` step after a scenario but you can't share data between different steps without further programming. We present an easy solution to the problem below.
+Sometimes test cases need a special setup on execution. In a perfect test world you could just start your test with a new prepared environment but since this can't be realized in every case you need to clean up after the test execution. Cucumber supports hooks to add an `After` step after a scenario, but you can't share data between different steps without further programming. We present an easy solution to the problem below.
 
 ### How to use dependency injection to share data between the Cucumber steps
-We demonstrate how to share data between steps using [Cucumber PicoContainer](https://github.com/cucumber/cucumber-jvm/tree/master/picocontainer). This technique is used to implement clean up steps for [Register.feature](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature).
+We demonstrate how to share data between steps using [Cucumber PicoContainer](https://github.com/cucumber/cucumber-jvm/tree/main/cucumber-picocontainer). This technique is used to implement clean up steps for [Register.feature](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/features/Register.feature).
 
 In Neodymium version 3.3.0 we moved the PicoContainer dependency into the library to avoid incompatibilities in child projects when we update the Cucumber version.
 
 1. Implement a global storage object that can hold the data that is supposed to be shared. Please see [GlobalStorage.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/GlobalStorage.java) example.
    * This should ideally be a [POJO](https://en.wikipedia.org/wiki/Plain_old_Java_object) that just holds data fields that can be other POJOs.
-2. Use dependency injection to initialize a GlobalStorage object within the class that will use it. Please check the following file for a hands on example [RegisterSupport.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java).
+2. Use dependency injection to initialize a GlobalStorage object within the class that will use it. Please check the following file for a hands-on example [RegisterSupport.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java).
 ```Java
     private GlobalStorage storage;
 
@@ -163,7 +163,7 @@ In Neodymium version 3.3.0 we moved the PicoContainer dependency into the librar
     @Given("^user setup: \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\", \"([^\"]*)\"$")
     public void setUpUser(String firstName, String lastName, String eMail, String password)
     {
-        // set up user for the clean up steps
+        // set up user for the cleanup steps
         storage.user = new User(firstName, lastName, eMail, password);
     };
 ```
@@ -176,7 +176,7 @@ In Neodymium version 3.3.0 we moved the PicoContainer dependency into the librar
         registerUser(storage.user);
     }
 ```
-**NOTE**: Don't forget to delete the user after the test. To do this, mark the needed scenario with `@DeleteUserAfterwards` and annotate the function implementing this with the same tag using a Cucumber `After` annotation. See [RegisterSupport.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java) class for a hands on example.
+**NOTE**: Don't forget to delete the user after the test. To do this, mark the needed scenario with `@DeleteUserAfterwards` and annotate the function implementing this with the same tag using a Cucumber `After` annotation. See [RegisterSupport.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/RegisterSupport.java) class for a hands-on example.
 ```Java
     @After("@DeleteUserAfterwards")
 ```

@@ -19,4 +19,4 @@ Execution of a bunch of tests in parallel is currently only supported with Maven
 ```
 
 The attribute `forkCount` determines the maximum number of JVM's that will be forked from Maven to run tests in parallel. A good value is two times of available CPU cores.
-`reuseForks` tells the forked JVM's whether they should terminate after each test and or not. In most cases it should'nt cause problems if you reuse them. Maven itself ensures that a new JVM will be created if there are more tests left.
+`reuseForks` tells the forked JVM's whether they should terminate after each test and or not. In most cases it shouldn't cause problems if you reuse them. Maven itself ensures that a new JVM will be created if there are more tests left.

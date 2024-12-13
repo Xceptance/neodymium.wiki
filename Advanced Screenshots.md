@@ -1,6 +1,6 @@
 ## How to use the Advanced Screenshots
 
-The normal screenshots provided by Selenide sometimes do not show everything that is needed to analyze a bug. Therefore Neodymium offers the option to use advanced screenshots.
+The normal screenshots provided by Selenide sometimes do not show everything that is needed to analyze a bug. Therefore, Neodymium offers the option to use advanced screenshots.
 
 ### Basic Functionality
 
@@ -16,7 +16,7 @@ For example the screenshots for test class `BrowseTest` which is in `smoke` sub-
 ![folder_normal_example](images/Screenshots_Folder_Normal.PNG)
 
 
-They will also have a name containing the calling test method name, used browser profil, provided data set and a timestamp.
+They will also have a name containing the calling test method name, used browser profile, provided data set and a timestamp.
 
 ![screenshot_example](images/Screenshots_example.PNG)
 
@@ -50,4 +50,4 @@ To still be able to now were the current viewport was you can enable `neodymium.
 
 ![fullpage_example](images/Screenshots_fullpage.PNG)
 
-Again the color of the highlighting can be changed to any RBG color using the `neodymium.screenshots.fullpagecapture.highlightColor` proprety. 
+Again the color of the highlighting can be changed to any RBG color using the `neodymium.screenshots.fullpagecapture.highlightColor` property. 

@@ -2,14 +2,14 @@
 
 With this wiki we want to showcase how to set up a test automation project. 
 
-We set up some example projects to demonstrate how to structure your test code and improve the console output by logging your steps. But first we would like to give a little information about the technology and concepts we used:
+We set up some example projects to demonstrate how to structure your test code and improve the console output by logging your steps. But first, we would like to give little information about the technology and concepts we used:
 * [Selenide](Selenide)
 * [Cucumber](Cucumber)
 * [Page Objects](Page-Objects)
 * [Allure](Allure)
 
 ## Prepare the Test Environment for Development
-The next step would be to setup your test execution environment to develop and launch your Neodymium tests. Most of the things are already shipped within the Neodymium-Library.
+The next step would be to set up your test execution environment to develop and launch your Neodymium tests. Most of the things are already shipped within the Neodymium-Library.
 * [How to set up a WebDriver](How-to-set-up-a-WebDriver)
 * [Logging](Logging)
 
@@ -30,11 +30,11 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. [Neodymium configuration properties](Neodymium-configuration-properties) (General Neodymium configuration)
    1. [Localization](Localization)
    1. [Reports](Reports)
-   1. [Advanced Screenshots](Advanced Screenshots)
+   1. [Advanced Screenshots](Advanced-Screenshots)
 1. How-tos
    1. [Basic Setup and Run](Basic-Setup-and-Run)
    1. [How to set up a WebDriver](How-to-set-up-a-WebDriver)
-   1. [Seperate Browser Sessions for Setup and Cleanup](Seperate-Browser-Sessions)
+   1. [Separate Browser Sessions for Setup and Cleanup](Seperate-Browser-Sessions)
    1. How to use [Allure](Allure)
    1. How to configure [Allure in POM](Allure-in-POM)
    1. How to use [Test Environments](Test-Environments)

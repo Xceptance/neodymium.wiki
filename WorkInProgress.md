@@ -6,7 +6,7 @@ The `@WorkInProgress` annotation works like the opposite of the `@Ignore` annota
 
 ### Examples
 
-In the following example, only the test method `first()` will be executed. The test method `second()` will be skipped due to the missing `@WorkInProgress` annotation. Therefore the configuration property `neodymium.workInProgress` needs to be set to `true`.
+In the following example, only the test method `first()` will be executed. The test method `second()` will be skipped due to the missing `@WorkInProgress` annotation. Therefore, the configuration property `neodymium.workInProgress` needs to be set to `true`.
 
 ```
 public class TestClass
@@ -24,7 +24,7 @@ public class TestClass
 }
 ```
 
-Now the new test class `TestClass2` extends the test class `TestClass` from above. In this example the test method `third()` from test class `TestClass2` and the test method `first()` from the test class `TestClass` get executed. The test method `second()` from the test class `TestClass` will be skipped again due to the missing `@WorkInProgress` annotation. Therefore the configuration property `neodymium.workInProgress` needs to be set to `true`.
+Now the new test class `TestClass2` extends the test class `TestClass` from above. In this example the test method `third()` from test class `TestClass2` and the test method `first()` from the test class `TestClass` get executed. The test method `second()` from the test class `TestClass` will be skipped again due to the missing `@WorkInProgress` annotation. Therefore, the configuration property `neodymium.workInProgress` needs to be set to `true`.
 
 ```
 public class TestClass2 extends TestClass

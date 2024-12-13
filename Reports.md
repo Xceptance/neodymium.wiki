@@ -1,19 +1,13 @@
 ## Reports
 
-<<<<<<< HEAD
 Automated tests need good reporting so that the test results are meaningful. For this purpose, we use the well-known [Allure](Allure) framework. 
-We have a short guide on how to set up [Allure](Allure-in-POM). 
-=======
-Automated tests need good reporting so that the test results are meaningful. For this purpose, we use the well-known [Allure](Allure) framework.
-
 We have a short guide on how to set up [Allure](Allure-in-POM).
->>>>>>> #302-support-lighthouse-reports
 
 To get even more insights into your test results we enriched the reports by additional data. This article is about the additional features we have added and how to use them.
 
 ### Add Links To Report
 
-Sometimes it is necessary to know the exact link a step in the automation opened and sometimes it's just convenient to jump into a flow at a certain point. For this we have created a function which adds the currently displayed link as a step to the Allure report.
+Sometimes it is necessary to know the exact link a step in the automation opened, and sometimes it's just convenient to jump into a flow at a certain point. For this we have created a function which adds the currently displayed link as a step to the Allure report.
 
 As soon as it is activated, every time a new page is called, a link to exactly this page is stored in the report. This way you can see if the link is correct and even open the page to have a look at it.
 
@@ -25,12 +19,8 @@ When looking into a failed testcase, it is necessary to get the corresponding te
 
 This is activated by default but can be deactivated if the `neodymium.report.enableTestDataInReport` property in the [Neodymium configuration](Neodymium-configuration-properties) is set to `false`.
 
-<<<<<<< HEAD
-While activated, this feature adds the test data as an attachment with the name always starting with "Testdata" to the Allure report. It is important to mention, that it only applies to test data that is initialized with `DataUtils`  or  `DataItem`, both belonging to Neodymium.
-=======
 While activated, this feature adds the test data as an attachment with the name always starting with "Testdata" to the Allure report. It is important to mention, that it only applies to test data that is initialized with `DataUtils` or `DataItem`, both belonging to Neodymium.
 
->>>>>>> #302-support-lighthouse-reports
 ![](images/allure_report_testdata_display.png)
 
 If the test data changes during the test run, it is also possible to add the changes as an additional attachment to the Allure report. To accomplish that, we implemented a helper function `addDataAsJsonToReport(String name, Object data)` in `AllureAddons`, belonging to Neodymium. The parameter `name` is the name of the attachment and the parameter `data` is the changed testdata.
@@ -43,10 +33,10 @@ If `assertEquals` fails, an attachment named "Json Compare" containing the diffe
 
 ### Add custom data to Environment Section of the Report
 
-The Allure report offers a "Environment" section to store information about the testenvironment. This is especially helpful for keeping track of all the changes made to the testenvironment and their impact on the testreults. If you want to store your own information in this section, Neodymium provides a quick and easy way to do so.
+The Allure report offers an "Environment" section to store information about the test environment. This is especially helpful for keeping track of all the changes made to the test environment and their impact on the test results. If you want to store your own information in this section, Neodymium provides a quick and easy way to do so.
 To activate the usage of custom data, you have to activate the `neodymium.report.environment.enableCustomData` property in the Neodymium configuration.
 
-Now to add a line to the environment section of the report simply add a line to a property file starting with `neodymium.report.environment.custom.` and a custom key value pair. This key value pair will than be added to your report. An example could look like this:
+Now to add a line to the environment section of the report simply add a line to a property file starting with `neodymium.report.environment.custom.` and a custom key value pair. This key value pair will then be added to your report. An example could look like this:
 ```
 neodymium.report.environment.custom.yourKey = yourValue
 ```
@@ -63,13 +53,13 @@ Note: If there are duplicate keys, the value of the higher ranked file is taken.
 
 ### Add used Browser Configurations to report
 
-Neodymium provides the ability to define different Browser configurations for tests. It also displays all actually used configurations displayed in the enrionment section of the Allure report. This can be turned of by setting the `neodymium.report.environment.enableBrowserData` to `false` in the Neodymium configuration.
+Neodymium provides the ability to define different Browser configurations for tests. It also displays all actually used configurations displayed in the environment section of the Allure report. This can be turned off by setting the `neodymium.report.environment.enableBrowserData` to `false` in the Neodymium configuration.
 
 ### Selenide Error Details Configuration
 
-Selenide prints a lot of information to their error messages by default. Also Allure categorizes errors in each run by simmilar error messages. Unfortunately, this does not work together well. Due to specific information like the path to the Selenide screenshot, each Selenide error message is unique.
+Selenide prints a lot of information to their error messages by default. Also Allure categorizes errors in each run by similar error messages. Unfortunately, this does not work together well. Due to specific information like the path to the Selenide screenshot, each Selenide error message is unique.
 
-To make sure both features can be used as indet we introduced a toggle to reduce the information of each Selenide error message, to enable Allures category feature. 
+To make sure both features can be used as intended we introduced a toggle to reduce the information of each Selenide error message, to enable Allures category feature. 
 
 This can be configured using the `neodymium.report.showSelenideErrorDetails` property in `neodymium.properties` file.
 
@@ -135,7 +125,7 @@ A Lighthouse report consists of the following four categories.
 3. Best Practices
 4. Search Engine Optimisation (SEO)
 
-Each of those categories get a score between 1 and 100, which reveals how well the web page performed in every category. Therefore Google defines the following ranges.
+Each of those categories get a score between 1 and 100, which reveals how well the web page performed in every category. Therefore, Google defines the following ranges.
   
 - 0 to 49: Poor
 - 50 to 89: Needs Improvement
@@ -151,15 +141,15 @@ To enable validating the scores of all four categories, we implemented the follo
 - ``neodymium.lighthouse.assert.thresholdScore.bestPractices``
 - ``neodymium.lighthouse.assert.thresholdScore.seo``
 
-All of those configuration properties are set to 0.5 per default, which sets the score threshold of all categories to 50. That means each and every category needs to match or exceed a score of 50 for the test not to fail. All of the score thresholds can be changed depending on the user's wishes.
+All of those configuration properties are set to 0.5 per default, which sets the score threshold of all categories to 50. That means each and every category needs to match or exceed a score of 50 for the test not to fail. All the score thresholds can be changed depending on the user's wishes.
 
-Please be aware that the Lighthouse performance score is not the most stable value and is affected by many factors like networkload on th the test mashine. This can lead to random outliers in the measurement making your tests flaky. 
-A check against the 75th percentile is recomended to give the test some stability (see for example [here](https://web.dev/articles/defining-core-web-vitals-thresholds#choice-of-percentile)).
-Therefore Lighthouse reports during test automation are not recommended to be used for performance testing, but can be a helpful tool to do add a lower border for your performance to get an alert if something is wrong.
+Please be aware that the Lighthouse performance score is not the most stable value and is affected by many factors like network load on th the test machine. This can lead to random outliers in the measurement making your tests flaky. 
+A check against the 75th percentile is recommended to give the test some stability (see for example [here](https://web.dev/articles/defining-core-web-vitals-thresholds#choice-of-percentile)).
+Therefore, Lighthouse reports during test automation are not recommended to be used for performance testing, but can be a helpful tool to do add a lower border for your performance to get an alert if something is wrong.
 
 ##### Lighthouse Audit Validation
 
-We also implemented the property ``neodymium.lighthouse.assert.audits`` in the ``neodymium.properties`` file. This property makes it possible to validate Lighthouse audits. In order to do that the user has to specify the `id` of all audits that should be validated as the property itself. For example: ``neodymium.lighthouse.assert.audits = aria-roles aria-text`` validates that no error occurs in the Lighthouse audits `aria-roles` and `aria-text`. All existing audit ID's and their correponsing titles are visualized in the table below.
+We also implemented the property ``neodymium.lighthouse.assert.audits`` in the ``neodymium.properties`` file. This property makes it possible to validate Lighthouse audits. In order to do that the user has to specify the `id` of all audits that should be validated as the property itself. For example: ``neodymium.lighthouse.assert.audits = aria-roles aria-text`` validates that no error occurs in the Lighthouse audits `aria-roles` and `aria-text`. All existing audit ID's and their corresponding titles are visualized in the table below.
 
 |id|title|
 |:-|:-|
@@ -318,4 +308,3 @@ We also implemented the property ``neodymium.lighthouse.assert.audits`` in the `
 |canonical|Document has a valid `rel=canonical`|
 |structured-data|Structured data is valid|
 |bf-cache|Page prevented back/forward cache restoration|
-

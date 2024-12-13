@@ -2,11 +2,11 @@
 
 ## Overview
 This feature allows you to manage separate browser instances for test setup (`@Before`) and cleanup (`@After`) methods using dedicated annotations. 
-This is particularly useful when a proper clean up is essential for your testing or when you need to start testing after the set up in a clean session.
+This is particularly useful when a proper clean up is essential for your testing or when you need to start testing after the setup in a clean session.
 
 ## Background
-An unsolved problem for each testautomation are crashing browser instances. It happens rarely, nowadays but it does and when it does everything which should happen after the browser is closed can't be done.
-To ensure a proper cleanup of your test system, Neodymium offers a way to use seperate browsers with a clean session to perform setup and cleanup tasks.
+An unsolved problem for each test automation are crashing browser instances. It happens rarely, nowadays but it does and when it does everything which should happen after the browser is closed can't be done.
+To ensure a proper cleanup of your test system, Neodymium offers a way to use separate browsers with a clean session to perform setup and cleanup tasks.
 
 ## Annotations
 ### @StartNewBrowserForSetUp
@@ -89,7 +89,7 @@ public class ComplexTestExample {
 }
 ```
 
-This feature supports JUnit4 as well as JUnit5. The examples abofe can be easily transfered to JUnit4 by changing from `@BeforeEach` to `@Before` and `@AfterEach` to `@After`.
+This feature supports JUnit4 as well as JUnit5. The examples above can be easily transferred to JUnit4 by changing from `@BeforeEach` to `@Before` and `@AfterEach` to `@After`.
 
 ## Important Notes
 

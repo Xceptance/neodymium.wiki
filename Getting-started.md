@@ -8,8 +8,8 @@ We maintain the Neodymium-Template project to have a common starting point when 
    - [Page objects](Page-objects)
    - [Multi browser support](Multi-browser-support)
    - [Test data provider](Test-data-provider)
-   - [Allure reports](Allure-reports)
-   - [Test Recording](https://github.com/Xceptance/neodymium-library/wiki/TestRecording)
+   - [Allure reports](Allure)
+   - [Test Recording](Test-Recording)
    - [Logging](Logging)
 
 If you are in need of more demo code and showcases you can check out our other demos:

@@ -6,7 +6,7 @@ Check out their [demo report](https://demo.qameta.io/allure/)
 Reports are generated via Maven command `mvn clean test allure:report` which will clean the project, execute tests and finally generate the report from test results. Since Allure writes their own test results besides the JUnit results, the tool needs to be integrated into the test cycle. Maven Surefire is a Maven plugin which covers the unit test phase during the build lifecycle. Please get the latest supported configuration from the [ pom.xml](https://github.com/Xceptance/neodymium-template/blob/master/pom.xml) of the template project and update your test project `pom.xml` on demand.
 
 ### Structure the Allure Report using Steps 
-Each Allure step in the test project creates an line item within the report when executed. Such an item can be expand- and collapsable if it contain other steps. It hides all reported sub steps when it's collapsed and can be expanded to deep dive into the test execution actions. Thus the report can show grouped actions as sections of the test case execution to get a better overview about how the test case runs along the system under test. 
+Each Allure step in the test project creates a line item within the report when executed. Such an item can be expand- and collapsable if it contains other steps. It hides all reported sub steps when it's collapsed and can be expanded to deep dive into the test execution actions. Thus, the report can show grouped actions as sections of the test case execution to get a better overview about how the test case runs along the system under test. 
 We recommend to annotate each method with the `@Step` annotation and add a short description make it visible in the report in case of needed investigations. You can also use the methods parameters in the description to provide all necessary information on the first look.
 
 
@@ -43,7 +43,7 @@ public void myTest1()
 }
 ```
 
-If you want to wrap a complete section within a step you could use the following funtionality.
+If you want to wrap a complete section within a step you could use the following functionality.
 
 ```Java
 @NeodymiumTest
@@ -73,7 +73,7 @@ public class RegisteredOrderTest extends AbstractTest
 }
 ```
 
-Furthermore, you can add general, issue and test management system (TMS) links via annotation that will appear in your test report. Of course this approach would require to maintain the bugs within the test project itself which could be quiet cumbersome and quickly outdated.
+Furthermore, you can add general, issue and test management system (TMS) links via annotation that will appear in your test report. Of course this approach would require to maintain the bugs within the test project itself which could be quite cumbersome and quickly outdated.
 
 ```Java
 @TmsLink("end-of-script-developer-and-now")
@@ -96,4 +96,4 @@ To use the TmsLink and Issue annotations you need to specify the urls of the sys
 ```
 
 ### Reports
-For more information on Allure reports. Look [here](https://github.com/Xceptance/neodymium-library/wiki/Allure-reports).
+For more information on Allure reports. Look [here](Allure-in-POM).

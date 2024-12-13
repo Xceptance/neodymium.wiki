@@ -62,7 +62,7 @@ The Allure plugin could be configured in several ways. Please see their [documen
 ```
 
 ## How to generate reports
-To create a report run the Maven goal `mvn allure:report`. That command will scan the test execution results and create the HTML report but it doesn't execute the tests. To execute tests and create report you should use
+To create a report run the Maven goal `mvn allure:report`. That command will scan the test execution results and create the HTML report, but it doesn't execute the tests. To execute tests and create report you should use
 `mvn clean test allure:report` that will clean the project execute tests and  finally generate the report from test results.
 
 ## Steps
@@ -95,7 +95,7 @@ public void step(String stepName)
 }
 ```
 
-Allure supports steps are used to structure the test case. Steps are basically annotated functions but they appear in the report and their runtime will be measured. So you can see which step took what time to finish. See the following example.
+Allure supports steps are used to structure the test case. Steps are basically annotated functions, but they appear in the report and their runtime will be measured. So you can see which step took what time to finish. See the following example.
 
 ```Java
 public class SampleTest

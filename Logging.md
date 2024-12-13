@@ -2,7 +2,7 @@
 
 We added logging support via [Simple Logging Facade for Java (SLF4J)](https://www.slf4j.org/). Doing so everybody is able to configure own logging framework according to wishes and requirements.
 
-**Important**: From now on it's required to set up some kind of logging in your test project. Otherwise, you will see the following message in the console durign execution of the tests:
+**Important**: From now on it's required to set up some kind of logging in your test project. Otherwise, you will see the following message in the console during execution of the tests:
 
 ```
 SLF4J(W): No SLF4J providers were found.

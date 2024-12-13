@@ -9,7 +9,7 @@ In general, we support the following file formats:
 
 > **NOTE**: This is also the order in which data set files and package test data files are searched. In case you have multiple data set files with the same name but different extensions, only the file which extension has higher priority in the list above will be taken in count. E.g. if you have `FooTest.csv` and `FooTest.json`, the test automation will only read data sets from the `FooTest.csv`.
 
-Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined together they build test data. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the possibility to override it at the same time. 
+Test data is a key-value storage that is defined beside your test classes. There are two different types of data files, data sets and package test data. Combined they build test data. In general all package data will be added to the map and then later on data from data sets. It is on purpose that you can overwrite values from package test data with values from data sets. This allows you to define general data in package test data and test specific data in the data sets. So you can augment your data sets while having the possibility to override it at the same time. 
 
 
 * **Data sets**:
@@ -18,7 +18,7 @@ Contains multiple sets of data for a particular test class. A data set file must
 > Please note that in order to use complex data with nested objects currently **only JSON is supported**. Simple, key/value like data sets can be used with CSV, XML or JSON.
 
 * **Package test data**:
-Provides data for all test classes that are in the same package and inherits to classes all sub packages. Package test data is defined in a file named `package_testdata` which must contain data in one of the supported file formats and so it needs an proper file ending e.g.: `package_testdata.properties`
+Provides data for all test classes that are in the same package and inherits to classes all sub packages. Package test data is defined in a file named `package_testdata` which must contain data in one of the supported file formats and so it needs a proper file ending e.g.: `package_testdata.properties`
 
 > **NOTE**: In general both types of data files need to be at the same place (package) as the class is else they can't be found.
 
@@ -32,12 +32,12 @@ You can control that behaviour with annotations: `@DataSet` and `@SuppressDataSe
 
 * We support data set in the following file formats: CSV, XML and JSON. Please find an example for each format below.
 
-* **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from beeing executed multiple times for data sets. On a method it is the same behaviour but just for that method and it will override any DataSet annotation from class or method.
+* **@SuppressDataSets**: Can be annotated to a method and/or class. On a class it prevents all methods from being executed multiple times for data sets. On a method it is the same behaviour but just for that method, and it will override any DataSet annotation from class or method.
 
-* **@DataSet**: Can be annotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to reenable execution for all or individual data sets.
+* **@DataSet**: Can be annotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to re-enable execution for all or individual data sets.
 DataSet annotation can be parameterized to reference a specific data set. One could refer them by using an integer (value) or by using a string (id) 
   * value: `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1) 
-  * id: `@DataSet(id = "Jebediah's data set")` an string value that refers to an data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
+  * id: `@DataSet(id = "Jebediah's data set")` a string value that refers to a data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
   * randomSets `@DataSet(randomSets = 4)` an integer value meaning the number of randomly selected data sets to run the test with. If the corresponding test data file contains fewer data sets than mentioned you will receive the exception.
 * **@RandomDataSets**: Can be annotated to a method and/or class. This annotation allows to run test with certain amount of random data sets. The random data sets will be chosen from test data list. In case the annotated test also contains  `@DataSet` annotation, the random sets will be selected among the sets selected by the latter.
   * value: `@RandomDataSets(2)` an integer referencing a number of randomly selected data sets
@@ -64,7 +64,7 @@ public class MyTest
     }
 }
 ```
-On execution of the code above Eclipse' JUnit view will display the following output
+On execution of the code above Eclipse's JUnit view will display the following output
 
 ![](images/eclipse_junit_view_example_1.png)
 
@@ -98,7 +98,7 @@ public class MyTest
 ![](images/eclipse_junit_view_example_2.png)
 
 #### Example 3
-Please checkout our example project to find more hands on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
+Please check out our example project to find more hands-on examples e.g. [RegisterTest.java](https://github.com/Xceptance/neodymium-example/blob/master/src/test/java/posters/tests/smoke/RegisterTest.java)
 
 ### Data set file location 
 Data set files should not only have the same name as the corresponding test class. It is also expected that the file is reachable under the same path as the test with only difference that the test is located in the `java` source folder and the data set file in the `resources` folder.
@@ -125,7 +125,7 @@ Package test data is almost the same as data sets except that it doesn't lead to
 It's possible to change the package testdata's zone of validity by moving in deeper in the structure. Moving the file deeper in structure (e.g, from `checkout.guest` to `checkout.guest.shipping`) will decrease the zone of validity. In contrast to this, when the file is moved higher in structure (e.g, from `checkout.guest.shipping` to `checkout.guest`), the validity zone will be increased.
 
 ## How to use test data
-Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from your test case you can use [DataUtils](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java) class or you can access the underlying hash map directly by using `Neodymium.dataValue("<key>")` from the [Neodymium](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java) context class.
+Test data and data sets are automatically processed on test execution. The NeodymiumRunner looks for package test data files and data set files. To access the data from your test case you can use [DataUtils](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/DataUtils.java) class, or you can access the underlying hash map directly by using `Neodymium.dataValue("<key>")` from the [Neodymium](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java) context class.
 
 There are a few convenience methods in `DataUtils` that might be handy as these methods offer auto type conversion from string
 
@@ -143,10 +143,10 @@ Method | Description
 
 
 ## How to format test data
-The test data files should follow a specific key value pattern. We show case the format for each type below.
+The test data files should follow a specific key value pattern. We showcase the format for each type below.
 
 ### CSV
-The first line of the *.csv file defines the names for the available data fields each of the following lines defines a data set. If you are writing the files by hand please pay attention that you do not add any unneeded spaces. They will lead to errors since the are added without trimming into the names or values of the data set.
+The first line of the *.csv file defines the names for the available data fields each of the following lines defines a data set. If you are writing the files by hand please pay attention that you do not add any unneeded spaces. They will lead to errors since they are added without trimming into the names or values of the data set.
 ```csv
 name1,name2,name3
 value1-set1,value2-set1,value3-set1
@@ -154,7 +154,7 @@ value1-set2,value2-set2,value3-set2
 ```
 
 ### XML
-Our XML format has a `datafile` root element. This can hold as `dataset` element which results in a execution of the test method using the `data` elements as available parameters for that execution.
+Our XML format has a `datafile` root element. This can hold as `dataset` element which results in an execution of the test method using the `data` elements as available parameters for that execution.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <datafile>
@@ -172,7 +172,7 @@ Our XML format has a `datafile` root element. This can hold as `dataset` element
 ```
 
 ### JSON
-Our JSON format represents an array of objects. Each JSON object results in a execution of the test method using the data it holds.
+Our JSON format represents an array of objects. Each JSON object results in an execution of the test method using the data it holds.
 ```js
 [
 {"name1":"value1-set1", "name2":"value2-set1", "name3":"value3-set1"},
@@ -181,7 +181,7 @@ Our JSON format represents an array of objects. Each JSON object results in a ex
 ```
 
 ## Test specific data sets
-Test specific test data files need to have the same name as the test file and they need to be place either in the same directory as the test file or on the same path within the resource directory. The file format can be one of the above. With test specific data sets your are able to multiply the test execution. Every test method within the JUnit test will be executed once for each data set. Using this feature you can reach a higher test coverage by reusing the same code with different test data. 
+Test specific test data files need to have the same name as the test file, and they need to be place either in the same directory as the test file or on the same path within the resource directory. The file format can be one of the above. With test specific data sets you are able to multiply the test execution. Every test method within the JUnit test will be executed once for each data set. Using this feature you can reach a higher test coverage by reusing the same code with different test data. 
 
 Test specific data overwrites the fields from package test data.
 

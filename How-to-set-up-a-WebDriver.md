@@ -1,4 +1,4 @@
-Within the file `config/browser.properties` you can setup the browsers used throughout testing.
+Within the file `config/browser.properties` you can set up the browsers used throughout testing.
 
 ## Set up a specific WebDriver
 For that, you have to download and provide a specific [Selenium WebDriver](http://www.seleniumhq.org/projects/webdriver/).
@@ -12,7 +12,7 @@ After downloading you can configure them in the `config/neodymium.properties` fi
 Find the line that matches the WebDriver of your choice
 e.g. `neodymium.webDriver.chrome.pathToDriverServer =  C:/dev/webdriver/chromedriver.exe`
 
-## Setup a specific browser
+## Set up a specific browser
 Sometimes the browser of your choice is not configured in your system path and the WebDriver is not able to find it. Or you would like to test a certain browser e.g. a developer edition or an extended service release. You need to configure the path to the browser in the `config/neodymium.properties` file. 
 
 e.g. `neodymium.webDriver.firefox.pathToBrowser =  C:/Program Files (x86)/Mozilla Firefox/firefox.exe`
@@ -30,7 +30,7 @@ Once the Safari WebDriver is available you just need to configure a browser prof
   browserprofile.Safari_1024x768.screenResolution = 1024x768
 ```
 
-## Teardown
+## Tear down
 Normally Neodymium takes care of quitting the WebDriver instances and there is nothing else to do or to worry about. Nevertheless there may be some use and edge cases you need to handle yourself or know what you can do.
 
 ### KeepBrowserOpen and KeepBrowserOpenOnFailure
@@ -45,7 +45,7 @@ Nevertheless, you may want to quit specific WebDrivers for some reason. E.g. pre
 
 In such cases we provide three ways how such a behaviour can be achieved.
 
-#### Teardown a specific WebDriver to prevent its reuse
+#### Tear down a specific WebDriver to prevent its reuse
 This function can be used in a `@After` annotated function within a JUnit test case. You can define a specific condition that decides whether a WebDriver should be closed or not. 
 
 ```Java
