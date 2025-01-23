@@ -78,3 +78,9 @@ Before you can log a message you'll need a proper logger instance. The easiest a
   logger.warn("warn");
   logger.error("error");
 ```
+
+# Change log level for Selenium
+
+Selenium uses different library for logging therefore it's not possible to change the level of the logs for "org.openqa.selenium" via log4j. In addition, Selenium logs may be quite annoying especially if the brwoser version used for testing is not the latest one or devtools are used in one of your tests. 
+
+With Neodymium property `neodymium.seleniumLogLevel` (default value is `SEVERE`) it's possible to change the Selenium log level to  `WARNING` , `INFO` , `CONFIG` , `FINE` , `FINER` , and `FINEST`
