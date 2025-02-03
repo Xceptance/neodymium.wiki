@@ -12,6 +12,7 @@ This update is a smaller release, mostly focused on fixing bugs and implementing
 - Improvement: Add possibility to mute Selenium logs: Added a feature to mute Selenium logs, which can be quite overwhelming and overshadow 
 - fixed bug #322 - Fixed an issue where the browser was not started correctly for `@After` methods in tests if they were declared in a separate class.  
 - fixed bug #319 - Fixed compatibility issues between Cucumber and Allure Cucumber JVM 
+- fixed bug #346 - Fixed the audit evaluation logic for Lighthouse reports
 
 ## Version 5.1.1 - Hotfix
 "If you make a mistake and do not correct it, this is called a mistake."
