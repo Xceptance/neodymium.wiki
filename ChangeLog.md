@@ -13,6 +13,8 @@ This update is a smaller release, mostly focused on fixing bugs and implementing
 - fixed bug #322 - Fixed an issue where the browser was not started correctly for `@After` methods in tests if they were declared in a separate class.  
 - fixed bug #319 - Fixed compatibility issues between Cucumber and Allure Cucumber JVM 
 - fixed bug #346 - Fixed the audit evaluation logic for Lighthouse reports
+- fixed bug #352 - A stacktrace was cluttering up the log files for each case which did not use any browser. Fixed it.
+
 
 ## Version 5.1.1 - Hotfix
 "If you make a mistake and do not correct it, this is called a mistake."
