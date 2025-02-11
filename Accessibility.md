@@ -46,7 +46,7 @@ Please note that this example uses page object model classes which are not shipp
 
 #### Limitations
 
-Please note, that Lighthouse does not work with Modals, Flyins, Hover etc. The site will be loaded for the report again, so every manually openened modal will be closed after a Lighthouse report. 
+Please note, that Lighthouse does not work with modals, fly-ins, hover etc. The site will be newly loaded for the report, so every manually openened modal will be closed after a Lighthouse report. 
 This needs to be considered in generating reports and might require changes to the test flow (e.g. if a modal is open which contains the next button the scripts wants to click).
 
 
