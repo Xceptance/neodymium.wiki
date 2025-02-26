@@ -7,7 +7,7 @@ You might have read about the [Neodymium-Template](https://github.com/Xceptance/
 Once the basic setup is done it is up to your test automation project to specify the browsers you want to run the tests with (see Neodymium's [Multi browser support](Multi-browser-support)). Furthermore, all necessary browsers must be installed on the machine that executes the tests. 
 
 In case you plan to run tests with browsers that are not available in your standard test execution environment, you may consider to run Neodymium with Selenium Grid.
-Please also take a look at the [config/browser.properties](https://github.com/Xceptance/neodymium-library/blob/master/config/browser.properties) configuration file to know how Neodymium manages browser configurations.
+Please also take a look at the [config/browser.properties](https://github.com/Xceptance/neodymium/blob/master/config/browser.properties) configuration file to know how Neodymium manages browser configurations.
 
 Neodymium doesn't communicate with the browser directly but uses Selenium WebDriver to control and interact with it. For this reason, you will need to prepare your test execution environment as described in the [Project Specific Setup](#project-specific-setup) section.
 
@@ -230,6 +230,6 @@ For example, a test execution for such a scenario would then be launched like th
   mvn clean "-Dtest=%regex[.*T101.*#.*channelDE.*yellow product with invoice.*Chrome.*],!%regex[.*attic.*]" "-Dneodymium.url=https://example.org" test allure:serve
 ```
 
-Please mind that Maven filtering can only be applied for test class and method names but not to the `@Browser` tags or data sets because this data is generated dynamically. If you need to filter tests by these properties, please use the [test filtering configuration in neodymium.properties](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties#testfiltering-configuration)
+Please mind that Maven filtering can only be applied for test class and method names but not to the `@Browser` tags or data sets because this data is generated dynamically. If you need to filter tests by these properties, please use the [test filtering configuration in neodymium.properties](https://github.com/Xceptance/neodymium/wiki/Neodymium-configuration-properties#testfiltering-configuration)
 
 Since such command can become long and unhandy it may be helpful to provide a proper shell scripts for them. For example, the script could expect the test case selector as first parameter, and you can add even more parameters to the script that controls test execution with Neodymium to match your needs. Neodymium comes with basic scripts that you might want to re-use and extend to fit your needs.

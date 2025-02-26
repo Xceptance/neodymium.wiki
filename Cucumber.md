@@ -51,7 +51,7 @@ Scenario Outline: Browsing the catalog
 ```
 ## Browser setup in Cucumber
 Neodymium provides a utility class that can be called statically from your Cucumber support (hook) classes.
-It's called [Driver](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) and provides the functionality to set up and tear down WebDrivers. 
+It's called [Driver](https://github.com/Xceptance/neodymium/blob/master/src/main/java/com/xceptance/neodymium/util/WebDriverUtils.java) and provides the functionality to set up and tear down WebDrivers. 
 You can choose between the following two ways to set up a WebDriver via Neodymium. The tear down will stay the same for both. Please find a hands-on example here: [DriverHooks.java](https://github.com/Xceptance/neodymium-cucumber-example/blob/master/src/test/java/posters/cucumber/support/DriverHooks.java).
 
 ### Setup via the test data

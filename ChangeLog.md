@@ -286,15 +286,15 @@ Ingredients for this release: 2-3 cups of features, one spoon of bug fixes and a
 
 ### Content
 **Features:**
-* Add check for test data key exists - #141 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#datautils)
-* Offer fixed random support - #85 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#fixed-random-support)
-* Print a one line Neodymium version information at runtime - #139 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#version)
-* Support global browser settings - #123 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Multi-browser-support#global-browser-profile-configuration)
+* Add check for test data key exists - #141 [documentation](https://github.com/Xceptance/neodymium/wiki/Utility-classes#datautils)
+* Offer fixed random support - #85 [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-context#fixed-random-support)
+* Print a one line Neodymium version information at runtime - #139 [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-context#version)
+* Support global browser settings - #123 [documentation](https://github.com/Xceptance/neodymium/wiki/Multi-browser-support#global-browser-profile-configuration)
 
 **Improvement, Documentation and Bugfixes:**
-* Add How to Run Neodymium wiki page - #140 [documentation](https://github.com/Xceptance/neodymium-library/wiki/Basic-Setup-and-Run)
+* Add How to Run Neodymium wiki page - #140 [documentation](https://github.com/Xceptance/neodymium/wiki/Basic-Setup-and-Run)
 * Consolidate JavaDoc - #107 (ongoing)
-* Document test execution order - #134  [documentation](https://github.com/Xceptance/neodymium-library/wiki/JUnit)
+* Document test execution order - #134  [documentation](https://github.com/Xceptance/neodymium/wiki/JUnit)
 * Fix displaying of ignore reasons for test methods in allure report - #145
 * Improve SelenideAddons.wrapAssertionError - #142
 * Remove support for ftp proxy - #144
@@ -326,10 +326,10 @@ This time we added some new features for test executions, updated our dependenci
 
 ### Content
 **Features:**
-* Added a basic method for drag and drop - #127 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#selenideaddons)
-* Added a method to open a HTML snippet within the current browser #133 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#selenideaddons)
-* Improved the embedded local proxy - #117 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties#Local-proxy-configuration-properties)
-* Added the possibility to configure the maximal number of reuses for the WebDriver - #124 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#Configuring-the-max-reuse-setting)
+* Added a basic method for drag and drop - #127 - [documentation](https://github.com/Xceptance/neodymium/wiki/Utility-classes#selenideaddons)
+* Added a method to open a HTML snippet within the current browser #133 - [documentation](https://github.com/Xceptance/neodymium/wiki/Utility-classes#selenideaddons)
+* Improved the embedded local proxy - #117 - [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-configuration-properties#Local-proxy-configuration-properties)
+* Added the possibility to configure the maximal number of reuses for the WebDriver - #124 - [documentation](https://github.com/Xceptance/neodymium/wiki/How-to-set-up-a-WebDriver#Configuring-the-max-reuse-setting)
 
 **Improvement and Bugfixes:**
 * Improved and fixed tests for Neodymium itself: #121, #125, #128, #132
@@ -358,9 +358,9 @@ Added some missing features and updated dependencies. :sparkles:
 
 ### Content
 **Features:**
-* Add easy support for drag and drop e.g. sliders - #76 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#selenideaddons)
-* Support ShadowDOM (Thanks to https://github.com/selenide/selenide for adding support) - #113 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Shadow-DOM-Testing)
-* Add Method to get RemoteWebDriver - #115 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#WebDriver-and-browser)
+* Add easy support for drag and drop e.g. sliders - #76 - [documentation](https://github.com/Xceptance/neodymium/wiki/Utility-classes#selenideaddons)
+* Support ShadowDOM (Thanks to https://github.com/selenide/selenide for adding support) - #113 - [documentation](https://github.com/Xceptance/neodymium/wiki/Shadow-DOM-Testing)
+* Add Method to get RemoteWebDriver - #115 - [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-context#WebDriver-and-browser)
 * Integrated proxy to manipulate headers - #112 (Added basic support, more and documentation will follow with #117 )
 
 **Updates:**
@@ -380,9 +380,9 @@ Added some missing features and updated dependencies. :sparkles:
 
 ### Content
 **Features:**
-* Parse a specific path/key of the data set as custom object- #104 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#complex-test-data-objects)
-* Retry a whole chain after a StaleElementReferenceException occurs - #105 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Utility-classes#example-2)
-* Added isSite function to Neodymium class - #108 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#site)
+* Parse a specific path/key of the data set as custom object- #104 - [documentation](https://github.com/Xceptance/neodymium/wiki/Test-data-provider#complex-test-data-objects)
+* Retry a whole chain after a StaleElementReferenceException occurs - #105 - [documentation](https://github.com/Xceptance/neodymium/wiki/Utility-classes#example-2)
+* Added isSite function to Neodymium class - #108 - [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-context#site)
 
 **Improvement:**
 * DebugUtilsTest is flaky (fixed issue in Neodymium library test suite) - #102
@@ -411,9 +411,9 @@ Sugar for test environments, WebDriver orchestration and data set usage :icecrea
 
 ### Content
 **Features:**
-* Improved test environment support- #95 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-Environments#browser-specific-test-environment-configuration)
-* Added a possibility to define the path of the data set file - #96 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#data-set-file-location)
-* Added a method to prevent the reuse of a WebDriver - #100 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#teardown)
+* Improved test environment support- #95 - [documentation](https://github.com/Xceptance/neodymium/wiki/Test-Environments#browser-specific-test-environment-configuration)
+* Added a possibility to define the path of the data set file - #96 - [documentation](https://github.com/Xceptance/neodymium/wiki/Test-data-provider#data-set-file-location)
+* Added a method to prevent the reuse of a WebDriver - #100 - [documentation](https://github.com/Xceptance/neodymium/wiki/How-to-set-up-a-WebDriver#teardown)
 
 **Improvement:**
 * Added a default message to AssertionErrors without a message in order to prevent being misled by the stacktrace for SelenideAddons.wrapAssertionError() - #99
@@ -445,13 +445,13 @@ This release (re)adds support for logging, local Safaris and complex test data o
 Furthermore, we moved the CucumberPico and the Log4j2 dependencies into Neodymium in order to avoid version incompatibilities and make their usage easier. Make sure to remove them from your automation project while updating.
 
 **Features:**
-* Complex object test data mapping  - #83 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Test-data-provider#test-data-objects)
+* Complex object test data mapping  - #83 - [documentation](https://github.com/Xceptance/neodymium/wiki/Test-data-provider#test-data-objects)
 * Move CucumberPico dependency into the library - #91 - Maven dependency should be removed
-* Retrieve current browser type - #87 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context#webdriver-and-browser)
+* Retrieve current browser type - #87 - [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-context#webdriver-and-browser)
 
 **Bugfixes:**
-* Enable local Safari WebDriver support- #86 - [documentation](https://github.com/Xceptance/neodymium-library/wiki/How-to-set-up-a-WebDriver#safari-webdriver-setup)
-* Reenable logging in child projects - #80  - [documentation](https://github.com/Xceptance/neodymium-library/wiki/Logging) - Maven dependency should be removed
+* Enable local Safari WebDriver support- #86 - [documentation](https://github.com/Xceptance/neodymium/wiki/How-to-set-up-a-WebDriver#safari-webdriver-setup)
+* Reenable logging in child projects - #80  - [documentation](https://github.com/Xceptance/neodymium/wiki/Logging) - Maven dependency should be removed
 
 **Updates:**
 * Selenide 5.2.3 - #88  
@@ -562,7 +562,7 @@ So make sure to adjust the following items when you upgrade:
     * `Neodymium.localization("<localizationKey>")` to get the current translation for the `<localizationKey>`
     * `Neodymium.dataValue("<dataKey>")` to get value for the `<dataKey>` out of the current data set
 * Renaming of our current main properties file from `test.properties` to `neodymium.properties`
-* Scoping and renaming for our property keys. We renamed and scoped them accordingly to their usage within the framework. Please find the correct naming in the [documentation](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties) or in our example [neodymium.properties](https://github.com/Xceptance/neodymium-library/blob/master/config/neodymium.properties) file.
+* Scoping and renaming for our property keys. We renamed and scoped them accordingly to their usage within the framework. Please find the correct naming in the [documentation](https://github.com/Xceptance/neodymium/wiki/Neodymium-configuration-properties) or in our example [neodymium.properties](https://github.com/Xceptance/neodymium/blob/master/config/neodymium.properties) file.
 
 **Changes:**
 * Fixed some bugs in the ProxyConfiguration and added support for configuring sockets
@@ -578,11 +578,11 @@ So make sure to adjust the following items when you upgrade:
 * JavaDoc 3.0.1
 
 **Documentation:**
-We covered some new topics in our [GitHub wiki](https://github.com/Xceptance/neodymium-library/wiki):
-* [Neodymium Context](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-context)
-* [Neodymium Configuration](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties)
-* [Using JUnit Categories for Maven execution](https://github.com/Xceptance/neodymium-library/wiki/Build-with-Maven)
-* [Visual Assert](https://github.com/Xceptance/neodymium-library/wiki/Visual-assert)
+We covered some new topics in our [GitHub wiki](https://github.com/Xceptance/neodymium/wiki):
+* [Neodymium Context](https://github.com/Xceptance/neodymium/wiki/Neodymium-context)
+* [Neodymium Configuration](https://github.com/Xceptance/neodymium/wiki/Neodymium-configuration-properties)
+* [Using JUnit Categories for Maven execution](https://github.com/Xceptance/neodymium/wiki/Build-with-Maven)
+* [Visual Assert](https://github.com/Xceptance/neodymium/wiki/Visual-assert)
 
 ## Version 1.1.0
 
@@ -621,16 +621,16 @@ browserprofile.<browser tag>.arguments = -profile-directory=/path/to/profile; -h
 ```
 
 ***Maven central***
-With this release Neodymium is available in [maven central](https://repo1.maven.org/maven2/com/xceptance/neodymium-library/). So you don't need any special repository entry in your projects pom to find Neodymium.
+With this release Neodymium is available in [maven central](https://repo1.maven.org/maven2/com/xceptance/neodymium/). So you don't need any special repository entry in your projects pom to find Neodymium.
 
 ** Updates **
 * Selenide to 4.12.2
 
 ## Version 1.0.0
 
-Welcome to the v1.0.0 release of Neodymium-Library
+Welcome to the v1.0.0 release of neodymium
 
-We've spent a lot of work over the past month and we are happy to release a production ready version of Neodymium-Library today :tada:
+We've spent a lot of work over the past month and we are happy to release a production ready version of neodymium today :tada:
 
 A lot of work was used to refactor the code towards a seamlessly JUnit integration and testing. Also we used the time to overthink some of the features to increase their usability. Thus some things have changed and may need your attention in your ongoing Neodymium projects.
 
@@ -638,7 +638,7 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 
 **New features:**
 * Added `@SuppressBrowsers` and `@SuppressDataSets`: annotate a class or method with to prevent automatic test multiplication for that scope
-* Extended [Multi-browser support](https://github.com/Xceptance/neodymium-library/wiki/Multi-browser-support) to support **headless** mode for Firefox and Chrome
+* Extended [Multi-browser support](https://github.com/Xceptance/neodymium/wiki/Multi-browser-support) to support **headless** mode for Firefox and Chrome
 * Extended DataUtils e.g. beside `int asInt(String key)` there is now a function which will return a given default if the key was not found `int asInt(String key, int defaultValue)`
 * Eclipse JUnit view can now changed to display tests as a tree (default) or a flat list representation
 
@@ -681,7 +681,7 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 
 ## Version 0.0.9 (beta)
 
-**First release of Neodymium-Library.**
+**First release of neodymium.**
 
 This software is currently not found in any central maven repository but in Xceptance's Nexus. To use this software add the following to your pom.
 
@@ -695,7 +695,7 @@ This software is currently not found in any central maven repository but in Xcep
 ...
 <dependency>
     <groupId>com.xceptance</groupId>
-    <artifactId>neodymium-library</artifactId>
+    <artifactId>neodymium</artifactId>
     <version>0.0.9</version>
 </dependency>
 ```

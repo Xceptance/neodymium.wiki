@@ -11,7 +11,7 @@ To have the most up-to-date information about how to do this, please see the ins
 below [the plugin project](https://github.com/Xceptance/neodymium-plugin-applitools) itself.
 
 As the dependency is included, it's time to configure plugin using `config/applitools.propperties` file.
-Analog to [`neodymium.properties`](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties),
+Analog to [`neodymium.properties`](https://github.com/Xceptance/neodymium/wiki/Neodymium-configuration-properties),
 the configurations in `config/appitools.properties` can be overwritten with once from `config/dev-applitools.properties`.
 
 ### Applitools properties

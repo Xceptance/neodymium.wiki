@@ -17,7 +17,7 @@ First of all, you will need to add this plugin as a dependency in your maven pro
     <version>1.1.0</version>
 </dependency>
 ```
-After including the dependency, it's time to populate the configuration file: `config/xcmailr.properties`. Analog to [`neodymium.properties`](https://github.com/Xceptance/neodymium-library/wiki/Neodymium-configuration-properties), the configuration file `config/xcmailr.properties` can be overwritten for test purposes by providing a `config/dev-xcmailr.properties` file.
+After including the dependency, it's time to populate the configuration file: `config/xcmailr.properties`. Analog to [`neodymium.properties`](https://github.com/Xceptance/neodymium/wiki/Neodymium-configuration-properties), the configuration file `config/xcmailr.properties` can be overwritten for test purposes by providing a `config/dev-xcmailr.properties` file.
 By the way, the plugin can also be configured by providing the settings as Java properties to the test execution process.
 
 ## Setup
