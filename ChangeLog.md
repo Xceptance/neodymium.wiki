@@ -628,9 +628,9 @@ With this release Neodymium is available in [maven central](https://repo1.maven.
 
 ## Version 1.0.0
 
-Welcome to the v1.0.0 release of neodymium
+Welcome to the v1.0.0 release of Neodymium-Library
 
-We've spent a lot of work over the past month and we are happy to release a production ready version of neodymium today :tada:
+We've spent a lot of work over the past month and we are happy to release a production ready version of Neodymium today :tada:
 
 A lot of work was used to refactor the code towards a seamlessly JUnit integration and testing. Also we used the time to overthink some of the features to increase their usability. Thus some things have changed and may need your attention in your ongoing Neodymium projects.
 
@@ -681,7 +681,7 @@ A lot of work was used to refactor the code towards a seamlessly JUnit integrati
 
 ## Version 0.0.9 (beta)
 
-**First release of neodymium.**
+**First release of Neodymium-Library.**
 
 This software is currently not found in any central maven repository but in Xceptance's Nexus. To use this software add the following to your pom.
 
@@ -695,7 +695,7 @@ This software is currently not found in any central maven repository but in Xcep
 ...
 <dependency>
     <groupId>com.xceptance</groupId>
-    <artifactId>neodymium</artifactId>
+    <artifactId>neodymium-library</artifactId>
     <version>0.0.9</version>
 </dependency>
 ```
