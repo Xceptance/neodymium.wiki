@@ -31,6 +31,10 @@ BTW: The `@Browser` annotation can be inherited from a parent class and if neede
 
 In case you don't want to run the test for all available browsers but to randomly select some of them for every test execution, you can use `@RandomBrowser` annotation. This allows you to select a number of randomly selected browsers.
 
+Furthermore, you can filter which browser should be used for testing with the property `neodymium.webDriver.browserFilter`. This property allows you to provide a list of specific browsers to use for your tests. As a result, only tests that are explicitly annotated for a particular browser will be executed with that browser.
+For the example above `neodymium.webDriver.browserFilter = Firefox_large, Chrome_large`, would only execute the test with Firefox and Chrome.
+If you take the example above, and you were to set the property to `neodymium.webDriver.browserFilter = Firefox_large, Chrome_large`, the test would only run on Firefox and Chrome. The Internet Explorer would be ignored.
+
 ### Browser profile configuration
 Browser configurations are stored in the file `config/browser.properties`. Since it is a property file a special format is needed to define a configuration.
 
