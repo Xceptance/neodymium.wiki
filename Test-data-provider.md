@@ -36,7 +36,10 @@ You can control that behaviour with annotations: `@DataSet` and `@SuppressDataSe
 
 * **@DataSet**: Can be annotated to a method and/or class. This annotation can be used to limit a method to certain data sets regardless if there is an SuppressDataSets annotation on the class. If the class has an SuppressDataSets annotation the DataSet annotation can be used on a method to re-enable execution for all or individual data sets.
 DataSet annotation can be parameterized to reference a specific data set. One could refer them by using an integer (value) or by using a string (id) 
-  * value: `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1) 
+  * value:
+	* `@DataSet()` every single data set gets referenced
+	* `@DataSet(2)` an integer referencing a specific data set (first data set would be referenced by 1)
+	* `@DataSet({1, 5})` an integer array referencing a range of data sets (in this example the first 5 data sets are executed)
   * id: `@DataSet(id = "Jebediah's data set")` a string value that refers to a data set which has the same value for attribute `testId` (see Example 1). This allows you to name your data sets which will come handy at some point.
   * randomSets `@DataSet(randomSets = 4)` an integer value meaning the number of randomly selected data sets to run the test with. If the corresponding test data file contains fewer data sets than mentioned you will receive the exception.
 * **@RandomDataSets**: Can be annotated to a method and/or class. This annotation allows to run test with certain amount of random data sets. The random data sets will be chosen from test data list. In case the annotated test also contains  `@DataSet` annotation, the random sets will be selected among the sets selected by the latter.
