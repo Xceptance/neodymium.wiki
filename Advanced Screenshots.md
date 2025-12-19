@@ -50,4 +50,9 @@ To still be able to now were the current viewport was you can enable `neodymium.
 
 ![fullpage_example](images/Screenshots_fullpage.PNG)
 
-Again the color of the highlighting can be changed to any RBG color using the `neodymium.screenshots.fullpagecapture.highlightColor` property. 
+Again the color of the highlighting can be changed to any RBG color using the `neodymium.screenshots.fullpagecapture.highlightColor` property.
+The parts outside the viewport can be blurred, like in the example above. On default the blur is turned off. To activate it, the following line needs to be added to the `neodymium.properties`.
+```blur
+neodymium.screenshots.blurFullPageScreenshot = true
+```
+To still see the viewport with blur turned off, it is useful to enable the viewport highlighting, which is also the default now.
