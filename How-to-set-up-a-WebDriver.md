@@ -38,6 +38,39 @@ Those settings are configured via the [Neodymium configuration properties](Neody
 
 If those options are activated, the WebDrivers that opened the browsers can't be terminated since this would also result in closing the browsers that should stay open. Unfortunately, after you inspected the open browsers and closed them, the WebDrivers then stay open. Therefore you need to quit those processes manually via some kind of task manager or interface provided by your operating system. If you restart your system regularly you can probably ignore this, since those WebDriver zombie processes will be closed during the normal shutdown routine.
 
+As an alternative the `@KeepBrowserOpen(onFailure)` annotation can be used to decide whether the browser should be closed or not after the test fails. Both, test methods and test classes can be annotated and the annotation's default value is `false`.
+
+### Examples
+
+1. If `keepBrowserOpen = true` and `keepBrowserOpenOnFailure = true`:
+	* If the test fails, the browser stays open
+	* If the test doesn't fail, the browser stays open
+
+2. If `keepBrowserOpen = true/false` and `keepBrowserOpenOnFailure = true`:
+	1. The test class or method is annotated with `@KeepBrowserOpen(onFailure="true")`:
+		* If the test fails, the browser stays open
+		* If the test doesn't fail, the browser closes
+
+	2. The test class or method is annotated with `@KeepBrowserOpen(onFailure="false")`:
+		* If the test fails, the browser stays open
+		* If the test doesn't fail, the browser stays open
+
+3. If `keepBrowserOpen = true/false` and `keepBrowserOpenOnFailure = false`:
+	1. The test class or method (not both) is annotated with `@KeepBrowserOpen(onFailure="true")`:
+		* If the test fails, the browser stays open
+		* If the test doesn't fail, the browser closes
+
+	2. The test class or method (not both) is annotated with `@KeepBrowserOpen(onFailure="false")`:
+		* If the test fails, the browser stays open
+		* If the test doesn't fail, the browser stays open
+
+4. If `keepBrowserOpen = false` and `keepBrowserOpenOnFailure = false` and the test class is annotated with `@KeepBrowserOpen(onFailure="true")`:
+	* The test method is annotated with `@KeepBrowserOpen(onFailure="false")`:
+	* If the test fails, the browser stays open
+	* If the test doesn't fail, the browser stays open
+
+**NOTE**: The `keepBrowserOpen` and `keepBrowserOpenOnFailure` property is set in the `config/neodymium.properties` file.
+
 ### Reuse of WebDrivers
 Another edge case can be the reuse of WebDrivers. The start routine of a browser can take some time especially if they are started in a remote test environment. Therefore it is a good idea to reuse an already instantiated WebDriver. This setting can be configured via the [Neodymium configuration properties](Neodymium-configuration-properties).
 
