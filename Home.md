@@ -51,6 +51,7 @@ We implemented multi-browser support and integrated Selenium as well as Selenide
    1. Use the [Utility classes](Utility-classes) (SelenideAddons, AllureAddons, JavaScriptUtils, ...)
    1. Work with [Shadow DOM](Shadow-DOM-Testing)
    1. [IFrame handling](IFrame-handling)
+   1. [[Test specific browser behavior configuration]]
    1. [Run only specific Tests from a Testclass](WorkInProgress)
    1. [Test-Recording](Test-Recording)
    1. [Migrate to Neodymium 5](Migrate-to-Neodymium-5)
