@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Utility Classes page <a href="https://docs.xceptance.com/neodymium/configuration/utility-classes/">here</a>.</strong></span>
+
 We added several utility classes in order to address problems that most test automation project face. 
 We won't cover every function at this place, but we want to bring the classes to your awareness in order to have a look if the needed functionality is already implemented.
 If you encounter other things that should be supported by Neodymium don't hesitate to get in contact with us.

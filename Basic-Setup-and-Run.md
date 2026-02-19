@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Installation page <a href="https://docs.xceptance.com/neodymium/setup-execution/">here</a>.</strong></span>
+
 This page assembles some basic setup requirements to execute Neodymium tests.
 There are several ways to set up an execution environment for Neodymium tests. The section [Setup Neodymium](#setup-neodymium) gives an overview and more details you might have to consider. The following section [Run Neodymium](#run-neodymium) is about potential approaches to run test cases in your Neodymium test automation project.
 

@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Test Environments page <a href="https://docs.xceptance.com/neodymium/configuration/test-environments/">here</a>.</strong></span>
+
 # Test Environments
 Neodymium supports test environments that can be utilized using a Remote WebDriver. Those test environments can be a self-hosted Selenium Grid, or some test environment service like SauceLabs, TestingBot or Browserstack. These services are cloud based browser providers that you can use to execute browser based tests. They provide real and emulated devices like personal computers, tablets, and cell phones with different configurations. You can choose the operating system as well as the browser that should be used for test execution.
 With our multi browser support we are able to execute the browser based tests automatically in the cloud.

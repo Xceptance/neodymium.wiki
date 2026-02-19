@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Page Objects page <a href="https://docs.xceptance.com/neodymium/framework/page-objects/">here</a>.</strong></span>
+
 Page objects are a pattern that describes how to wrap the functionality of a web page. Page objects simplify web pages to simple objects and reduce the amount of duplicated code. In order to reuse already written code even more, we introduce the concept of components to implement functionality that is common to different pages in a single place.
 
 ### Table of Content

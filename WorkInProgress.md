@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Work In Progress Annotation page <a href="https://docs.xceptance.com/neodymium/features/wip-annotation/">here</a>.</strong></span>
+
 ### Basic Information
 
 The `@WorkInProgress` annotation works like the opposite of the `@Ignore` annotation. If test methods in a test class are annotated with the `@WorkInProgress` annotation, only those test methods will be executed. All other test methods of the test class, not being annotated with the `@WorkInPorgress` annotation, get skipped. 

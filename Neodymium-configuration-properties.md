@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Neodymium Properties page <a href="https://docs.xceptance.com/neodymium/configuration/neodymium-properties/">here</a>.</strong></span>
+
 ## Configuration via properties files
 
 Neodymium combines a couple of frameworks that all have their own configuration needs which also effects test execution. Most of these properties can be defined/overwritten with environment variables. However since this is an awkward way of configuration we introduced the file: `config/neodymium.properties`

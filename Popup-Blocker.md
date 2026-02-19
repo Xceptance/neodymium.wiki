@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Popup Blocker page <a href="https://docs.xceptance.com/neodymium/features/popup-blocker/">here</a>.</strong></span>
+
 ## PopUp Blocker
 
 When testing web applications PopUps are an essential part. But for testing, it might be necessary to automatically close certain popups off in order to ensure a good flow of the test execution. 

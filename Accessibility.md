@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Accessibility page <a href="https://docs.xceptance.com/neodymium/features/accessibility/">here</a>.</strong></span>
+
 ### Accessibility Testing
 
 Accessibility reports are crucial when testing web pages because they help to ensure that a site is usable for people of all abilities. That is why we introduced Google [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview?hl=de) to Neodymium, an open-source tool to improve the quality of web pages.

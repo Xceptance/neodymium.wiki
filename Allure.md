@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Allure and Reports page <a href="https://docs.xceptance.com/neodymium/integrations/allure/">here</a>.</strong></span>
+
 [Allure](https://github.com/allure-framework/allure2) is a test report tool that creates a nifty HTML report from test execution results. Allure also brings some Java programming features that allows you to define test steps and add parameters and attachments that can enhance the created report. See the [Allure documentation](https://docs.qameta.io/allure) for more details.
 
 ![allure_report_example](images/allure_demo_report_overview.png)

@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Shadow DOM Testing page <a href="https://docs.xceptance.com/neodymium/features/shadow-dom/">here</a>.</strong></span>
+
 ## Shadow DOM Testing
 
 [Shadow DOM](https://javascript.info/shadow-dom) is a construct that helps create encapsulated web components. The self-contained nature of such components makes it hard to automate them. As their elements can not be accessed via regular Javascript. Selenide enables us to still handle these elements.

@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Test Data page <a href="https://docs.xceptance.com/neodymium/features/test-data/">here</a>.</strong></span>
+
 We enriched the Neodymium library to have an easy way to structure and manage test data in various ways.
 
 

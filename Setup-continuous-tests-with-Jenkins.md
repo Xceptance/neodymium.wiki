@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Jenkins Setup page <a href="https://docs.xceptance.com/neodymium/integrations/jenkins-setup/">here</a>.</strong></span>
+
 # What is Jenkins
 Jenkins is a CI (continuous integration) and CD (continuous delivery) software that builds software in a concise repeatable way.
 

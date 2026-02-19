@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Advanced Screenshots page <a href="https://docs.xceptance.com/neodymium/features/advanced-screenshots/">here</a>.</strong></span>
+
 ## How to use the Advanced Screenshots
 
 The normal screenshots provided by Selenide sometimes do not show everything that is needed to analyze a bug. Therefore, Neodymium offers the option to use advanced screenshots.

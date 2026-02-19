@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Debug Highlighting page <a href="https://docs.xceptance.com/neodymium/features/debug-highlighting/">here</a>.</strong></span>
+
 ## Debugging Utils
 Sometimes debugging or analyzing a test automation using Selenium based WebDriver can be cumbersome. You can't see which was the last selector that matched or the test execution is so fast that you are not able to see what's happening. For such cases we added the following feature. 
 

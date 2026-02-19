@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Release Notes page <a href="https://docs.xceptance.com/neodymium/release-notes/">here</a>.</strong></span>
+
 ## Version 5.3.0
 
 "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better."

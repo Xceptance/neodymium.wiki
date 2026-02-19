@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific WebDriver Handling page <a href="https://docs.xceptance.com/neodymium/browsers/webdriver/">here</a>.</strong></span>
+
 Within the file `config/browser.properties` you can set up the browsers used throughout testing.
 
 ## Set up a specific WebDriver

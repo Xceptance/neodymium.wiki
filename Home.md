@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>.</strong></span>
+
 ## Welcome to the Neodymium wiki!
 
 With this wiki we want to showcase how to set up a test automation project. 

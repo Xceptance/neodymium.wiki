@@ -1,3 +1,6 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Separate Browser Sessions for Test Setup and Cleanup page <a href="https://docs.xceptance.com/neodymium/browsers/browser/#separate-browser-sessions-for-test-setup-and-cleanup
+">here</a>.</strong></span>
+
 # Separate Browser Sessions for Test Setup and Cleanup
 
 ## Overview
