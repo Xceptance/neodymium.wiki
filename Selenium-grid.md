@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Selenium Grid page <a href="https://docs.xceptance.com/neodymium/browsers/selenium-grid/">here</a>.</strong></span>
+
 Selenium [Grid](https://github.com/SeleniumHQ/selenium/wiki/Grid2) is a web driver over network adapter. Basically it allows your test case to use a web browser that runs on another machine. So you don't need to have any browser you want to use within your tests to be installed on the test execution machine, you can just build your own browser cloud.
 
 In order to get that cloud running you need to start a server (called hub in Selenium) on a machine. You also need to have at least one node that is registered to the hub and provides at least one browser configuration.

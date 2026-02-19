@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Cucumber page <a href="https://docs.xceptance.com/neodymium/framework/cucumber/">here</a>.</strong></span>
+
 [Cucumber](https://github.com/cucumber/cucumber) is a Behavior-Driven Development (BDD) framework. Currently, Neodymium only supports Cucumber framework in combination with JUnit4. Please follow these instructions [Cucumber](Migrate-to-Neodymium-5) to migrate or set up your Cucumber project with Neodymium 5
 
 ### Table of Contents

@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Posters Demo Store page <a href="https://docs.xceptance.com/neodymium/miscellaneous/posters-demo-store/">here</a>.</strong></span>
+
 Posters is a demo store made by Xceptance. It's a simple fake web shop that is fully functional. The shop is part of Xceptance Load Test ([XLT](https://www.xceptance.com/en/xlt/download.html)) the test automation and load test tool.
 
 In order to run the posters store you need to download and extract an XLT copy.

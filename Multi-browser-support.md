@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Multi-Browser Support page <a href="https://docs.xceptance.com/neodymium/browsers/browser/">here</a>.</strong></span>
+
 ## Multi browser support
 
 Multi browser support enables you to execute your test with different browser configurations. Notice the `@Browser` annotation in the example below. The string references a specific browser configuration. (see [Browser profile configuration](#browser-profile-configuration) )

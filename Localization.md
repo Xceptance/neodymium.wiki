@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Localization page <a href="https://docs.xceptance.com/neodymium/features/localization/">here</a>.</strong></span>
+
 The [Neodymium](https://github.com/Xceptance/neodymium-library/blob/master/src/main/java/com/xceptance/neodymium/util/Neodymium.java) context class provides a function to assist with localization. The function `localizedText(String key)` retrieves a string for the key of the current locale. The mapping is stored within file `config/localization.yaml`.
 
 ### Example

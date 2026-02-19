@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Logging page <a href="https://docs.xceptance.com/neodymium/integrations/logging/">here</a>.</strong></span>
+
 # SLF4J Facade
 
 We added logging support via [Simple Logging Facade for Java (SLF4J)](https://www.slf4j.org/). Doing so everybody is able to configure own logging framework according to wishes and requirements.

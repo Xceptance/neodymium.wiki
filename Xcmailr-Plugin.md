@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific XcMailr Plugin page <a href="https://docs.xceptance.com/neodymium/integrations/xcmailer/">here</a>.</strong></span>
+
 # XcMailr Plugin
 Temporary mail is one of the most needed external services in UI test automation. Exactly for these purposes [XcMailr](https://xcmailr.xceptance.de/?lang=de) was created. To make communication with the temporary mail server easier XcMailr provides the [XcMailr Client](https://github.com/Xceptance/XCMailr/tree/develop/xcmailr-client) which encapsulates the provided REST API. 
 For Neodymium users we wanted to improve the usability even more and provide an API that feels similar to the Neodymium experience. So we added an automatic setup via configuration files, polling mechanics and some handy shortcuts for often used requests.

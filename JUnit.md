@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific JUnit page <a href="https://docs.xceptance.com/neodymium/framework/junit/">here</a>.</strong></span>
+
 Neodymium customizes JUnit execution to provide additional features like test data handling, multi browser support and the subsequent test multiplication. On this site we give some insights on how this works when using Neodymium.
 
 ## How to use it

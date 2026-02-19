@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Release Notes page <a href="https://docs.xceptance.com/neodymium/release-notes/">here</a>.</strong></span>
+
 ## Version 5.2.0
 
 "Perfection is no small thing, but it is made up of small things."

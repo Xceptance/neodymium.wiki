@@ -1,3 +1,5 @@
+> <span style="font-size: 25px; color:red"><strong>The Neodymium documentation has been relocated. You can now find the complete documentation <a href="https://docs.xceptance.com/neodymium/">here</a>, and the specific Build with Maven page <a href="https://docs.xceptance.com/neodymium/integrations/build-with-maven/">here</a>.</strong></span>
+
 To build the project and run tests with Maven you need to open the command line, navigate to your projects and execute the following command
 
 `mvn clean install`
